@@ -16,6 +16,8 @@ models by John Thickstun, David Hall, Chris Donahue, and Percy Liang.
 Install the upstream package separately or vendor it according to the upstream
 license terms.
 
+The [AMT model release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1) distributes the original Stanford checkpoint under Apache 2.0 and the two adapters used in Motif Dialogue. Upstream notices accompany the downloads. [Model and training-data credits](models/README.md)
+
 ## Aria
 
 The optional Aria backend expects locally downloaded model files. Model weights
@@ -39,7 +41,7 @@ Any future binary distribution must include the applicable upstream notices.
 
 ## Excluded assets
 
-The repository intentionally excludes:
+The Git source checkout excludes:
 
 - Hugging Face caches and model weights
 - VST plugins and standalone audio software
