@@ -20,6 +20,7 @@ from interface_backend import (
     LiveStudioController,
     MessageRateLimiter,
     StudioConfig,
+    choose_audio_output,
     index,
     is_allowed_websocket_origin,
     require_loopback_bind,
@@ -28,6 +29,16 @@ from vst_host_manager import PianoHostManager
 
 
 class MidiIsolationTests(unittest.TestCase):
+    def test_guitar_dry_monitor_and_response_ports(self) -> None:
+        controller = LiveStudioController()
+        self.assertNotIn("--monitor-input", controller.build_live_command("MFP Guitar 1"))
+        self.assertEqual(choose_audio_output(["MFP Guitar 2", "My synth"]), "My synth")
+        self.assertIsNone(choose_audio_output(["MFP Guitar"]))
+        with patch("interface_backend.os.name", "nt"):
+            ports = ["Python_OUT 2", "MFP Guitar 1", "Microsoft GS Wavetable Synth 0"]
+            self.assertEqual(choose_audio_output(ports, False, "MFP Guitar 0"), ports[2])
+            self.assertEqual(choose_audio_output(ports, False, "Stage keyboard"), ports[0])
+
     def test_local_control_page_has_ephemeral_token_and_no_store_headers(self) -> None:
         response = asyncio.run(index())
         body = response.body.decode("utf-8")

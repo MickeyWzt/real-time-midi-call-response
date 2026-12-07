@@ -31,6 +31,7 @@ from statistics import mean
 from typing import Callable, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from drum_loop import DrumEvent, is_drum_pad_note
+from guitar_port import is_guitar_port, response_outputs
 from loop_bank import LoopEvent, ResponseLoopBank
 from rhythm_guide import RhythmGuideEngine
 
@@ -38,8 +39,8 @@ from rhythm_guide import RhythmGuideEngine
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_DEPS = ROOT / ".python_deps"
 ANTICIPATION_REPO = ROOT / "code" / "anticipation"
-HF_CACHE = ROOT / "hf_cache"
-HF_HUB_CACHE = HF_CACHE / "hub"
+HF_CACHE = Path(os.environ.get("HF_HOME", ROOT / "hf_cache"))
+HF_HUB_CACHE = Path(os.environ.get("HF_HUB_CACHE", HF_CACHE / "hub"))
 HF_MODULES_CACHE = ROOT / "hf_modules_cache"
 
 if PROJECT_DEPS.exists():
@@ -2283,7 +2284,7 @@ class LiveCallResponseApp:
                 args.max_note_duration,
             )
         )
-        if args.monitor_input:
+        if args.monitor_input and not is_guitar_port(args.input_port):
             print("[startup] monitor_input=on; human Call notes will be forwarded to output")
         print(
             "[startup] musical_control={} same_pitch_limit={} dominant_max_share={} "
@@ -3511,7 +3512,7 @@ class LiveCallResponseApp:
         import mido
 
         input_port = resolve_port(self.args.input_port, mido.get_input_names(), "input")
-        output_names = mido.get_output_names()
+        output_names = response_outputs(mido.get_output_names())
         drum_output_port = resolve_port(self.args.output_port, output_names, "drum output")
         melody_output_port = resolve_port(self.args.melody_output_port, output_names, "melody output")
         if melody_output_port is None:
@@ -3534,7 +3535,7 @@ class LiveCallResponseApp:
                 if drum_output_port == melody_output_port
                 else stack.enter_context(mido.open_output(drum_output_port))
             )
-            monitor_out = melody_output if self.args.monitor_input else None
+            monitor_out = melody_output if self.args.monitor_input and not is_guitar_port(input_port) else None
             if monitor_out is not None:
                 print("[monitor] forwarding human input to output")
             self._report_rhythm_status(force=True)
@@ -3667,7 +3668,7 @@ def send_test_output(
 ) -> None:
     import mido
 
-    output_port = resolve_port(output_port_request, mido.get_output_names(), "output")
+    output_port = resolve_port(output_port_request, response_outputs(mido.get_output_names()), "output")
     print(f"[test-output] output={output_port} note={note} duration={duration:.2f}s")
     with mido.open_output(output_port) as outport:
         outport.send(mido.Message("note_on", note=note, velocity=velocity, channel=0))

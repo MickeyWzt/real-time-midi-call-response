@@ -28,6 +28,8 @@ ratings.csv
 *.pth
 *.onnx
 *.wav
+!examples/guitar/call.wav
+!examples/guitar/dialogue.wav
 *.mp3
 *.flac
 *.aiff

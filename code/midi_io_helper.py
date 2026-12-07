@@ -7,6 +7,8 @@ import json
 import sys
 from typing import Any
 
+from guitar_port import response_outputs
+
 
 def emit(payload: dict[str, Any]) -> None:
     print(json.dumps(payload, ensure_ascii=False))
@@ -33,7 +35,7 @@ def list_ports(mido: Any) -> None:
 
 
 def send_note(mido: Any, args: argparse.Namespace) -> None:
-    output_port = resolve_port(args.output_port, list(mido.get_output_names()))
+    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names()))
     with mido.open_output(output_port) as outport:
         outport.send(
             mido.Message(
@@ -47,7 +49,7 @@ def send_note(mido: Any, args: argparse.Namespace) -> None:
 
 
 def panic(mido: Any, args: argparse.Namespace) -> None:
-    output_port = resolve_port(args.output_port, list(mido.get_output_names()))
+    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names()))
     with mido.open_output(output_port) as outport:
         for channel in range(16):
             outport.send(mido.Message("control_change", channel=channel, control=64, value=0))

@@ -30,6 +30,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
+from guitar_port import is_guitar_port, response_outputs
 from vst_host_manager import get_piano_host_manager
 
 
@@ -178,7 +179,12 @@ def choose_virtual_keyboard_output(outputs: list[str]) -> Optional[str]:
     return resolve_port("Python_IN", outputs)
 
 
-def choose_audio_output(outputs: list[str], piano_host_available: bool = True) -> Optional[str]:
+def choose_audio_output(outputs: list[str], piano_host_available: bool = True, input_port: str = "") -> Optional[str]:
+    outputs = response_outputs(outputs)
+    if os.name == "nt" and is_guitar_port(input_port) and not piano_host_available:
+        synth = resolve_port("Microsoft GS", outputs) or resolve_port("Wavetable", outputs)
+        if synth:
+            return synth
     loopback_output = resolve_port(DEFAULT_OUTPUT_PORT, outputs)
     if loopback_output:
         return loopback_output
@@ -380,12 +386,13 @@ class LiveStudioController:
         inputs = list(payload.get("inputs", [])) if payload else []
         outputs = list(payload.get("outputs", [])) if payload else []
         selected_input, virtual_mode = choose_default_input(inputs)
-        selected_output = choose_audio_output(outputs, self.piano_host.status().available)
         virtual_output = choose_virtual_keyboard_output(outputs)
 
         if keep_manual and self.devices.selected_input in inputs:
             selected_input = self.devices.selected_input
             virtual_mode = selected_input == virtual_output
+
+        selected_output = choose_audio_output(outputs, self.piano_host.status().available, selected_input or "")
 
         self.devices = DeviceState(
             inputs=inputs,
@@ -483,7 +490,7 @@ class LiveStudioController:
     def panic_all_outputs(self) -> bool:
         ports = {self.config.melody_output_port, self.config.output_port}
         ok = True
-        for port_name in sorted(port for port in ports if port):
+        for port_name in sorted(port for port in response_outputs(ports) if port):
             _, error = self._run_midi_helper("--panic", "--output-port", port_name, timeout=5.0)
             if error:
                 ok = False
@@ -524,7 +531,7 @@ class LiveStudioController:
 
     def send_test_note(self, pitch: int = 60, velocity: int = 92, duration: float = 0.45) -> None:
         self.refresh_devices(keep_manual=True)
-        port_name = resolve_port(self.config.melody_output_port, self.devices.outputs)
+        port_name = resolve_port(self.config.melody_output_port, response_outputs(self.devices.outputs))
         if port_name is None:
             self._threadsafe_broadcast(
                 {
@@ -642,7 +649,7 @@ class LiveStudioController:
         # The human Call and the AI response share Logic's melody track. Keep
         # monitoring enabled on macOS too so changing that Logic instrument
         # changes both what the performer plays and what the loop replays.
-        if cfg.melody_output_port:
+        if cfg.melody_output_port and not is_guitar_port(input_port):
             cmd.append("--monitor-input")
         return cmd
 
@@ -670,10 +677,10 @@ class LiveStudioController:
             return
 
         piano_status = self.piano_host.status()
-        resolved_output = choose_audio_output(self.devices.outputs, piano_status.available)
+        resolved_output = choose_audio_output(self.devices.outputs, piano_status.available, resolved_input)
         resolved_melody_output = resolve_port(
             self.config.melody_output_port,
-            self.devices.outputs,
+            response_outputs(self.devices.outputs),
         ) or resolved_output
         if resolved_output is None or resolved_melody_output is None:
             self.session.last_error = "No MIDI output found. Start loopMIDI or enable Microsoft GS Wavetable Synth."

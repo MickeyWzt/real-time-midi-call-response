@@ -1,0 +1,266 @@
+{
+  "tracker_sha256": "7b8739b3d67c5e348d17afe77d4de7ff0e3ec519fcbe12bfee69dcb0b030f98c",
+  "files": 36,
+  "first_pitch_correct": 36,
+  "exactly_one_correct_event": 35,
+  "expected_pitch_present": 36,
+  "emitted_notes": 37,
+  "items": [
+    {
+      "clip": "Clean/Bridge-Middle/1-15.wav",
+      "expected": 79,
+      "emitted": [
+        79,
+        79
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/1-2.wav",
+      "expected": 66,
+      "emitted": [
+        66
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/1-7.wav",
+      "expected": 71,
+      "emitted": [
+        71
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/2-15.wav",
+      "expected": 74,
+      "emitted": [
+        74
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/2-2.wav",
+      "expected": 61,
+      "emitted": [
+        61
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/2-7.wav",
+      "expected": 66,
+      "emitted": [
+        66
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/3-15.wav",
+      "expected": 70,
+      "emitted": [
+        70
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/3-2.wav",
+      "expected": 57,
+      "emitted": [
+        57
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/3-7.wav",
+      "expected": 62,
+      "emitted": [
+        62
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/4-15.wav",
+      "expected": 65,
+      "emitted": [
+        65
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/4-2.wav",
+      "expected": 52,
+      "emitted": [
+        52
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/4-7.wav",
+      "expected": 57,
+      "emitted": [
+        57
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/5-15.wav",
+      "expected": 60,
+      "emitted": [
+        60
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/5-2.wav",
+      "expected": 47,
+      "emitted": [
+        47
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/5-7.wav",
+      "expected": 52,
+      "emitted": [
+        52
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/6-15.wav",
+      "expected": 55,
+      "emitted": [
+        55
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/6-2.wav",
+      "expected": 42,
+      "emitted": [
+        42
+      ]
+    },
+    {
+      "clip": "Clean/Bridge-Middle/6-7.wav",
+      "expected": 47,
+      "emitted": [
+        47
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/1-15.wav",
+      "expected": 79,
+      "emitted": [
+        79
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/1-2.wav",
+      "expected": 66,
+      "emitted": [
+        66
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/1-7.wav",
+      "expected": 71,
+      "emitted": [
+        71
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/2-15.wav",
+      "expected": 74,
+      "emitted": [
+        74
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/2-2.wav",
+      "expected": 61,
+      "emitted": [
+        61
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/2-7.wav",
+      "expected": 66,
+      "emitted": [
+        66
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/3-15.wav",
+      "expected": 70,
+      "emitted": [
+        70
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/3-2.wav",
+      "expected": 57,
+      "emitted": [
+        57
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/3-7.wav",
+      "expected": 62,
+      "emitted": [
+        62
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/4-15.wav",
+      "expected": 65,
+      "emitted": [
+        65
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/4-2.wav",
+      "expected": 52,
+      "emitted": [
+        52
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/4-7.wav",
+      "expected": 57,
+      "emitted": [
+        57
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/5-15.wav",
+      "expected": 60,
+      "emitted": [
+        60
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/5-2.wav",
+      "expected": 47,
+      "emitted": [
+        47
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/5-7.wav",
+      "expected": 52,
+      "emitted": [
+        52
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/6-15.wav",
+      "expected": 55,
+      "emitted": [
+        55
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/6-2.wav",
+      "expected": 42,
+      "emitted": [
+        42
+      ]
+    },
+    {
+      "clip": "Clean/Middle-Neck/6-7.wav",
+      "expected": 47,
+      "emitted": [
+        47
+      ]
+    }
+  ],
+  "dataset": "taohu/egfxset",
+  "revision": "6b50483af117fb0f6066e9a844beb0705123674c",
+  "decoded_rate_hz": 48000
+}

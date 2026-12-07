@@ -1,0 +1,61 @@
+{
+  "tracker_sha256": "7b8739b3d67c5e348d17afe77d4de7ff0e3ec519fcbe12bfee69dcb0b030f98c",
+  "wav": "examples/guitar/call.wav",
+  "wav_sha256": "3f6b4de529f75b4aca91ccf72880a92d1d66f49412c04e49db63850fff1e39c8",
+  "input": "Windows loopMIDI MFP Guitar, paced WAV replay",
+  "call_notes": [
+    42,
+    44,
+    45,
+    47,
+    49,
+    50,
+    52,
+    54
+  ],
+  "browser": {
+    "software": "Microsoft Edge, production web build, cached on-device ONNX weights",
+    "captured_notes": [
+      42,
+      44,
+      45,
+      47,
+      49,
+      50,
+      52,
+      54
+    ],
+    "engine": "controlled_amt",
+    "response_pitch": [
+      56,
+      54,
+      50,
+      49,
+      36,
+      59,
+      66,
+      61,
+      47
+    ],
+    "audio_sources_started_during_call": 0,
+    "response_audio_peak": 0.5460010766983032
+  },
+  "studio": {
+    "backend": "streaming_amt, frozen local checkpoint on CUDA",
+    "response_pitch": [
+      56,
+      57,
+      59,
+      61,
+      62,
+      64,
+      49,
+      47
+    ],
+    "note_offs": 8,
+    "amt_notes": 6,
+    "motif_completion_notes": 2,
+    "buffer_underruns": 0
+  },
+  "audio_example": "Separate sampling of the identical MIDI call; 4 AMT + 4 motif-completion notes rendered by 4Front Piano."
+}

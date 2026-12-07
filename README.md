@@ -8,6 +8,8 @@ Code and supporting materials for the paper **Adapting a Frozen Anticipatory Mus
 
 This repository wraps an offline autoregressive symbolic-music Transformer for live MIDI call-and-response performance. The system listens to a human MIDI phrase, detects a likely phrase endpoint, generates a response with an Anticipatory Music Transformer backend, applies phrase-level musical control, and schedules MIDI playback with latency-aware buffering.
 
+An ordinary electric guitar can supply the call through a Hi-Z audio interface. The optional CPU bridge transcribes one note at a time and feeds the same MIDI input to Live Studio or Motif Dialogue. [接线、试听与实测结果 / Guitar input guide](docs/guitar-input.md)
+
 The repository is published through GitHub Pages and archived on Zenodo. GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision; the stable all-versions concept DOI is [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
 
 ## Live Demo
