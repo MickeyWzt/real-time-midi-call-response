@@ -1,0 +1,84 @@
+diff --git a/src/input/midiMessages.ts b/src/input/midiMessages.ts
+--- a/src/input/midiMessages.ts
++++ b/src/input/midiMessages.ts
+@@ -1,3 +1,7 @@
++export function isGuitarBridge(name: string | null): boolean {
++  return /^(?:[^:]+:\s*)?(?:IAC Driver\s+)?MFP Guitar(?:\s+\d+(?::\d+)?)?$/i.test(name?.trim() ?? "");
++}
++
+ export type ParsedMidiMessage =
+   | { type: "note-on"; channel: number; midi: number; velocity: number }
+   | { type: "note-off"; channel: number; midi: number; velocity: number }
+diff --git a/src/input/useWebMidi.ts b/src/input/useWebMidi.ts
+--- a/src/input/useWebMidi.ts
++++ b/src/input/useWebMidi.ts
+@@ -1,9 +1,9 @@
+ import { useCallback, useEffect, useRef, useState } from "react";
+-import { parseMidiMessage } from "./midiMessages";
++import { isGuitarBridge, parseMidiMessage } from "./midiMessages";
+
+ interface WebMidiHandlers {
+-  onNoteOn: (midi: number, velocity: number, input: string) => void;
+-  onNoteOff: (midi: number, input: string) => void;
++  onNoteOn: (midi: number, velocity: number, input: string, monitor: boolean) => void;
++  onNoteOff: (midi: number, input: string, monitor: boolean) => void;
+   onSustain: (down: boolean) => void;
+   onPanic: () => void;
+ }
+@@ -19,13 +19,14 @@
+   const attach = useCallback((input: MIDIInput | undefined) => {
+     for (const candidate of access.current?.inputs.values() ?? []) candidate.onmidimessage = null;
+     if (!input) return;
++    const monitor = !isGuitarBridge(input.name);
+     input.onmidimessage = (event) => {
+       if (!event.data) return;
+       const message = parseMidiMessage(event.data);
+       if (!message) return;
+       const source = `midi-${input.id}-${message.channel}`;
+-      if (message.type === "note-on") latest.current.onNoteOn(message.midi, message.velocity, source);
+-      else if (message.type === "note-off") latest.current.onNoteOff(message.midi, source);
++      if (message.type === "note-on") latest.current.onNoteOn(message.midi, message.velocity, source, monitor);
++      else if (message.type === "note-off") latest.current.onNoteOff(message.midi, source, monitor);
+       else latest.current.onSustain(message.down);
+     };
+   }, []);
+diff --git a/src/session/useDialogueSession.ts b/src/session/useDialogueSession.ts
+--- a/src/session/useDialogueSession.ts
++++ b/src/session/useDialogueSession.ts
+@@ -49,8 +49,8 @@
+     : requestEnhancedResponseStream(notes, intent, signal, onNote), [browserModel, onDevice]);
+
+   const soundFailed = useCallback(() => setAudioError("声音未能启动，请点按琴键重试。"), []);
+-  const playStrike = useCallback((midi: number, velocity: number, voice: string | symbol) => {
+-    void piano.noteOn(midi, velocity, voice).then(() => setAudioError(""), soundFailed);
++  const playStrike = useCallback((midi: number, velocity: number, voice: string | symbol, monitor = true) => {
++    if (monitor) void piano.noteOn(midi, velocity, voice).then(() => setAudioError(""), soundFailed);
+     feedback.press(voice, midi);
+   }, [feedback, piano, soundFailed]);
+
+@@ -81,10 +81,10 @@
+     dispatch({ type: "PANIC" });
+   }, [silence]);
+
+-  const noteOn = useCallback((midi: number, velocity: number, input: string) => {
++  const noteOn = useCallback((midi: number, velocity: number, input: string, monitor = true) => {
+     const voice = `${input}:${midi}`;
+     const at = nowSeconds();
+-    playStrike(midi, velocity, voice);
++    playStrike(midi, velocity, voice, monitor);
+     if (input === "demo" || !state.armed || state.phase === "responding" || state.phase === "understanding") return;
+     if (state.phase === "idle") {
+       dispatch({ type: "FIRST_NOTE" });
+@@ -99,10 +99,10 @@
+     activeStarts.current.set(voice, { midi, start: at, velocity });
+   }, [boundary, playStrike, state.armed, state.phase]);
+
+-  const noteOff = useCallback((midi: number, input: string) => {
++  const noteOff = useCallback((midi: number, input: string, monitor = true) => {
+     const voice = `${input}:${midi}`;
+     if (!feedback.release(voice)) return;
+-    piano.noteOff(voice);
++    if (monitor) piano.noteOff(voice);
+     const active = activeStarts.current.get(voice);
+     if (!active) return;
+     activeStarts.current.delete(voice);
