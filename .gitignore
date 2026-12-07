@@ -30,6 +30,7 @@ ratings.csv
 *.wav
 !examples/guitar/call.wav
 !examples/guitar/dialogue.wav
+!examples/guitar/same-guitar.wav
 *.mp3
 *.flac
 *.aiff

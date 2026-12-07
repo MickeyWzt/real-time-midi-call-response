@@ -30,7 +30,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-from guitar_port import is_guitar_port, response_outputs
+from guitar_port import GUITAR_REPLY, guitar_reply_port, is_guitar_port, is_guitar_reply, response_outputs
 from vst_host_manager import get_piano_host_manager
 
 
@@ -180,11 +180,9 @@ def choose_virtual_keyboard_output(outputs: list[str]) -> Optional[str]:
 
 
 def choose_audio_output(outputs: list[str], piano_host_available: bool = True, input_port: str = "") -> Optional[str]:
+    if is_guitar_port(input_port):
+        return guitar_reply_port(outputs)
     outputs = response_outputs(outputs)
-    if os.name == "nt" and is_guitar_port(input_port) and not piano_host_available:
-        synth = resolve_port("Microsoft GS", outputs) or resolve_port("Wavetable", outputs)
-        if synth:
-            return synth
     loopback_output = resolve_port(DEFAULT_OUTPUT_PORT, outputs)
     if loopback_output:
         return loopback_output
@@ -383,7 +381,7 @@ class LiveStudioController:
             return self.devices
 
         self._next_midi_probe_at = now + DEVICE_POLL_SECONDS
-        inputs = list(payload.get("inputs", [])) if payload else []
+        inputs = [p for p in payload.get("inputs", []) if not is_guitar_reply(p)] if payload else []
         outputs = list(payload.get("outputs", [])) if payload else []
         selected_input, virtual_mode = choose_default_input(inputs)
         virtual_output = choose_virtual_keyboard_output(outputs)
@@ -490,7 +488,7 @@ class LiveStudioController:
     def panic_all_outputs(self) -> bool:
         ports = {self.config.melody_output_port, self.config.output_port}
         ok = True
-        for port_name in sorted(port for port in response_outputs(ports) if port):
+        for port_name in sorted(port for port in response_outputs(ports, include_reply=True) if port):
             _, error = self._run_midi_helper("--panic", "--output-port", port_name, timeout=5.0)
             if error:
                 ok = False
@@ -531,7 +529,8 @@ class LiveStudioController:
 
     def send_test_note(self, pitch: int = 60, velocity: int = 92, duration: float = 0.45) -> None:
         self.refresh_devices(keep_manual=True)
-        port_name = resolve_port(self.config.melody_output_port, response_outputs(self.devices.outputs))
+        port_name = resolve_port(self.config.melody_output_port, response_outputs(
+            self.devices.outputs, include_reply=is_guitar_reply(self.config.melody_output_port)))
         if port_name is None:
             self._threadsafe_broadcast(
                 {
@@ -677,11 +676,19 @@ class LiveStudioController:
             return
 
         piano_status = self.piano_host.status()
-        resolved_output = choose_audio_output(self.devices.outputs, piano_status.available, resolved_input)
-        resolved_melody_output = resolve_port(
-            self.config.melody_output_port,
-            response_outputs(self.devices.outputs),
-        ) or resolved_output
+        resolved_output = choose_audio_output(self.devices.outputs, piano_status.available)
+        if is_guitar_port(resolved_input):
+            resolved_melody_output = guitar_reply_port(self.devices.outputs)
+            if resolved_melody_output is None:
+                self.session.last_error = f"请启动吉他桥，并连接一个名为 {GUITAR_REPLY} 的 MIDI 回传端口。"
+                await self.broadcast_session()
+                await self.manager.broadcast({"type": "error", "message": self.session.last_error})
+                return
+            resolved_output = resolved_output or resolved_melody_output
+        else:
+            resolved_melody_output = resolve_port(
+                self.config.melody_output_port, response_outputs(self.devices.outputs),
+            ) or resolved_output
         if resolved_output is None or resolved_melody_output is None:
             self.session.last_error = "No MIDI output found. Start loopMIDI or enable Microsoft GS Wavetable Synth."
             await self.broadcast_session()
@@ -690,10 +697,10 @@ class LiveStudioController:
 
         self.config.output_port = resolved_output
         self.config.melody_output_port = resolved_melody_output
-        if needs_piano_host(resolved_output):
+        if needs_piano_host(resolved_output) and not is_guitar_port(resolved_input):
             piano_status = self.piano_host.launch()
         await self.broadcast_piano_host()
-        if needs_piano_host(resolved_output) and not piano_status.available:
+        if needs_piano_host(resolved_output) and not piano_status.available and not is_guitar_port(resolved_input):
             await self.manager.broadcast({"type": "error", "message": piano_status.message})
 
         cmd = self.build_live_command(resolved_input)

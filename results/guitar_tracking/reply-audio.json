@@ -1,0 +1,88 @@
+{
+  "input": "Guitar-TECHS call.wav replay, 0 dB reply gain, actual WinMM MIDI send/return via the Windows teVirtualMIDI driver and PortAudio output on Realtek; guitar pickup and analog monitor not measured.",
+  "level_method": "Mean-square energy of non-overlapping 20 ms frames within 20 dB of the loudest frame in that signal. RMS in dBFS, measured before the DAC.",
+  "model": {
+    "id": "stanford-crfm/music-small-800k",
+    "revision": "fa800530aa1126dd6b58b38f3bdb8fcec9c9d4f5",
+    "checkpoint_sha256": "45af5006d529a19af3654c729192c072f3aeb9e7e13e9eaf92c19bfd7c87e4d8",
+    "verification": "Native checkpoint bytes matched the browser manifest."
+  },
+  "call": {
+    "rate_hz": 22050,
+    "active_rms_dbfs": -33.499,
+    "digital_peak": 0.111053
+  },
+  "native": {
+    "call_notes": [
+      42,
+      44,
+      45,
+      47,
+      49,
+      50,
+      52,
+      54
+    ],
+    "reply_notes": [
+      56,
+      57,
+      54,
+      50,
+      52,
+      51,
+      49,
+      47
+    ],
+    "reply_note_offs": 8,
+    "rate_hz": 44100,
+    "active_rms_dbfs": -32.435,
+    "digital_peak": 0.12853,
+    "reply_minus_call_db": 1.064,
+    "engine": "streaming_amt",
+    "amt_notes": 4,
+    "motif_completion_notes": 4
+  },
+  "browser": {
+    "call_notes": [
+      42,
+      44,
+      45,
+      47,
+      49,
+      50,
+      52,
+      54
+    ],
+    "reply_notes": [
+      54,
+      50,
+      66,
+      46,
+      47,
+      43,
+      40,
+      50
+    ],
+    "reply_note_offs": 8,
+    "rate_hz": 44100,
+    "active_rms_dbfs": -32.913,
+    "digital_peak": 0.119819,
+    "reply_minus_call_db": 0.586,
+    "engine": "controlled_amt",
+    "web_audio_voices_started": 0
+  },
+  "listening_example": {
+    "wav": "examples/guitar/same-guitar.wav",
+    "sha256": "78468d82c0c80642b8257df74e68ccb7ebfc2e0431e32d5acfc3d43e4671de77",
+    "reply_midi": "examples/guitar/reply.mid",
+    "midi_sha256": "8e42afe847d6cd4ed83538e301c072cda2aa85e16b8331d3eeda222e0882490a",
+    "timing": "Same returned MIDI as the native run. Call starts at time zero, followed by a fixed half-second gap before the reply.",
+    "duration_seconds": 6.602,
+    "call_pcm_exact": true,
+    "reply": {
+      "rate_hz": 22050,
+      "active_rms_dbfs": -32.456,
+      "digital_peak": 0.12927
+    }
+  }
+}

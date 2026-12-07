@@ -26,7 +26,7 @@ are not included in this repository.
 The realtime demo is designed for Windows with loopMIDI and an external or
 virtual MIDI input. Optional piano plugins or sample libraries are not bundled.
 
-The two audio examples in `examples/guitar/` contain an excerpt of a Guitar-TECHS performance licensed under CC BY 4.0. The listening example adds an MFP-generated response. [Source, credits and modifications](docs/guitar-input.md)
+The three WAV files in `examples/guitar/` contain an excerpt of a Guitar-TECHS performance licensed under CC BY 4.0. The piano comparison adds an MFP-generated response. The sampled-guitar example also uses sounds from the excerpt to perform a new response. [Source, credits and modifications](docs/guitar-input.md)
 
 ## Apple AudioUnit SDK
 

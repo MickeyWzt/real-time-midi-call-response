@@ -36,7 +36,9 @@ class MidiIsolationTests(unittest.TestCase):
         self.assertIsNone(choose_audio_output(["MFP Guitar"]))
         with patch("interface_backend.os.name", "nt"):
             ports = ["Python_OUT 2", "MFP Guitar 1", "Microsoft GS Wavetable Synth 0"]
-            self.assertEqual(choose_audio_output(ports, False, "MFP Guitar 0"), ports[2])
+            self.assertIsNone(choose_audio_output(ports, False, "MFP Guitar 0"))
+            ports.append("MFP Guitar Reply 3")
+            self.assertEqual(choose_audio_output(ports, False, "MFP Guitar 0"), ports[3])
             self.assertEqual(choose_audio_output(ports, False, "Stage keyboard"), ports[0])
 
     def test_local_control_page_has_ephemeral_token_and_no_store_headers(self) -> None:

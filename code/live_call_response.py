@@ -31,7 +31,7 @@ from statistics import mean
 from typing import Callable, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from drum_loop import DrumEvent, is_drum_pad_note
-from guitar_port import is_guitar_port, response_outputs
+from guitar_port import GUITAR_REPLY, guitar_reply_port, is_guitar_port, is_guitar_reply, response_outputs
 from loop_bank import LoopEvent, ResponseLoopBank
 from rhythm_guide import RhythmGuideEngine
 
@@ -3511,16 +3511,24 @@ class LiveCallResponseApp:
     def run(self) -> None:
         import mido
 
-        input_port = resolve_port(self.args.input_port, mido.get_input_names(), "input")
-        output_names = response_outputs(mido.get_output_names())
-        drum_output_port = resolve_port(self.args.output_port, output_names, "drum output")
-        melody_output_port = resolve_port(self.args.melody_output_port, output_names, "melody output")
-        if melody_output_port is None:
-            melody_output_port = drum_output_port
+        inputs = [name for name in mido.get_input_names() if not is_guitar_reply(name)]
+        input_port = resolve_port(self.args.input_port, inputs, "input")
+        guitar = is_guitar_port(input_port)
+        output_names = response_outputs(mido.get_output_names(), include_reply=guitar)
+        melody = self.args.melody_output_port
+        if guitar and (melody == DEFAULT_MELODY_OUTPUT_PORT or is_guitar_reply(melody)):
+            melody = guitar_reply_port(output_names)
+            if melody is None:
+                raise SystemExit(f"Start the guitar bridge and connect one '{GUITAR_REPLY}' MIDI return.")
+        melody_output_port = resolve_port(melody, output_names, "melody output")
+        drums = self.args.output_port
+        if guitar and drums == DEFAULT_OUTPUT_PORT and not any(p.lower().startswith(drums.lower()) for p in output_names):
+            drums = next(iter(response_outputs(output_names)), melody_output_port)
+        drum_output_port = resolve_port(drums, output_names, "drum output")
         print(f"[ports] input={input_port}")
         print(f"[ports] melody_output={melody_output_port}")
         print(f"[ports] drum_output={drum_output_port}")
-        if self.args.startup_test_note:
+        if self.args.startup_test_note and not is_guitar_reply(melody_output_port):
             send_test_output(melody_output_port)
         print("[listening] play a MIDI Call on the selected input, then stop")
 

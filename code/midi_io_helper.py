@@ -7,7 +7,7 @@ import json
 import sys
 from typing import Any
 
-from guitar_port import response_outputs
+from guitar_port import is_guitar_reply, response_outputs
 
 
 def emit(payload: dict[str, Any]) -> None:
@@ -35,7 +35,7 @@ def list_ports(mido: Any) -> None:
 
 
 def send_note(mido: Any, args: argparse.Namespace) -> None:
-    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names()))
+    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names(), include_reply=is_guitar_reply(args.output_port)))
     with mido.open_output(output_port) as outport:
         outport.send(
             mido.Message(
@@ -49,14 +49,15 @@ def send_note(mido: Any, args: argparse.Namespace) -> None:
 
 
 def panic(mido: Any, args: argparse.Namespace) -> None:
-    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names()))
+    output_port = resolve_port(args.output_port, response_outputs(mido.get_output_names(), include_reply=is_guitar_reply(args.output_port)))
     with mido.open_output(output_port) as outport:
         for channel in range(16):
             outport.send(mido.Message("control_change", channel=channel, control=64, value=0))
             outport.send(mido.Message("control_change", channel=channel, control=123, value=0))
             outport.send(mido.Message("control_change", channel=channel, control=120, value=0))
-            for note in range(128):
-                outport.send(mido.Message("note_off", channel=channel, note=note, velocity=0))
+            if not is_guitar_reply(output_port):
+                for note in range(128):
+                    outport.send(mido.Message("note_off", channel=channel, note=note, velocity=0))
     emit({"ok": True, "output": output_port, "panic": True})
 
 

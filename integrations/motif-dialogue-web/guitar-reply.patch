@@ -1,0 +1,226 @@
+diff --git a/src/input/midiMessages.ts b/src/input/midiMessages.ts
+--- a/src/input/midiMessages.ts
++++ b/src/input/midiMessages.ts
+@@ -1,5 +1,9 @@
+ export function isGuitarBridge(name: string | null): boolean {
+   return /^(?:[^:]+:\s*)?(?:IAC Driver\s+)?MFP Guitar(?:\s+\d+(?::\d+)?)?$/i.test(name?.trim() ?? "");
++}
++
++export function isGuitarReply(name: string | null): boolean {
++  return /^(?:[^:]+:\s*)?(?:IAC Driver\s+)?MFP Guitar Reply(?:\s+\d+(?::\d+)?)?$/i.test(name?.trim() ?? "");
+ }
+
+ export type ParsedMidiMessage =
+diff --git a/src/input/useWebMidi.ts b/src/input/useWebMidi.ts
+--- a/src/input/useWebMidi.ts
++++ b/src/input/useWebMidi.ts
+@@ -1,5 +1,6 @@
+ import { useCallback, useEffect, useRef, useState } from "react";
+-import { isGuitarBridge, parseMidiMessage } from "./midiMessages";
++import { isGuitarBridge, isGuitarReply, parseMidiMessage } from "./midiMessages";
++import type { GuitarReplyOutput } from "./GuitarReplyOutput";
+
+ interface WebMidiHandlers {
+   onNoteOn: (midi: number, velocity: number, input: string, monitor: boolean) => void;
+@@ -8,7 +9,7 @@
+   onPanic: () => void;
+ }
+
+-export function useWebMidi(handlers: WebMidiHandlers) {
++export function useWebMidi(handlers: WebMidiHandlers, guitar: GuitarReplyOutput) {
+   const latest = useRef(handlers);
+   latest.current = handlers;
+   const access = useRef<MIDIAccess | null>(null);
+@@ -18,6 +19,9 @@
+
+   const attach = useCallback((input: MIDIInput | undefined) => {
+     for (const candidate of access.current?.inputs.values() ?? []) candidate.onmidimessage = null;
++    const outputs = [...(access.current?.outputs?.values() ?? [])].filter(
++      port => port.state === "connected" && isGuitarReply(port.name));
++    guitar.connect(input && isGuitarBridge(input.name) && outputs.length === 1 ? outputs[0] : undefined);
+     if (!input) return;
+     const monitor = !isGuitarBridge(input.name);
+     input.onmidimessage = (event) => {
+@@ -29,10 +33,11 @@
+       else if (message.type === "note-off") latest.current.onNoteOff(message.midi, source, monitor);
+       else latest.current.onSustain(message.down);
+     };
+-  }, []);
++  }, [guitar]);
+
+   const refresh = useCallback(() => {
+-    const available = [...(access.current?.inputs.values() ?? [])].filter((input) => input.state === "connected");
++    const available = [...(access.current?.inputs.values() ?? [])].filter(
++      (input) => input.state === "connected" && !isGuitarReply(input.name));
+     setInputs(available);
+     setSelectedId((current) => {
+       const next = available.some((input) => input.id === current) ? current : (available[0]?.id ?? "");
+@@ -51,8 +56,8 @@
+     try {
+       const granted = await navigator.requestMIDIAccess({ sysex: false });
+       access.current = granted;
+-      granted.onstatechange = () => {
+-        latest.current.onPanic();
++      granted.onstatechange = (event) => {
++        if (event.port?.state === "disconnected") latest.current.onPanic();
+         refresh();
+       };
+       refresh();
+@@ -68,10 +73,11 @@
+   }, [attach, inputs]);
+
+   useEffect(() => () => {
++    guitar.connect(undefined);
+     if (access.current) access.current.onstatechange = null;
+     for (const input of access.current?.inputs.values() ?? []) input.onmidimessage = null;
+     latest.current.onPanic();
+-  }, []);
++  }, [guitar]);
+
+   return { supported: Boolean(navigator.requestMIDIAccess), inputs, selectedId, status, connect, select };
+ }
+diff --git a/src/session/useDialogueSession.ts b/src/session/useDialogueSession.ts
+--- a/src/session/useDialogueSession.ts
++++ b/src/session/useDialogueSession.ts
+@@ -9,6 +9,7 @@
+ import type { KeyboardLayout } from "../domain/keyboardMap";
+ import { useComputerKeyboard } from "../input/useComputerKeyboard";
+ import { useWebMidi } from "../input/useWebMidi";
++import { GuitarReplyOutput } from "../input/GuitarReplyOutput";
+ import { initialSessionState, sessionReducer } from "./sessionReducer";
+
+ const nowSeconds = () => performance.now() / 1000;
+@@ -26,12 +27,15 @@
+   const [timbre, setTimbreState] = useState<Timbre>("piano");
+   const [engineStatus, setEngineStatus] = useState<"ready" | "warming" | "error" | "unavailable">("warming");
+   const [piano] = useState(() => new PianoEngine());
++  const [guitar] = useState(() => new GuitarReplyOutput());
++  const guitarCall = useRef(false);
+   const [boundary] = useState(() => new SilenceBoundary());
+   const call = useRef<CapturedNote[]>([]);
+   const activeStarts = useRef(new Map<string, { midi: number; start: number; velocity: number }>());
+   const timers = useRef<number[]>([]);
+   const processing = useRef(false);
+   type PaperStream = {
++    guitar: boolean;
+     candidateTime: number;
+     intent: Exclude<ResponseIntent, "auto">;
+     controller: AbortController;
+@@ -64,6 +68,7 @@
+     speculative.current = null;
+     boundary.reset();
+     call.current = [];
++    guitarCall.current = false;
+     activeStarts.current.clear();
+     processing.current = false;
+   }, [boundary]);
+@@ -71,10 +76,11 @@
+   const silence = useCallback(() => {
+     clearTimers();
+     piano.panic();
++    guitar.panic();
+     feedback.clear();
+     setSustainState(false);
+     resetRound();
+-  }, [clearTimers, feedback, piano, resetRound]);
++  }, [clearTimers, feedback, guitar, piano, resetRound]);
+
+   const panic = useCallback(() => {
+     silence();
+@@ -86,6 +92,7 @@
+     const at = nowSeconds();
+     playStrike(midi, velocity, voice, monitor);
+     if (input === "demo" || !state.armed || state.phase === "responding" || state.phase === "understanding") return;
++    if (!call.current.length && !activeStarts.current.size) guitarCall.current = !monitor;
+     if (state.phase === "idle") {
+       dispatch({ type: "FIRST_NOTE" });
+     }
+@@ -116,7 +123,7 @@
+
+   const setTimbre = (value: Timbre) => { piano.timbre = value; setTimbreState(value); };
+   useComputerKeyboard({ layout, onNoteOn: noteOn, onNoteOff: noteOff, onPanic: panic });
+-  const midi = useWebMidi({ onNoteOn: noteOn, onNoteOff: noteOff, onSustain: setSustain, onPanic: panic });
++  const midi = useWebMidi({ onNoteOn: noteOn, onNoteOff: noteOff, onSustain: setSustain, onPanic: panic }, guitar);
+   const connectMidi = () => {
+     void piano.unlock().catch(soundFailed);
+     void midi.connect();
+@@ -137,16 +144,21 @@
+         stream.responseStarted = true;
+         dispatch({ type: "RESPONSE_READY" });
+       }
+-      playStrike(note.midi, note.velocity, voice);
++      if (stream.guitar) {
++        if (guitar.noteOn(note.midi, note.velocity, voice)) setAudioError("");
++        else setAudioError("吉他回应需要 MFP Guitar Reply。请启动吉他桥并连接这个 MIDI 端口。");
++      }
++      playStrike(note.midi, note.velocity, voice, !stream.guitar);
+     }, startDelay);
+     const endDelay = startDelay + note.duration * 1000;
+     const end = window.setTimeout(() => {
+       if (!feedback.release(voice)) return;
+-      piano.noteOff(voice);
++      if (stream.guitar) guitar.noteOff(note.midi, voice);
++      else piano.noteOff(voice);
+     }, endDelay);
+     stream.finishAtMs = Math.max(stream.finishAtMs, now + endDelay);
+     timers.current.push(start, end);
+-  }, [feedback, piano, playStrike]);
++  }, [feedback, guitar, piano, playStrike]);
+
+   const captureAt = useCallback((at: number) => [
+     ...call.current,
+@@ -162,6 +174,7 @@
+     const controller = new AbortController();
+     setEngineStatus("warming");
+     const stream: PaperStream = {
++      guitar: guitarCall.current,
+       candidateTime,
+       intent,
+       controller,
+@@ -193,6 +206,7 @@
+     if (!stream) {
+       const controller = new AbortController();
+       stream = {
++        guitar: guitarCall.current,
+         candidateTime: transition.candidateTime,
+         intent,
+         controller,
+diff --git a/src/input/GuitarReplyOutput.ts b/src/input/GuitarReplyOutput.ts
+new file mode 100644
+--- /dev/null
++++ b/src/input/GuitarReplyOutput.ts
+@@ -0,0 +1,34 @@
++/** Route only the AI melody to the local bridge that captured the guitar audio. */
++export class GuitarReplyOutput {
++  private output: MIDIOutput | undefined;
++  private voices = new Map<number, symbol>();
++
++  connect(output: MIDIOutput | undefined) {
++    if (this.output === output) return;
++    this.panic();
++    this.output = output;
++  }
++
++  private send(bytes: number[]): boolean {
++    if (!this.output || this.output.state === "disconnected") return false;
++    try { this.output.send(bytes); return true; }
++    catch { return false; } // A USB/MIDI device can disappear between the state check and send.
++  }
++
++  noteOn(pitch: number, velocity: number, voice: symbol) {
++    if (!this.send([0x90, pitch, velocity])) return false;
++    this.voices.set(pitch, voice);
++    return true;
++  }
++
++  noteOff(pitch: number, voice: symbol) {
++    if (this.voices.get(pitch) !== voice) return;
++    this.voices.delete(pitch);
++    this.send([0x80, pitch, 0]);
++  }
++
++  panic() {
++    if (this.voices.size) this.send([0xb0, 120, 0]);
++    this.voices.clear();
++  }
++}

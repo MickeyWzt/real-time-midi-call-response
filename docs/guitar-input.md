@@ -1,8 +1,8 @@
 # 用普通电吉他和 AI 对话
 
-吉他接声卡的 **Instrument / Hi-Z** 输入。识别程序在 CPU 上把每次拨弦转换成 MIDI 通道 1 的音高、力度、按下和释放事件。Live Studio 或 Motif Dialogue 接收这些事件，用原有的断句、AMT 和音源完成回应。模型权重和训练数据可以沿用。
+吉他接声卡的 **Instrument / Hi-Z** 输入。吉他桥一边将拨弦转换成 MIDI 音符，一边在内存里保留这句演奏的拨弦波形。Live Studio 和 Motif Dialogue 继续使用原来的 AMT 生成回应音符，再由吉他桥用这把琴的采样演奏回应。
 
-可以先听一段 **10 秒的实际结果**。前半段是公开录音中的 8 个电吉他单音，后半段是 Live Studio 从这句话生成的回应。两个声部做了播放电平调整。[吉他与 AI 回应](../examples/guitar/dialogue.wav) · [单独的吉他原句](../examples/guitar/call.wav)
+**听同一把吉他先弹再答。** 前半段是 8 个直录电吉他单音，后半段是现场版返回的 8 个音，由刚才的吉他采样发声。原句保留录音电平，回应使用默认的 0 dB 相对增益，中间留半秒便于对照。[同音色试听（6.6 秒）](../examples/guitar/same-guitar.wav) · [单独的吉他原句](../examples/guitar/call.wav) · [旧版钢琴回应对照](../examples/guitar/dialogue.wav)
 
 ## Windows 快速开始
 
@@ -16,7 +16,7 @@ python -m venv .venv
 
 装好依赖后，也可以用 `.\code\start_guitar_input.ps1` 查看设备。脚本接受相同参数，例如 `.\code\start_guitar_input.ps1 live --device 3 --channel 1 --rate 48000`。
 
-1. 打开 loopMIDI，建立名为 `MFP Guitar` 的端口，演奏期间保持程序运行。设备名后面如果有 Windows 添加的数字，按显示的名称选即可。
+1. 打开 loopMIDI，建立 `MFP Guitar` 和 `MFP Guitar Reply` 两个端口。前者把吉他音符送进 AI，后者把 AI 的旋律送回吉他桥。演奏时保持 loopMIDI 和吉他桥运行。
 2. 吉他先接声卡的干声输入。在声卡上打开 **Direct Monitor**，将耳机或音箱接到声卡。把电脑的 AI 播放输出也选到这张声卡。输入通道选吉他插孔，避开声卡的系统回录通道。
 3. 在声卡上打开 Instrument / Hi-Z，调输入增益，让轻拨可见电平、重拨不会削波。下面以设备 `3` 的第一个输入通道为例。以 `list` 显示的本机输入设备编号替换 `3`。
 
@@ -24,13 +24,23 @@ python -m venv .venv
 .\.venv\Scripts\python.exe code\guitar_midi.py live --device 3 --channel 1 --rate 48000
 ```
 
-4. 网页版打开「演奏设置 → 连接 MIDI」，选 `MFP Guitar`，再点「开启 AI 对话」。现场版在 MIDI 输入选择 `MFP Guitar`，把旋律输出指向已有钢琴音源。两个版本都会采集吉他并保留演奏反馈，吉他干声由声卡监听。句子结束后，AI 声部通过原有音源发声。
+4. 网页版打开「演奏设置 → 连接 MIDI」，选 `MFP Guitar`，再点「开启 AI 对话」。现场版同样在 MIDI 输入选择 `MFP Guitar`。两端会自动把吉他回应送到 `MFP Guitar Reply`。如果需要指定耳机或声卡输出，在吉他桥命令后加 `--output-device` 和设备编号。切回普通 MIDI 键盘即可使用钢琴音源。
 
 如需在已有的 Motif Dialogue 网页工程中加入这项功能，可以使用随仓库发布的接入代码和测试。[网页版接入说明](../integrations/motif-dialogue-web/README.md)
 
 现场输入支持 44.1 和 48 kHz。双输入声卡插在第二路时用 `--channel 2`。默认门限为 −58 dBFS。空弦已消音仍频繁触发时可以试 `--gate-db -50`，轻拨进不来时可调低门限或提高声卡输入增益。`Ctrl+C` 会释放当前音符。声卡停止送样时，程序释放音符并退出，接回声卡后重新运行。
 
-在 Linux 的 ALSA 环境下，识别程序可以建立同名虚拟 MIDI 端口。Jetson 的模拟输入、音频驱动和整机延迟仍待真机测试。
+在 Linux ALSA 和 macOS 上，吉他桥会在缺少同名端口时创建虚拟发送和接收端口。Jetson 的模拟输入、音频驱动和整机延迟仍待真机测试。
+
+## 音色、响度和模型
+
+吉他桥优先选刚弹过的同音，有新音高时选这句里最近的音来移调。起音来自实际拨弦，长音用琴弦录音中相位接近的片段循环衰减。弹过的音域越宽，跨音区移调越少。远距离移调、很长的延音和推弦会与真人再弹有差异。若效果器或音箱染色只在声卡监听之后出现，要让回应也带上它，可以把两者送入同一条后级效果链。音箱录音请使用合适的麦克风或录音线路输出。
+
+默认 `--reply-gain-db 0` 根据最近最多 8 次有效拨弦的电平调整回应，并保留 AI 音符的轻重。想让回应轻一些用 `--reply-gain-db -3`，响一些用 `--reply-gain-db 3`，范围为 −36 至 +18 dB。声卡的 Direct Monitor 混音旋钮、系统音量和耳机音量仍会影响听感。现场请把两路送到同一副耳机进行比较。
+
+两端的默认模型都是 `stanford-crfm/music-small-800k`。本机现场版加载的权重与网页版清单的 SHA-256 完全相同。模型负责产生音符，吉他采样器负责发声。本次现场运行有 4 个 AMT 音符和 4 个旋律补全音符。Edge 本机版走 `controlled_amt`，回应经 MIDI 返回，网页钢琴启动次数为零。
+
+同一段 WAV 经过 Windows 虚拟 MIDI 端口和真实 PortAudio 播放流时，输入有效电平为 −33.50 dBFS，现场版回应为 −32.44 dBFS，网页版回应为 −32.91 dBFS。测量使用 20 ms 帧，保留距各段最响帧 20 dB 以内的帧，再求均方根。该值描述数字信号，耳机处的声压取决于声卡混音和播放设置。[本次音频与模型核验](../results/guitar_tracking/reply-audio.json)
 
 ## 用同一段 WAV 试两种软件
 
@@ -38,6 +48,12 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe code\guitar_midi.py replay examples\guitar\call.wav
+```
+
+回放在输入结束后保持监听 15 秒，让 AI 回应通过声卡发声。较慢的模型可以加 `--reply-wait 30`。要离线听完整的原句与回应，可用随附的现场回应 MIDI 文件重新生成试听，也可直接在此命令上调整增益。
+
+```powershell
+.\.venv\Scripts\python.exe code\guitar_midi.py render examples\guitar\call.wav examples\guitar\reply.mid --out "$env:TEMP\guitar-dialogue.wav" --reply-gain-db 0
 ```
 
 只想看看识别出了哪些音时，可以直接导出标准 MIDI。用琴卷帘打开文件即可查看。这个命令也适用于没有声卡和虚拟端口的电脑。
@@ -75,7 +91,7 @@ python -m venv .venv
 
 延迟取实际发送所需的最后一个采样时刻。为避免 ±50 ms 的命中条件截短尾部，延迟统计另用 ±250 ms 配对，P1、P2 分别匹配到 3,500 和 3,330 个音。吉他录音的参考时钟是逐弦 MIDI 拾音器。用已知起音采样点的合成拨弦覆盖 49 个半音和三档力度，每个采样率 147 次，44.1、48 kHz 的发送延迟 P95 分别为 34.92、30.00 ms。两种采样率各回放 60 秒数字静音，均为零触发。声卡采集缓冲、操作系统调度、音源与扬声器带来的延迟需要在实物上另测。
 
-交付版本将同一段 `call.wav` 通过 Windows 上的 loopMIDI 分别送入两个应用。现场版收到 8 个音，输出了 8 个配对的回应音，其中 6 个来自 AMT，2 个来自旋律补全。Edge 的本机模型收到相同的 8 个音，通过 `controlled_amt` 路径生成 9 个回应音。网页在吉他输入阶段没有启动钢琴声音，回应阶段测得非零的 Web Audio 输出。页面开头的试听取自同一 MIDI 原句的另一次采样，4 个 AMT 音符和 4 个补全音符经项目的 4Front Piano 渲染成立体声，并按现场版日志中的播放时刻与吉他对齐。这些检查使用 WAV 回放，现场真琴和硬件效果器仍待实测。[最终联调记录](../results/guitar_tracking/integration.json)
+首版钢琴回应的历史联调将同一段 `call.wav` 通过 Windows 上的 loopMIDI 分别送入两个应用。现场版收到 8 个音，输出了 8 个配对的回应音，其中 6 个来自 AMT，2 个来自旋律补全。Edge 的本机模型收到相同的 8 个音，通过 `controlled_amt` 路径生成 9 个回应音。网页在吉他输入阶段没有启动钢琴声音，回应阶段测得非零的 Web Audio 输出。旧版钢琴回应试听取自同一 MIDI 原句的另一次采样，4 个 AMT 音符和 4 个补全音符经项目的 4Front Piano 渲染成立体声，并按现场版日志中的播放时刻与吉他对齐。这些检查使用 WAV 回放，现场真琴和硬件效果器仍待实测。[最终联调记录](../results/guitar_tracking/integration.json)
 
 ## 复测与录音来源
 
@@ -95,4 +111,4 @@ EGFxSet 的逐音 JSON 同时给出源文件相对路径和参考音高。将对
 .\.venv\Scripts\python.exe code\evaluate_guitar.py D:\EGFxSet --isolated-manifest results\guitar_tracking\EGFxSet-heldout.json --tracker-sha256 $frozen
 ```
 
-`examples/guitar/call.wav` 节选自镜像中的 `P1_scales_A.wav` 前 3.65 秒。原始演奏来自 Hegel Pedroza、Wallace Abreu、Ryan M. Corey 和 Iran R. Roman 的 Guitar-TECHS（ICASSP 2025），镜像由 ryangowe 整理。`dialogue.wav` 使用同一节选并叠入本项目生成的回应。两段随附示例音频按 CC BY 4.0 提供。[录音与许可说明](https://guitar-techs.github.io/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+`examples/guitar/call.wav` 节选自镜像中的 `P1_scales_A.wav` 前 3.65 秒。原始演奏来自 Hegel Pedroza、Wallace Abreu、Ryan M. Corey 和 Iran R. Roman 的 Guitar-TECHS（ICASSP 2025），镜像由 ryangowe 整理。`dialogue.wav` 使用同一节选并叠入本项目生成的回应。`same-guitar.wav` 保留同一原句，并用其中的拨弦采样演奏随附 `reply.mid` 的旋律。三段随附示例音频按 CC BY 4.0 提供。[录音与许可说明](https://guitar-techs.github.io/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
