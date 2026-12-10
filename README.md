@@ -12,7 +12,7 @@ An ordinary electric guitar can supply the call through a Hi-Z audio interface. 
 
 The repository is published through GitHub Pages and archived on Zenodo. GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision; the stable all-versions concept DOI is [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
 
-The original Stanford AMT Small and the jazz and CRD adapters used in the browser instrument are available to download. The paper's reported experiments use the frozen original. [下载三版模型 / GitHub Release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1) · [Loading instructions and model sources](models/README.md)
+The browser instrument captures both hands, including a sustained chord under a moving melody, and plays simultaneous notes in the AMT's reply. The original, jazz and CRD accompaniment models can answer the same phrase for comparison. The paper's reported experiments use the frozen original. [运行双手和弦接句 / Run the browser instrument](integrations/motif-dialogue-web/browser/README.md) · [Model downloads and sources](models/README.md)
 
 ## Live Demo
 

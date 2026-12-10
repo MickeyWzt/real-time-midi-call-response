@@ -1,0 +1,192 @@
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { color: var(--text); background: var(--bg); }
+button, select, input { color: inherit; font: inherit; }
+button, summary, select { cursor: pointer; }
+button, select { border: 0; background: none; }
+button { padding: 0; }
+button:disabled { cursor: default; }
+:where(button, select, input, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.instrument-icon { display: block; width: 18px; height: 18px; flex: none; }
+
+.studio {
+  width: min(calc(100% - 2 * var(--page-gutter)), 1440px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--studio-padding);
+}
+.piano-header, .identity, .header-actions, .demo-button, .timbre-select, .instrument-tools,
+.playing-controls, .range-control, .range-label, .session-status { display: flex; align-items: center; }
+.piano-header { position: relative; z-index: 3; justify-content: space-between; gap: 16px; margin: 0 4px 18px; }
+.identity { min-width: 0; gap: 16px; align-items: baseline; }
+.identity h1 { display: flex; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: .06em; }
+.identity h1::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
+.note-hint { color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
+.narrow-hint { display: none; }
+.header-actions { gap: 8px; font-size: 13px; }
+.timbre-select, .demo-button, .settings summary { height: 38px; border-radius: 22px; }
+.timbre-select { position: relative; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.timbre-select select { appearance: none; padding: 0 29px 0 15px; height: 100%; border-radius: inherit; }
+.timbre-select .instrument-icon { position: absolute; right: 10px; width: 12px; pointer-events: none; }
+.demo-button { justify-content: center; gap: 6px; padding: 0 16px; color: white; background: var(--text); font-weight: 500; }
+.demo-button .instrument-icon { width: 13px; height: 13px; }
+.demo-button:hover { background: #374151; }
+.settings { position: relative; }
+.settings summary { list-style: none; display: grid; place-items: center; width: 38px; color: var(--muted); }
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary:hover, .settings[open] summary { background: var(--line); color: var(--text); }
+.settings-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); width: min(270px, calc(100vw - 32px));
+  padding: 10px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 4px 8px #17212b09, 0 16px 40px #17212b16;
+}
+.setting-row, .intent-control { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.setting-row > span, .intent-control > span:first-child { color: var(--muted); }
+.model-download { min-height: 36px; padding-inline: 8px; border-radius: 6px; color: var(--text); }
+.model-download:hover:enabled { background: var(--line); }
+.model-download:disabled { color: var(--quiet); }
+.settings-panel select { max-width: 140px; min-height: 38px; border-radius: 4px; }
+.switch { appearance: none; display: inline-block; position: relative; width: 30px; height: 18px; margin: 0; border: 1px solid #7c8390; border-radius: 12px; background: var(--surface); cursor: pointer; }
+.switch::before { content: ""; position: absolute; width: 12px; height: 12px; inset: 2px auto auto 2px; border-radius: 50%; background: var(--quiet); transition: transform .16s ease-out; }
+.switch:checked { border-color: var(--text); background: var(--text); }
+.switch:checked::before { background: white; transform: translateX(12px); }
+.select-wrap, .device-button, .device-picker { display: flex; align-items: center; gap: 8px; }
+.select-wrap .instrument-icon { display: none; }
+.device-button, .device-picker { width: 100%; min-height: 44px; margin-top: 4px; border-top: 1px solid var(--line); }
+.device-button:disabled { color: var(--quiet); }
+.device-picker select { flex: 1; min-width: 0; max-width: 100%; }
+
+.instrument { min-width: 0; }
+.piano-case {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--air-height) var(--cheek) var(--frame-bottom);
+  background: var(--paper);
+  border: 1px solid #eceae7;
+  border-radius: clamp(20px, 3vw, 48px);
+}
+.piano-case::before {
+  position: absolute; content: ""; inset: var(--air-height) 0 0; z-index: -1;
+  background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px #0f172a07;
+}
+.manual { position: relative; height: var(--key-height); isolation: isolate; touch-action: none; user-select: none; }
+.piano-key {
+  position: absolute; top: 0; transform: translateX(-50%); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: none;
+  transition: transform 80ms ease-out, background-color 120ms ease-out, box-shadow 80ms ease-out;
+}
+.piano-key.white {
+  height: 100%; color: var(--muted); background: var(--surface); border: 1px solid var(--line);
+  border-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 4px 0 var(--line);
+}
+.piano-key.black {
+  z-index: 1; height: 62%; color: #e5e7eb; background: var(--black-key); border-radius: 0 0 6px 6px;
+  box-shadow: 0 3px 0 var(--black-edge), 0 5px 10px #0f172a1c;
+}
+.piano-key[aria-pressed="true"] { transform: translate(-50%, 3px); }
+.piano-key.white[aria-pressed="true"] { background: var(--key-tint); box-shadow: 0 1px 0 var(--line); }
+.piano-key.black[aria-pressed="true"] { background: color-mix(in srgb, var(--key-accent) 48%, var(--black-key)); box-shadow: 0 1px 0 var(--black-edge); }
+.piano-key:focus-visible { outline-offset: -4px; }
+.piano-key.black:focus-visible { outline-color: white; }
+@media (hover: hover) {
+  .piano-key.white:hover:not([aria-pressed="true"]) { background: #f9fafb; }
+  .piano-key.black:hover:not([aria-pressed="true"]) { background: #374151; }
+}
+.key-label { position: absolute; left: 0; right: 0; bottom: 6.5%; display: grid; justify-items: center; gap: 5px; line-height: 1.2; pointer-events: none; }
+.black .key-label { bottom: 8%; }
+.pitch-label { font-size: clamp(13px, 1.12vw, 17px); font-weight: 500; }
+.binding-label { font-size: clamp(12px, 1vw, 15px); color: var(--quiet); }
+.black .pitch-label, .black .binding-label { font-size: clamp(11px, .98vw, 14px); }
+.black .binding-label { color: #b3bcc9; }
+.black[aria-pressed="true"] .binding-label { color: #f8fafc; }
+.hide-labels .key-label { visibility: hidden; }
+
+/* The airborne notes and the keys share an origin and a pitch coordinate.
+   Press, release and resize never create a second glyph. */
+.note-field { display: block; position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--air-height); pointer-events: none; }
+
+.instrument-tools { justify-content: space-between; gap: 12px; padding: 10px 5px 0; color: var(--muted); font-size: 13px; }
+.range-control, .playing-controls { gap: 8px; }
+.range-control button { display: grid; place-items: center; width: 32px; height: 40px; border-radius: 20px; color: var(--muted); }
+.range-control .instrument-icon { width: 13px; height: 13px; }
+.range-control button:hover:enabled, .session-button:hover { background: var(--line); color: var(--text); }
+.range-control button:disabled { opacity: .45; }
+.range-label { gap: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range-label i { font-style: normal; }
+.playing-controls { gap: 16px; }
+.session-status { gap: 6px; line-height: 1.5; }
+.skip-button { min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+.session-button { min-height: 36px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 20px; color: var(--text); white-space: nowrap; }
+.audio-error { margin: 8px; font-size: 13px; color: #87463d; }
+
+.instrument-tools { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; }
+.playing-controls { display: contents; }
+.model-picker, .model-options, .dialogue-actions { display: flex; align-items: center; }
+.model-picker { gap: 10px; }
+.model-label { white-space: nowrap; }
+.model-options { padding: 2px; gap: 2px; border-radius: 24px; background: #efeeeb; }
+.model-options label { position: relative; cursor: pointer; }
+.model-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.model-options span { display: grid; place-items: center; min-width: 52px; min-height: 40px; padding-inline: 8px; border-radius: 20px; }
+.model-options input:checked + span { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: 0 1px 3px #1f293728; }
+.model-options input:checked + span::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 6px); width: 12px; height: 2px; border-radius: 2px; background: currentColor; }
+.model-options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+.dialogue-actions { grid-column: -2 / -1; gap: 12px; justify-content: flex-end; }
+.session-button { min-height: 44px; padding-inline: 16px; background: var(--text); border-color: var(--text); color: var(--surface); }
+.session-button:hover { background: #374151; color: var(--surface); }
+.replay-button { min-height: 44px; padding-inline: 4px; font-weight: 550; color: var(--focus); white-space: nowrap; }
+.replay-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 930px) {
+  .instrument-tools { grid-template-columns: auto 1fr; gap: 4px 12px; }
+  .model-picker { justify-self: end; }
+  .dialogue-actions { grid-column: 1 / -1; width: 100%; }
+  .dialogue-actions .session-status { margin-right: auto; max-width: none; }
+}
+
+@media (max-width: 720px) {
+  :root { --air-height: clamp(190px, 42svh, 340px); --key-height: clamp(152px, 26svh, 224px); }
+  .piano-header { margin-bottom: 14px; gap: 8px; }
+  .identity { gap: 9px; }
+  .identity h1 { gap: 7px; font-size: 16px; }
+  .note-hint { font-size: 12px; }
+  .wide-hint { display: none; }
+  .narrow-hint { display: inline; }
+  .header-actions { gap: 4px; font-size: 12px; }
+  .timbre-select select { padding: 0 22px 0 10px; }
+  .timbre-select .instrument-icon { right: 7px; width: 10px; }
+  .demo-button { gap: 4px; padding: 0 11px; }
+  .settings summary { width: 32px; }
+  .key-label { gap: 4px; }
+  .instrument-tools { padding-inline: 0; gap: 4px; font-size: 12px; }
+  .range-control, .playing-controls { gap: 4px; }
+  .range-control button { width: 26px; height: 44px; }
+  .session-status { max-width: 13em; }
+  .session-button { padding-inline: 9px; }
+  .model-options span { min-width: 44px; min-height: 44px; }
+  .model-picker { gap: 6px; }
+  .dialogue-actions { gap: 8px; }
+}
+@media (max-width: 350px) {
+  .model-picker .model-label { display: none; }
+}
+@media (max-width: 400px) {
+  .identity .note-hint { display: none; }
+  .session-status { max-width: 9em; }
+}
+@media (max-height: 520px) {
+  :root { --air-height: clamp(90px, 32svh, 158px); --key-height: clamp(112px, 32svh, 158px); }
+  .studio { padding-block: 10px; }
+  .piano-header { margin-bottom: 8px; }
+  .instrument-tools { padding-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piano-key, .switch::before { transition: none; }
+}

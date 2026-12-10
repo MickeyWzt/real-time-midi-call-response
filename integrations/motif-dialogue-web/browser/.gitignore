@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+public/api/model/chunks/
+public/piano/autumn/
+src/model/amt-variants.onnx

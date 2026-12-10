@@ -10,6 +10,8 @@ These three checkpoints power the **原版**, **爵士** and **CRD** choices in 
 
 ## Load a model locally
 
+To play chords and a melody together, or compare all three models on the same call, run the browser instrument. It includes MIDI input, the website's AMT decoder and polyphonic playback. [Browser source and setup](../integrations/motif-dialogue-web/browser/README.md)
+
 Extract the archives into one directory so it contains `original/config.json` and, for the tuned versions, `jazz/adapter_config.json` or `crd/adapter_config.json`. Run this example from that directory. The tested environment used PyTorch 2.11.0, Transformers 5.9.0 and PEFT 0.20.0.
 
 ```python
