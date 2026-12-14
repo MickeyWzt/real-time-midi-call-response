@@ -1,0 +1,231 @@
+{
+  "v8": {
+    "hands": [
+      24,
+      24
+    ],
+    "chord": [
+      12,
+      12
+    ],
+    "single_key": [
+      12,
+      12
+    ],
+    "line": [
+      6,
+      6
+    ]
+  },
+  "v9": {
+    "hands": [
+      24,
+      24
+    ],
+    "chord": [
+      12,
+      12
+    ],
+    "single_key": [
+      12,
+      12
+    ],
+    "line": [
+      6,
+      6
+    ]
+  },
+  "identical_gpu_and_browser": 54,
+  "v8_touch": {
+    "performance": {
+      "notes": 57220,
+      "phrases": 1340,
+      "fixed_92_mae": 30.38532066345215,
+      "call_mean_mae": 13.080841064453125,
+      "learned_mae": 10.595088958740234,
+      "within_phrase_correlation": 0.5195285677909851,
+      "centered_std": 7.818154811859131,
+      "reference_centered_std": 13.553557395935059
+    },
+    "crd": {
+      "notes": 2958,
+      "phrases": 60,
+      "fixed_92_mae": 13.823867797851562,
+      "call_mean_mae": 10.086791038513184,
+      "learned_mae": 7.914131164550781,
+      "within_phrase_correlation": 0.6017439961433411,
+      "centered_std": 8.36136531829834,
+      "reference_centered_std": 13.598044395446777
+    },
+    "line": {
+      "notes": 757,
+      "phrases": 60,
+      "fixed_92_mae": 13.136063575744629,
+      "call_mean_mae": 5.839455604553223,
+      "learned_mae": 5.669748783111572,
+      "within_phrase_correlation": 0.31259533762931824,
+      "centered_std": 2.4694159030914307,
+      "reference_centered_std": 7.304986953735352
+    },
+    "piano": {
+      "notes": 1922,
+      "phrases": 60,
+      "fixed_92_mae": 14.026535034179688,
+      "call_mean_mae": 9.171000480651855,
+      "learned_mae": 8.160249710083008,
+      "within_phrase_correlation": 0.4568566083908081,
+      "centered_std": 6.066834926605225,
+      "reference_centered_std": 12.29980754852295
+    }
+  },
+  "v9_touch": {
+    "performance": {
+      "notes": 57220,
+      "phrases": 1340,
+      "fixed_92_mae": 30.38532066345215,
+      "call_mean_mae": 13.080841064453125,
+      "learned_mae": 10.393691062927246,
+      "within_phrase_correlation": 0.5586808323860168,
+      "centered_std": 10.223496437072754,
+      "reference_centered_std": 13.553557395935059
+    },
+    "crd": {
+      "notes": 2958,
+      "phrases": 60,
+      "fixed_92_mae": 13.823867797851562,
+      "call_mean_mae": 10.086791038513184,
+      "learned_mae": 8.27011489868164,
+      "within_phrase_correlation": 0.6077545285224915,
+      "centered_std": 11.43224048614502,
+      "reference_centered_std": 13.598044395446777
+    },
+    "line": {
+      "notes": 757,
+      "phrases": 60,
+      "fixed_92_mae": 13.136063575744629,
+      "call_mean_mae": 5.839455604553223,
+      "learned_mae": 5.4808454513549805,
+      "within_phrase_correlation": 0.3929974436759949,
+      "centered_std": 3.701669454574585,
+      "reference_centered_std": 7.304986953735352
+    },
+    "piano": {
+      "notes": 1922,
+      "phrases": 60,
+      "fixed_92_mae": 14.026535034179688,
+      "call_mean_mae": 9.171000480651855,
+      "learned_mae": 8.778355598449707,
+      "within_phrase_correlation": 0.4455876052379608,
+      "centered_std": 8.893028259277344,
+      "reference_centered_std": 12.29980754852295
+    }
+  },
+  "pauses": {
+    "performance": [
+      1340,
+      {
+        "old": [
+          81,
+          0.608
+        ],
+        "learned": [
+          51,
+          0.378
+        ],
+        "live": [
+          71,
+          0.378
+        ]
+      }
+    ],
+    "crd": [
+      60,
+      {
+        "old": [
+          0,
+          0.679
+        ],
+        "learned": [
+          1,
+          0.24
+        ],
+        "live": [
+          1,
+          0.26
+        ]
+      }
+    ],
+    "piano": [
+      60,
+      {
+        "old": [
+          5,
+          0.834
+        ],
+        "learned": [
+          4,
+          0.312
+        ],
+        "live": [
+          4,
+          0.312
+        ]
+      }
+    ],
+    "line": [
+      60,
+      {
+        "old": [
+          16,
+          0.452
+        ],
+        "learned": [
+          5,
+          0.531
+        ],
+        "live": [
+          6,
+          0.531
+        ]
+      }
+    ]
+  },
+  "long": {
+    "default": {
+      "nll": {
+        "crd": 1.92357,
+        "line": 2.22632,
+        "piano": 1.87942,
+        "performance": 2.30861
+      },
+      "counts": {
+        "crd": 57,
+        "line": 53,
+        "piano": 57,
+        "performance": 76
+      },
+      "late_pitch_nll": [
+        1.0658414363861084,
+        1.2773230075836182
+      ]
+    },
+    "steady": {
+      "nll": {
+        "crd": 1.91501,
+        "line": 2.22145,
+        "piano": 1.8716,
+        "performance": 2.29187
+      },
+      "counts": {
+        "crd": 57,
+        "line": 53,
+        "piano": 57,
+        "performance": 76
+      },
+      "late_pitch_nll": [
+        1.0682387351989746,
+        1.2605652809143066
+      ]
+    }
+  }
+}

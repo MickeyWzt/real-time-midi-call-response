@@ -3,18 +3,19 @@ import type { EnhancedResponse } from "../api/responseClient";
 import { cachedBytes, downloadWeights, modelBytes } from "./modelCache";
 import { chooseFolder, hasLauncher, rememberedFile, remember, forget, type SavedWeight, type LocalWeights } from "./localFiles";
 import type { GenerationChoice } from "./variants";
+import type { EmitNote, GroupTiming } from "./phraseDecoder";
 
 type Phase = "checking" | "idle" | "downloading" | "loading" | "ready" | "error";
 interface ModelState { phase: Phase; bytes: number; message: string }
 type Result = Pick<EnhancedResponse, "engine" | "engineStatus" | "fallbackReason">;
 interface Reply {
-  note: (note: ScheduledNote) => void;
+  note: EmitNote;
   resolve: (result: Result) => void;
   reject: (error: Error) => void;
   detach: () => void;
 }
 type WorkerEvent = { type: "ready" } | { type:"error"; id?:number; message:string } |
-  {type:"note"; id:number; note:ScheduledNote} | {type:"done"; id:number; engine:Result["engine"]};
+  {type:"note"; id:number; note:ScheduledNote; groupEnd?:GroupTiming} | {type:"done"; id:number; engine:Result["engine"]};
 const aborted = () => new DOMException("已取消", "AbortError");
 
 export class BrowserModel {
@@ -30,6 +31,7 @@ export class BrowserModel {
   private source: LocalWeights | undefined = hasLauncher() ? "launcher" : undefined;
   private handle?: SavedWeight;
   private inspection?: Promise<void>;
+  private primeTimer?: number;
 
   get storage() {
     if (this.source === "launcher") return "launcher";
@@ -173,14 +175,16 @@ export class BrowserModel {
         if (id === undefined) return;
         const reply = this.replies.get(id);
         if (!reply) return;
-        if (data.type === "note") { reply.note(data.note); return; }
+        if (data.type === "note") { reply.note(data.note,data.groupEnd); return; }
         this.replies.delete(id);
         reply.detach();
         if (data.type === "error") reply.reject(new Error(data.message));
         else reply.resolve({engine:data.engine, engineStatus:"ready",
           fallbackReason:data.engine === "motif_fallback" ? "empty_or_unusable_generation" : null});
       };
-      worker.postMessage({type:"load", source:this.source});
+      const gpu = this.source === "launcher" &&
+        document.querySelector<HTMLMetaElement>('meta[name="mfp-local-device"]')?.content === "cuda";
+      worker.postMessage({type:"load", source:this.source, gpu});
     });
     this.loading = loading;
     try { await loading; }
@@ -190,7 +194,17 @@ export class BrowserModel {
     } finally { if (this.loading === loading) this.loading = null; }
   }
 
-  generate(notes: CapturedNote[], signal: AbortSignal, onNote: (note: ScheduledNote) => void, choice: GenerationChoice): Promise<Result> {
+  prime(notes: CapturedNote[], variant: GenerationChoice["variant"]) {
+    if (!this.worker || this.state.phase !== "ready" || this.replies.size) return;
+    window.clearTimeout(this.primeTimer);
+    // Keys in a chord often lift within a few milliseconds of one another.
+    this.primeTimer = window.setTimeout(() => {
+      if (!this.replies.size) this.worker?.postMessage({type:"prime", notes, variant});
+    }, 14);
+  }
+
+  generate(notes: CapturedNote[], signal: AbortSignal, onNote: EmitNote, choice: GenerationChoice): Promise<Result> {
+    window.clearTimeout(this.primeTimer);
     if (!this.worker || this.state.phase !== "ready") return Promise.reject(new Error("模型尚未就绪"));
     if (signal.aborted) return Promise.reject(aborted());
     const worker = this.worker, id = ++this.nextId;
@@ -207,6 +221,7 @@ export class BrowserModel {
   }
 
   private disposeWorker(error: Error) {
+    window.clearTimeout(this.primeTimer);
     this.worker?.terminate();
     this.worker = null;
     this.rejectLoad?.(error);

@@ -17,14 +17,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RELEASES = "https://github.com/MickeyWzt/real-time-midi-call-response/releases/download"
-PACK = "amt-piano-v7.zip"
-PACK_SHA256 = "5b194178ce68282c42346c7f0b55f792b5eec5f7f45f91de18e1a659b05b677f"
+PACK = "amt-piano-v9.zip"
+PACK_SHA256 = "16ee0c824bf1393f7bedd6cb9e27f85ac0ec33afbf73f22a878c437ba6e6721c"
 FILES = {
-    "browser/amt-variants.onnx": "063442e5ef49523ba94812080bd2530b11b76ba489bf1f7fa91ace09a4e60913",
+    "browser/amt-variants.onnx": "a3fa7db5bf57596743a8cf6433de48e5b8e1453f995e58eaa7e28c617ae519ad",
     "jazz/adapter_config.json": "0d4cd65bd4d6f075d5e9e2aff669c6005056400d6aa6bcd156bcc753a01790de",
     "jazz/adapter_model.safetensors": "85eebe6d4b51743c6c9338feeefdee6668712c5af8df93b89531fef5a8817f6f",
     "crd/adapter_config.json": "0d4cd65bd4d6f075d5e9e2aff669c6005056400d6aa6bcd156bcc753a01790de",
-    "crd/adapter_model.safetensors": "56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e"
+    "crd/adapter_model.safetensors": "56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e",
+    "long/adapter_config.json": "0d4cd65bd4d6f075d5e9e2aff669c6005056400d6aa6bcd156bcc753a01790de",
+    "long/adapter_model.safetensors": "cc9adcd398ee6a6b2f0d85b82c16bb7c8dd76029adcc258eed7fea14decc8ec5"
 }
 
 
@@ -102,7 +104,7 @@ def prepare(args, temporary):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--graph-zip", type=Path, help="Use the matching amt-piano-v7.zip archive")
+    parser.add_argument("--graph-zip", type=Path, help="Use the matching amt-piano-v9.zip archive")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--local", action="store_true", help="Reuse a local checkpoint without copying chunks")
     group.add_argument("--original-zip", type=Path, help="Use an existing amt-models-v1 original checkpoint ZIP")

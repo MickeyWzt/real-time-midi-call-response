@@ -16,6 +16,7 @@ export type SessionAction =
   | { type: "FIRST_NOTE" }
   | { type: "SET_INTENT"; intent: ResponseIntent }
   | { type: "BOUNDARY"; intent: ConcreteIntent }
+  | { type: "CONTINUE_INPUT" }
   | { type: "RESPONSE_READY" }
   | { type: "RESPONSE_FINISHED" }
   | { type: "GENERATION_FAILED" }
@@ -44,6 +45,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
   if (action.type === "FIRST_NOTE") return state.armed ? { ...state, phase: "listening" } : state;
   if (action.type === "SET_INTENT") return { ...state, requestedIntent: action.intent };
   if (action.type === "BOUNDARY") return { ...state, phase: "understanding", activeIntent: action.intent };
+  if (action.type === "CONTINUE_INPUT") return { ...state, phase:"listening", activeIntent:null };
   if (action.type === "RESPONSE_READY") return { ...state, phase: "responding" };
   if (action.type === "RESPONSE_FINISHED" || action.type === "SKIP" || action.type === "GENERATION_FAILED") return finishRound(state);
   if (action.type === "PANIC") return { ...state, phase: "idle", activeIntent: null };

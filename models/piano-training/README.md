@@ -24,3 +24,27 @@ python piano_pedal.py
 Check `data/expressive_piano_v1/manifest.json` against [the saved manifest](corpus-manifest.json). The JSONL hash reflects Windows line endings. Use the counts for cross-platform checks. The sequence uses 6,107 examples for response loss, 1,664 comparisons against synthetic copies and 1,120 timing-perturbed comparisons with additional regularization examples. These preferences are constructed. No listener votes enter training.
 
 Under `runs/expressive_piano_v1/`, the selected LoRA checkpoints were `step-1527`, `dialogue/step-416` and `timing/step-280`. The last one supplies CRD in V7 and V8. The performance networks export `touch/touch.json` and `pedal/pedal.json`. Training on other hardware or software may yield different weights. Use the published artifacts for fixed-weight replication.
+
+## Continue to V9
+
+```sh
+python train_piano_resolution.py
+python train_piano_exchange.py
+python balance_piano.py
+python piano_voicing.py
+python piano_pauses.py
+python piano_pauses.py --test
+```
+
+The first two stages use 2,040 training pairs and 1,280 synthetic preference comparisons. The deployed long-call adapter, `balance/steady`, averages corresponding LoRA tensors from `timing/step-280`, `resolution/step-340` and `exchange/step-640`. This is a parameter average along a shared training trajectory. The short-call adapter remains `timing/step-280`. The updated velocity and pause parameters live in `voicing/voicing.json` and `pauses/delay.json`. V9 keeps the V7 pedal model. See [the evaluation and limitations](../../results/piano-dialogue/README.md).
+
+## Rebuild the published V9 graph from released weights
+
+In the [browser directory](../../integrations/motif-dialogue-web/browser/README.md) run `python prepare_models.py` to install the released adapters, or use its local option. Then run the following, changing the base path if needed.
+
+```sh
+python scripts/build-browser-amt.py ../../../models/piano-training/original/pytorch_model.bin
+python scripts/build-model-variants.py --jazz adapters/jazz --crd adapters/crd --long adapters/long
+```
+
+The exporter pins the three release hashes. Preserve the published graph for comparisons and use a separate checkout with updated hashes for a new experiment.

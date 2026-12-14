@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SilenceBoundary, analyzePhrase } from "./phrase";
+import { SilenceBoundary, analyzePhrase, localPause } from "./phrase";
 import type { CapturedNote } from "./types";
 
 const note = (midi: number, start: number, end = start + 0.2): CapturedNote => ({
@@ -7,6 +7,14 @@ const note = (midi: number, start: number, end = start + 0.2): CapturedNote => (
   velocity: 90,
   start,
   end,
+});
+
+it("waits through rests in repeated-key figures and accounts for held chord releases", () => {
+  const repeated=[0,.24,.64,.8,1.28,1.44].map(t=>note(62,t,t+.1));
+  expect(localPause(repeated,.9)).toBeGreaterThan(.54);
+  const chord=[48,55,67].map(m=>note(m,15,15.65));
+  expect(localPause(chord,1.4)).toBeCloseTo(.49,4);
+  expect(localPause(chord.map(n=>({...n,start:n.start+500,end:n.end+500})),1.4)).toBeCloseTo(.49,4);
 });
 
 describe("SilenceBoundary", () => {

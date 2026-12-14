@@ -1,4 +1,4 @@
-"""Add the two pinned PEFT adapters to the v4 AMT graph (onnx 1.17, numpy, safetensors)."""
+"""Add pinned PEFT adapters to the v4 AMT graph (onnx 1.17, numpy, safetensors)."""
 import argparse
 import hashlib
 import json
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADAPTERS = {
     "jazz": "85eebe6d4b51743c6c9338feeefdee6668712c5af8df93b89531fef5a8817f6f",
     "crd": "56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e",
+    "long": "cc9adcd398ee6a6b2f0d85b82c16bb7c8dd76029adcc258eed7fea14decc8ec5",
 }
 
 
@@ -30,9 +31,9 @@ def load_adapter(directory, expected_hash):
     return tensors
 
 
-def build(jazz, crd):
+def build(jazz, crd, long):
     graph = onnx.load(ROOT / "public/model/amt.onnx", load_external_data=False)
-    adapters = [load_adapter(jazz, ADAPTERS["jazz"]), load_adapter(crd, ADAPTERS["crd"])]
+    adapters = [load_adapter(p, ADAPTERS[k]) for p,k in [(jazz,"jazz"), (crd,"crd"), (long,"long")]]
     graph.graph.input.append(helper.make_tensor_value_info("variant", TensorProto.INT32, []))
     # Only project vocabulary rows that the arrival-time sampler can see.
     graph.graph.input.append(helper.make_tensor_value_info("rows", TensorProto.INT32, ["choices"]))
@@ -80,5 +81,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jazz", type=Path, required=True, help="round2_wjd/relation/final_adapter")
     parser.add_argument("--crd", type=Path, required=True, help="expressive_piano_v1/timing/step-280")
+    parser.add_argument("--long", type=Path, required=True, help="expressive_piano_v1/balance/steady")
     args = parser.parse_args()
-    build(args.jazz, args.crd)
+    build(args.jazz, args.crd, args.long)

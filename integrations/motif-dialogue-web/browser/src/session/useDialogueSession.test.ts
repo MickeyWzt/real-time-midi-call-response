@@ -163,6 +163,31 @@ it("cancels early local predictions when the player continues and never plays th
   expect(play.mock.calls.map(c => c[0])).toEqual([48,55,67,71]);
 });
 
+it("retains the original phrase if a human resumes after confirmation but before sound", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({json:async () => ({engine:"browser_amt"})}));
+  vi.spyOn(BrowserModel.prototype,"activate").mockResolvedValue(undefined);
+  vi.spyOn(PianoEngine.prototype,"unlock").mockResolvedValue(undefined);
+  const played=vi.spyOn(PianoEngine.prototype,"noteOn").mockResolvedValue(undefined);
+  const generate=vi.spyOn(BrowserModel.prototype,"generate").mockImplementation(async (notes,_signal,emit) => {
+    await new Promise(resolve=>setTimeout(resolve,1600));
+    emit({midi:notes.length===3?74:76,start:0,duration:.15,velocity:90});
+    return {engine:"controlled_amt",engineStatus:"ready",fallbackReason:null};
+  });
+  const {result}=renderHook(()=>useDialogueSession("floating"));
+  await act(async()=>{await result.current.arm();});
+  act(()=>[48,52,55].forEach(m=>result.current.noteOn(m,85,"midi")));
+  await act(async()=>{await vi.advanceTimersByTimeAsync(650);});
+  act(()=>[48,52,55].forEach(m=>result.current.noteOff(m,"midi")));
+  await act(async()=>{await vi.advanceTimersByTimeAsync(750);});
+  expect(result.current.state.phase).toBe("understanding");
+  act(()=>{result.current.noteOn(68,88,"midi");result.current.noteOff(68,"midi");});
+  expect(generate.mock.calls[0][1].aborted).toBe(true);
+  await act(async()=>{await vi.advanceTimersByTimeAsync(2600);});
+  expect(generate.mock.calls[1][0].map(n=>n.midi)).toEqual([48,52,55,68]);
+  expect(played.mock.calls.map(c=>c[0])).toEqual([48,52,55,68,76]);
+});
+
 it("keeps the full bass note under changing right-hand notes in the model prompt", async () => {
   vi.useFakeTimers();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => ({ engine: "browser_amt" }) }));

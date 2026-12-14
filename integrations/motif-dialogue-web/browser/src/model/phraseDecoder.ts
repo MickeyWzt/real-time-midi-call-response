@@ -80,6 +80,19 @@ function prepareCall(notes: CapturedNote[]) {
   return { plan, prompt: call };
 }
 
+// Only fully released notes strictly before the first held attack can be
+// prefetched. The worker compares every token again against the final prompt.
+export function promptTokens(notes: CapturedNote[]) {
+  const {prompt} = prepareCall(notes);
+  const tokens = [AUTOREGRESS];
+  for (const note of prompt) {
+    const tick = roundEven(note.start * TICKS);
+    if (tick >= DUR || tokens.length >= 1 + HISTORY_EVENTS * 3) return [];
+    tokens.push(tick, DUR + clamp(roundEven(note.duration * TICKS), 1, NOTE-DUR-1), NOTE + note.midi);
+  }
+  return tokens;
+}
+
 function rejectedPitch(midi: number, accepted: number[]) {
   if (accepted.at(-1) === midi && accepted.at(-2) === midi) return true;
   const total = accepted.length + 1;
@@ -212,8 +225,11 @@ function emitRescue(prompt: ScheduledNote[], plan: ResponsePlan, emit: (note: Sc
   }
 }
 
+export interface GroupTiming { intervalMs: number; decodeMs: number }
+export type EmitNote = (note: ScheduledNote, groupEnd?: GroupTiming) => void;
+
 export async function generatePhrase(
-  notes: CapturedNote[], predict: Predict, emit: (note: ScheduledNote) => void, cancelled: () => boolean,
+  notes: CapturedNote[], predict: Predict, emit: EmitNote, cancelled: () => boolean,
   random = Math.random, responseRole?: number,
 ): Promise<EngineName> {
   const checkActive = () => {
@@ -239,7 +255,22 @@ export async function generatePhrase(
   const accepted: number[] = [];
   const onsetPitches = new Set<number>();
   const lastAttack = new Map<number, number>();
-  let previous: ScheduledNote | undefined;
+  let group: AmtEvent[] = [];
+  let firstDecodedAt = 0;
+  const flush = (nextTick?: number) => {
+    const intervalMs = nextTick === undefined ? 0 : (nextTick - group[0].tick) * 10;
+    const timing = { intervalMs, decodeMs: performance.now() - firstDecodedAt };
+    group.forEach((note, i) => {
+      checkActive();
+      const next = group[i+1]?.tick ?? nextTick;
+      const ticks = plan.monophonic && next !== undefined
+        ? Math.min(note.durationTicks, next-note.tick) : note.durationTicks;
+      const item = { midi:note.midi, velocity:touch(note,group,nextTick), start:note.tick/TICKS, duration:ticks/TICKS };
+      if (i === group.length-1) emit(item,timing);
+      else emit(item);
+    });
+    group = [];
+  };
   let endTick = end;
   while (accepted.length < MAX_EVENTS) {
     const event = await nextEvent(history, endTick, plan, accepted, onsetPitches, instruments, predict, checkActive, random, responseRole);
@@ -255,22 +286,17 @@ export async function generatePhrase(
     if (event.tick - (lastAttack.get(event.midi) ?? -Infinity) < 3) continue;
     lastAttack.set(event.midi, event.tick);
     const start = (event.tick - origin) / TICKS;
-    const velocity = touch({ ...event, tick: event.tick - origin });
-    const scheduled = { midi: event.midi, velocity, start, duration: event.durationTicks / TICKS };
-    if (plan.monophonic) {
-      // The model still sees its own sampled durations. Release a single
-      // melodic voice before the next attack in the performance.
-      if (previous) {
-        previous.duration = Math.min(previous.duration, roundEven((start - previous.start) * TICKS) / TICKS);
-        emit(previous);
-      }
-      previous = scheduled;
-    } else emit(scheduled);
+    const relative = {...event, tick:event.tick-origin};
+    // Share a single lookahead between articulation, touch and playback.
+    // The model always sees the unmodified sampled durations.
+    if (group.length && relative.tick-group[0].tick > 5) flush(relative.tick);
+    if (!group.length) firstDecodedAt = performance.now();
+    group.push(relative);
     // Let AMT finish the voicing at the last onset before closing the phrase.
     if (accepted.length >= plan.noteCount && start >= plan.seconds * 0.8) endTick = event.tick + 1;
   }
   checkActive();
-  if (previous) emit(previous);
+  if (group.length) flush();
   if (accepted.length) return "controlled_amt";
   emitRescue(prompt, plan, note => { checkActive(); emit(note); });
   return "motif_fallback";

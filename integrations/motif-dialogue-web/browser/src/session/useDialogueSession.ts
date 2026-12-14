@@ -2,7 +2,8 @@ import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalSt
 import { PianoEngine, type Timbre } from "../audio/PianoEngine";
 import { requestEnhancedResponseStream, type EnhancedResponse } from "../api/responseClient";
 import { chooseIntent } from "../domain/director";
-import { analyzePhrase, SilenceBoundary } from "../domain/phrase";
+import { analyzePhrase, localPause, SilenceBoundary } from "../domain/phrase";
+import type { EmitNote } from "../model/phraseDecoder";
 import type { CapturedNote, ResponseIntent, ScheduledNote } from "../domain/types";
 import { PianoFeedback } from "./PianoFeedback";
 import { BrowserModel } from "../model/BrowserModel";
@@ -48,6 +49,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
   const processing = useRef(false);
   type PaperStream = {
     candidateTime: number;
+    earliestReply: number;
     call: SavedCall;
     controller: AbortController;
     queuedOnsets: ScheduledNote[][];
@@ -63,7 +65,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
   };
   const speculative = useRef<PaperStream | null>(null);
   const requestResponse = useCallback((input: SavedCall, signal: AbortSignal,
-    onNote: (note: ScheduledNote) => void) => onDevice
+    onNote: EmitNote) => onDevice
     ? browserModel.generate(input.notes, signal, onNote, { variant, seed: input.seed })
     : requestEnhancedResponseStream(input.notes, input.intent, signal, onNote), [browserModel, onDevice, variant]);
 
@@ -104,7 +106,19 @@ export function useDialogueSession(layout: KeyboardLayout) {
     const voice = `${input}:${midi}`;
     const at = nowSeconds();
     playStrike(midi, velocity, voice);
-    if (input === "demo" || !state.armed || state.phase === "responding" || state.phase === "understanding") return;
+    if (input === "demo" || !state.armed || state.phase === "responding") return;
+    if (processing.current || state.phase === "understanding") {
+      const pending = speculative.current;
+      // A slow first chord must not swallow a human continuation. This is
+      // distinct from replay, which has no partially captured live phrase.
+      if (!onDevice || !pending || pending.responseStarted || !call.current.length) return;
+      pending.controller.abort();
+      speculative.current = null;
+      clearTimers();
+      processing.current = false;
+      setEngineStatus("ready");
+      dispatch({type:"CONTINUE_INPUT"});
+    }
     if (state.phase === "idle") {
       dispatch({ type: "FIRST_NOTE" });
     }
@@ -117,7 +131,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     const previous = activeStarts.current.get(voice);
     if (previous) call.current.push({ ...previous, end: at });
     activeStarts.current.set(voice, { midi, start: at, velocity });
-  }, [boundary, playStrike, state.armed, state.phase]);
+  }, [boundary, clearTimers, onDevice, playStrike, state.armed, state.phase]);
 
   const noteOff = useCallback((midi: number, input: string) => {
     const voice = `${input}:${midi}`;
@@ -127,7 +141,12 @@ export function useDialogueSession(layout: KeyboardLayout) {
     if (!active) return;
     activeStarts.current.delete(voice);
     call.current.push({ ...active, end: Math.max(active.start + 0.01, nowSeconds()) });
-  }, [feedback, piano]);
+    if (onDevice && call.current.length <= 339) {
+      const firstHeld = Math.min(...Array.from(activeStarts.current.values(), n => n.start));
+      const closed = call.current.filter(n => n.start < firstHeld);
+      if (closed.length && active.start < firstHeld) browserModel.prime(closed,variant);
+    }
+  }, [browserModel, feedback, onDevice, piano, variant]);
 
   const setSustain = useCallback((down: boolean) => {
     setSustainState(down);
@@ -188,6 +207,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     setEngineStatus("warming");
     const stream: PaperStream = {
       candidateTime,
+      earliestReply: onDevice ? Math.max(...input.notes.map(n => n.end)) + localPause(input.notes, boundary.cutoffSeconds) : Infinity,
       call: input,
       controller,
       queuedOnsets: [],
@@ -217,7 +237,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     };
     let firstReceivedMs: number | undefined;
     let firstGroup = true;
-    stream.done = requestResponse(input, controller.signal, (note) => {
+    stream.done = requestResponse(input, controller.signal, (note, groupEnd) => {
       if (controller.signal.aborted) return;
       const now = performance.now();
       firstReceivedMs ??= now;
@@ -234,13 +254,31 @@ export function useDialogueSession(layout: KeyboardLayout) {
         flushAttacks();
       }
       stream.attackBuffer.push(note);
+      // The worker already waited for the next attack to voice this chord.
+      // Never wait for the end of a second group just to flush the first.
+      if (groupEnd) {
+        if (firstGroup && groupEnd.intervalMs > 0) {
+          const {decodeMs,intervalMs} = groupEnd;
+          const voices = stream.attackBuffer.length;
+          const duration = Math.max(...input.notes.map(n=>n.end))-Math.min(...input.notes.map(n=>n.start));
+          // On a contended device a succession of chords can be slower than
+          // real time. Estimate how far behind playback would get at the
+          // input density, in addition to the first inter-onset interval.
+          const work = decodeMs * Math.min(input.notes.length,64)/voices;
+          const backlog = voices < 3 ? 0 : work - 1000*Math.min(8,Math.max(2,duration));
+          const lead = Math.max(0, Math.min(650, 1.75*decodeMs - intervalMs), Math.min(1750,backlog));
+          stream.bufferUntilMs = now + lead;
+        }
+        firstGroup = false;
+        flushAttacks();
+      }
     }).then(result => {
       flushAttacks();
       return result;
     }).catch(() => null);
     speculative.current = stream;
     return stream;
-  }, [requestResponse, scheduleOnset, piano, onDevice]);
+  }, [boundary, requestResponse, scheduleOnset, piano, onDevice]);
 
   const playStream = useCallback(async (stream: PaperStream) => {
     processing.current = true;
@@ -248,7 +286,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     setUsedFallback(false);
     dispatch({ type: "BOUNDARY", intent: stream.call.intent });
     stream.committed = true;
-    stream.playbackStartMs = performance.now() + 80;
+    stream.playbackStartMs = performance.now() + (onDevice ? 8 : 80);
     stream.queuedOnsets.forEach(onset => scheduleOnset(stream, onset));
     stream.queuedOnsets = [];
     const enhanced = await stream.done;
@@ -267,7 +305,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
       resetRound();
       timers.current = [];
     }, finishDelay));
-  }, [resetRound, scheduleOnset]);
+  }, [onDevice, resetRound, scheduleOnset]);
 
   const selectVariant = useCallback((next: ModelVariant) => {
     if (next === variant || !onDevice) return;
@@ -295,12 +333,20 @@ export function useDialogueSession(layout: KeyboardLayout) {
       // its key release so the model receives the full performed duration.
       if (call.current.length > 0 && activeStarts.current.size === 0) {
         const now = nowSeconds();
-        const transition = boundary.tick(now);
+        const transition = onDevice ? null : boundary.tick(now);
         if (processing.current) return;
         let stream = speculative.current;
-        // Precompute locally during silence. Any intervening attack aborts
-        // this work, and only the original confirmed boundary permits sound.
-        if (!transition && (!onDevice || stream || call.current.length < 2 || now - call.current.at(-1)!.end < .14)) return;
+        // Speculate early without sounding anything. The remote service
+        // still follows the paper boundary and confirmation interval.
+        if (!stream && !transition) {
+          if (!onDevice) return;
+          if (call.current.length < 2) {
+            if (now - call.current[0].end > boundary.cutoffSeconds + .15) resetRound();
+            return;
+          }
+          const rest = now - call.current.at(-1)!.end;
+          if (rest < .07 || (rest < .18 && call.current.every(n => n.midi === call.current[0].midi))) return;
+        }
         if (!stream) {
           const captured = captureAt(now);
           if (captured.length < 2) {
@@ -309,7 +355,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
           }
           stream = startStream(transition?.candidateTime ?? now, saveInput(captured));
         }
-        if (transition?.type === "commit") void playStream(stream);
+        if (transition?.type === "commit" || now >= stream.earliestReply) void playStream(stream);
       }
     }, 20);
     return () => window.clearInterval(interval);

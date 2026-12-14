@@ -7,6 +7,14 @@ export const variants = {
 export type ModelVariant = keyof typeof variants;
 export interface GenerationChoice { variant: ModelVariant; seed: number }
 
+// Choose once from the captured duration, before generating any events. Both
+// CRD checkpoints answer on the same role and use the same seeded decoder.
+export function replyVariant(key: ModelVariant, notes: {start:number; end:number}[]) {
+  if (key !== "crd" || !notes.length) return variants[key];
+  const seconds = Math.max(...notes.map(n=>n.end))-Math.min(...notes.map(n=>n.start));
+  return Math.round(100*seconds) >= 400 ? {...variants.crd,index:3 as const} : variants.crd;
+}
+
 // Mulberry32. Start each reply at its call's seed, including after a model switch.
 export function seededRandom(seed: number) {
   return () => {

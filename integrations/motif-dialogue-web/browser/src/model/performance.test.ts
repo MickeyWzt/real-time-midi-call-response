@@ -3,6 +3,33 @@ import { sampleRegionFor, splitLayer } from "../audio/sampleMap";
 import { pedalMs } from "./pianoPedal";
 import { slotRows } from "./slotRows";
 import { singleLine } from "./texture";
+import { pianoTouch } from "./pianoTouch";
+import { replyVariant } from "./variants";
+import { promptTokens } from "./phraseDecoder";
+
+it("matches the frozen Python touch network on a rolled chord and its following note", () => {
+  const call = [[0,45,48,64],[0,45,52,71],[0,45,72,93],[52,28,69,86]]
+    .map(([t,d,midi,velocity]) => ({midi,start:t/100,duration:d/100,velocity}));
+  const touch = pianoTouch(call);
+  const attack = [[0,39,48],[0,45,55],[3,23,72]].map(([tick,durationTicks,midi])=>({tick,durationTicks,midi}));
+  const final = {tick:28,durationTicks:24,midi:74};
+  expect(attack.map(note=>touch(note,attack,28))).toEqual([65,70,95]);
+  expect(touch(final,[final])).toBe(94);
+});
+
+it("routes complete long CRD calls consistently while retaining original and jazz", () => {
+  const notes = [{start:15,end:19.003},{start:15.04,end:15.16}];
+  expect(replyVariant("crd",notes)).toMatchObject({role:1,index:3});
+  expect(replyVariant("crd",notes.slice(1)).index).toBe(2);
+  expect(replyVariant("original",notes).index).toBe(0);
+  expect(replyVariant("jazz",notes)).toMatchObject({role:0,index:1});
+});
+
+it("warms only representable, sorted prefixes with performed durations", () => {
+  const notes = [64,60].map(midi=>({midi,start:10,end:10.5,velocity:85}));
+  expect(promptTokens(notes)).toEqual([55026,0,10050,11060,0,10050,11064]);
+  expect(promptTokens([...notes,{...notes[0],start:120,end:121}])).toEqual([]);
+});
 
 it("recognizes legato lines and protects held basses, small chords and rolls", () => {
   const line = [60,62,64].map((midi,i) => ({ midi, start:.2*i, end:.2*i+.24, velocity:70 }));
