@@ -1,4 +1,4 @@
-import { sampleRegionFor } from "./sampleMap";
+import { sampleRegionFor, splitLayer } from "./sampleMap";
 
 interface Voice {
   release: (quick?: boolean) => void;
@@ -11,11 +11,12 @@ export class PianoEngine {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
   private compressor: DynamicsCompressorNode | null = null;
-  private readonly buffers = new Map<string, AudioBuffer>();
-  private readonly loading = new Map<string, Promise<AudioBuffer>>();
+  private readonly buffers = new Map<number, Map<number, AudioBuffer>>();
+  private readonly loading = new Map<number, Promise<void>>();
   private readonly active = new Map<VoiceKey, Voice>();
   private readonly pending = new Map<VoiceKey, { released: boolean }>();
   private readonly sustained = new Set<VoiceKey>();
+  private readonly dampers = new Map<VoiceKey, number>();
   private sustainDown = false;
 
   get ready() {
@@ -34,6 +35,7 @@ export class PianoEngine {
       this.master.connect(this.compressor).connect(this.context.destination);
     }
     if (this.context.state !== "running") await this.context.resume();
+    if (this.timbre === "piano") this.prepareSamples();
   }
 
   async noteOn(midi: number, velocity: number, key: VoiceKey) {
@@ -50,22 +52,26 @@ export class PianoEngine {
     this.sustained.delete(key);
     this.releaseVoice(key, true);
     const region = sampleRegionFor(midi, velocity);
-    const buffer = timbre === "piano" ? this.buffers.get(region.url) : undefined;
+    const buffer = timbre === "piano" ? (this.buffers.get(region.layer)?.get(region.anchorMidi)
+      ?? this.buffers.get(9)?.get(region.anchorMidi)) : undefined;
     const voice = buffer
       ? this.createSampleVoice(midi, velocity, region.anchorMidi, buffer)
       : this.createSynthVoice(midi, velocity, timbre);
     this.active.set(key, voice);
     if (attack.released) this.noteOff(key);
-    if (!buffer && timbre === "piano" && import.meta.env.VITE_AUTUMN_SAMPLES === "true") {
-      void this.load(region.url).catch((error) => console.warn(error));
-    }
+    if (!buffer && timbre === "piano") this.prepareSamples();
   }
 
-  noteOff(key: VoiceKey) {
+  noteOff(key: VoiceKey, holdMs = 0) {
     const pending = this.pending.get(key);
     if (pending) pending.released = true;
     if (this.sustainDown) {
       this.sustained.add(key);
+      return;
+    }
+    if (holdMs > 0 && this.active.has(key)) {
+      window.clearTimeout(this.dampers.get(key));
+      this.dampers.set(key, window.setTimeout(() => this.noteOff(key), holdMs));
       return;
     }
     this.releaseVoice(key);
@@ -86,31 +92,31 @@ export class PianoEngine {
   }
 
   private releaseVoice(key: VoiceKey, quick = false) {
+    window.clearTimeout(this.dampers.get(key));
+    this.dampers.delete(key);
     this.active.get(key)?.release(quick);
     this.active.delete(key);
   }
 
-  private async load(url: string) {
-    if (this.buffers.has(url)) return this.buffers.get(url)!;
-    const pending = this.loading.get(url);
-    if (pending) return pending;
-    const promise = fetch(url)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Piano sample unavailable: ${url}`);
-        return response.arrayBuffer();
-      })
-      .then((data) => this.context!.decodeAudioData(data))
-      .then((buffer) => {
-        this.buffers.set(url, buffer);
-        this.loading.delete(url);
-        return buffer;
-      })
-      .catch((error) => {
-        this.loading.delete(url);
-        throw error;
-      });
-    this.loading.set(url, promise);
-    return promise;
+  private prepareSamples() {
+    for (const layer of [9, 13, 4]) {
+      if (this.buffers.has(layer) || this.loading.has(layer)) continue;
+      const load = this.loadLayer(layer)
+        .catch(error => console.warn(error))
+        .finally(() => this.loading.delete(layer));
+      this.loading.set(layer, load);
+    }
+  }
+
+  private async loadLayer(layer: number) {
+    const response = await fetch(`/piano/grand/v${layer}.bin`);
+    if (!response.ok) throw new Error("钢琴采样暂时不可用");
+    const samples = splitLayer(await response.arrayBuffer());
+    const decoded = new Map<number, AudioBuffer>();
+    await Promise.all([...samples].map(async ([anchor, bytes]) => {
+      decoded.set(anchor, await this.context!.decodeAudioData(bytes));
+    }));
+    this.buffers.set(layer, decoded);
   }
 
   private createSampleVoice(midi: number, velocity: number, anchorMidi: number, buffer: AudioBuffer): Voice {
@@ -119,7 +125,7 @@ export class PianoEngine {
     const gain = context.createGain();
     source.buffer = buffer;
     source.playbackRate.value = 2 ** ((midi - anchorMidi) / 12);
-    gain.gain.value = Math.min(1, 0.18 + (velocity / 127) * 0.82);
+    gain.gain.value = 0.07 + 0.97 * (velocity / 110) ** 1.65;
     source.connect(gain).connect(this.master!);
     source.start();
     return {
@@ -127,8 +133,9 @@ export class PianoEngine {
         const now = context.currentTime;
         gain.gain.cancelScheduledValues(now);
         gain.gain.setValueAtTime(Math.max(0.001, gain.gain.value), now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + (quick ? 0.025 : 0.42));
-        source.stop(now + (quick ? 0.04 : 0.48));
+        const tail = quick ? 0.025 : 0.55 + Math.max(0, 60 - midi) * .006;
+        gain.gain.exponentialRampToValueAtTime(gain.gain.value * .001, now + tail);
+        source.stop(now + tail + .06);
       },
     };
   }

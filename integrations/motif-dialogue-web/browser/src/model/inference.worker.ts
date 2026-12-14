@@ -4,6 +4,7 @@ import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd
 import type { CapturedNote } from "../domain/types";
 import { readWeights } from "./modelCache";
 import { generatePhrase } from "./phraseDecoder";
+import { slotRows } from "./slotRows";
 import graphUrl from "./amt-variants.onnx?url";
 import { variants, seededRandom, type GenerationChoice } from "./variants";
 
@@ -51,7 +52,8 @@ class PhrasePrediction {
 
   private readonly variant: Tensor;
 
-  constructor(private readonly model: InferenceSession, private readonly signal: AbortSignal, index: number) {
+  constructor(private readonly model: InferenceSession, private readonly signal: AbortSignal, index: number,
+    private readonly role?: number) {
     this.variant = new Tensor("int32", Int32Array.of(index), []);
   }
 
@@ -88,18 +90,20 @@ class PhrasePrediction {
     this.rewind(Math.min(shared, tokens.length - 1));
     while (this.prefix.length < tokens.length) {
       // WASM kernels run synchronously. Yield between batches so cancel messages are delivered.
-      await new Promise<void>(resolve => setTimeout(resolve, 0));
+      const tasks = (self as {scheduler?: {yield?: () => Promise<void>}}).scheduler;
+      await (tasks?.yield?.() ?? new Promise<void>(resolve => setTimeout(resolve, 0)));
       this.signal.throwIfAborted();
       const end = Math.min(tokens.length, this.prefix.length + PREFILL_BATCH);
-      await this.advance(tokens.slice(this.prefix.length, end));
+      await this.advance(tokens.slice(this.prefix.length, end), end < tokens.length);
     }
     this.signal.throwIfAborted();
     return this.nextLogits!.slice();
   };
 
-  private async advance(ids: number[]) {
+  private async advance(ids: number[], intermediate: boolean) {
     const past = this.prefix.length;
     const total = past + ids.length;
+    const rows = slotRows(total, this.role, intermediate);
     const positions = Int32Array.from(ids, (_, i) => past + i);
     const mask = new Float32Array(ids.length * total);
     for (let row = 0; row < ids.length; row++) {
@@ -107,6 +111,7 @@ class PhrasePrediction {
     }
     const inputs: Record<string, Tensor> = {
       variant: this.variant,
+      rows: new Tensor("int32", rows, [rows.length]),
       ids: new Tensor("int32", Int32Array.from(ids), [ids.length]),
       positions: new Tensor("int32", positions, [ids.length]),
       mask: new Tensor("float32", mask, [ids.length, total]),
@@ -120,17 +125,22 @@ class PhrasePrediction {
       inputs.ids.dispose();
       inputs.positions.dispose();
       inputs.mask.dispose();
+      inputs.rows.dispose();
     }
     const logits = result.logits.data;
     const nextCache = cacheSlots.map(slot => result[`present_${slot}`]);
-    if (!(logits instanceof Float32Array) || logits.length !== VOCABULARY || nextCache.some(t => !t)) {
+    if (!(logits instanceof Float32Array) || logits.length !== rows.length || nextCache.some(t => !t)) {
       Object.values(result).forEach(t => t.dispose());
       throw new Error("模型输出与当前权重版本不匹配。");
     }
     this.cache.forEach(t => t.dispose());
     this.cache = nextCache;
     this.prefix.push(...ids);
-    this.nextLogits = logits;
+    if (!intermediate) {
+      const full = new Float32Array(VOCABULARY).fill(-Infinity);
+      for (let i = 0; i < rows.length; i++) full[rows[i]] = logits[i];
+      this.nextLogits = full;
+    }
     result.logits.dispose();
   }
 
@@ -168,7 +178,7 @@ self.onmessage = ({data}: MessageEvent<Task>) => {
       const model = await loadSession();
       controller.signal.throwIfAborted();
       const variant = variants[choice.variant];
-      prediction = new PhrasePrediction(model, controller.signal, variant.index);
+      prediction = new PhrasePrediction(model, controller.signal, variant.index, variant.role);
       const engine = await generatePhrase(notes, prediction.predict,
         note => { if (!controller.signal.aborted) self.postMessage({type: "note", id, note}); },
         () => controller.signal.aborted, seededRandom(choice.seed), variant.role);

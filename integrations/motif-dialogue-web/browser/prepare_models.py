@@ -13,7 +13,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RELEASES = "https://github.com/MickeyWzt/real-time-midi-call-response/releases/download"
-GRAPH_SHA256 = "302f676972aaaf63bb61806389e80530a8ad64d82f5646c522ece10d55156c71"
+PACK = "amt-piano-v7.zip"
+PACK_SHA256 = "5b194178ce68282c42346c7f0b55f792b5eec5f7f45f91de18e1a659b05b677f"
+FILES = {
+    "browser/amt-variants.onnx": "063442e5ef49523ba94812080bd2530b11b76ba489bf1f7fa91ace09a4e60913",
+    "jazz/adapter_config.json": "0d4cd65bd4d6f075d5e9e2aff669c6005056400d6aa6bcd156bcc753a01790de",
+    "jazz/adapter_model.safetensors": "85eebe6d4b51743c6c9338feeefdee6668712c5af8df93b89531fef5a8817f6f",
+    "crd/adapter_config.json": "0d4cd65bd4d6f075d5e9e2aff669c6005056400d6aa6bcd156bcc753a01790de",
+    "crd/adapter_model.safetensors": "56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e"
+}
 
 
 def matches(path, digest):
@@ -51,12 +59,16 @@ def write_verified(path, data, digest):
 
 
 def prepare(args, temporary):
-    graph = ROOT / "src/model/amt-variants.onnx"
-    if not matches(graph, GRAPH_SHA256):
-        archive = archive_path(args.graph_zip, temporary, "amt-models-v2", "amt-browser-graph.zip",
-                               "c0b4f7f0a17d54a219ffa7dcaaf06b0beed3a14efca8af5ca1ad6174028a0cca")
+    def dest(member):
+        if member == "browser/amt-variants.onnx":
+            return ROOT / "src/model/amt-variants.onnx"
+        return ROOT / "adapters" / member
+
+    if not all(matches(dest(name), digest) for name, digest in FILES.items()):
+        archive = archive_path(args.graph_zip, temporary, "amt-models-v3", PACK, PACK_SHA256)
         with zipfile.ZipFile(archive) as zipped:
-            write_verified(graph, zipped.read("browser/amt-variants.onnx"), GRAPH_SHA256)
+            for name, digest in FILES.items():
+                write_verified(dest(name), zipped.read(name), digest)
 
     manifest = json.loads((ROOT / "src/model/manifest.json").read_text(encoding="utf-8"))
     chunks = ROOT / "public/api/model/chunks"
@@ -73,7 +85,7 @@ def prepare(args, temporary):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--graph-zip", type=Path, help="Use an existing amt-models-v2 browser graph ZIP")
+    parser.add_argument("--graph-zip", type=Path, help="Use the matching amt-piano-v7.zip archive")
     parser.add_argument("--original-zip", type=Path, help="Use an existing amt-models-v1 original checkpoint ZIP")
     options = parser.parse_args()
     try:

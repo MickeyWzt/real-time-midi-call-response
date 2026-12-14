@@ -31,7 +31,8 @@ describe("browser AMT phrase generation", () => {
     expect(engine).toBe("controlled_amt");
     expect(notes.map(n => n.midi)).toEqual([pitch, pitch]);
     expect(history.at(-1)).toEqual([55_026, 0, 10_020, 11_060,
-      25, 10_016, 11_000 + 128 * role + pitch, 50, 10_016, 11_000 + 128 * role + pitch]);
+      role ? 32 : 25, 10_016, 11_000 + 128 * role + pitch, 50, 10_016, 11_000 + 128 * role + pitch]);
+    expect(notes[0].start).toBe(role ? 0 : 0.25);
   });
   it("masks each slot, samples in arrival-time order and reports onset relative to the last prompt onset", async () => {
     const initial = [55_026, 0, 10_040, 11_060, 50, 10_025, 11_064];
@@ -46,7 +47,7 @@ describe("browser AMT phrase generation", () => {
     const notes: ScheduledNote[] = [];
     const call = [phrase(64, 10.5, 0.25), phrase(60, 10, 0.4)];
     expect(await generatePhrase(call, predict, n => notes.push(n), active)).toBe("controlled_amt");
-    expect(notes).toEqual([{ midi: 66, start: 0.15, duration: 0.56, velocity: 92 }]);
+    expect(notes).toMatchObject([{ midi: 66, start: 0.15, duration: 0.56 }]);
     expect(predict.mock.calls.map(([tokens]) => tokens)).toEqual([
       initial, [...initial, 65], [...initial, 65, 10_056], [...initial, 65, 10_056, instrumentPitch],
     ]);
@@ -64,17 +65,30 @@ describe("browser AMT phrase generation", () => {
     }
   });
 
-  it("uses the clean tail and preserves velocities when an actual prediction ends before any response note", async () => {
+  it("retains repeated attacks, timing and velocity when generation ends before the first note", async () => {
     const call = [60, 67, 67, 67, 67, 67].map((midi, i) => phrase(midi, 10 + i * 0.2, 0.2, 75 + i));
     const predict = vi.fn(async (_tokens: number[]) => scores([8000, 0]));
     const notes: ScheduledNote[] = [];
     expect(await generatePhrase(call, predict, n => notes.push(n), active)).toBe("motif_fallback");
-    expect(predict.mock.calls[0][0]).toEqual([55_026, 0, 10_020, 11_060, 20, 10_020, 11_067, 40, 10_020, 11_067]);
-    expect(notes).toEqual([
-      { midi: 77, start: 0, duration: 0.67, velocity: 75 },
-      { midi: 70, start: 0.67, duration: 0.67, velocity: 76 },
-      { midi: 70, start: 1.33, duration: 0.67, velocity: 77 },
-    ]);
+    expect(predict.mock.calls[0][0]).toEqual([55_026, 0, 10_020, 11_060,
+      ...[20,40,60,80,100].flatMap(tick => [tick, 10_020, 11_067])]);
+    expect(notes.map(n => n.midi)).toEqual([77, 70, 70, 70, 70, 70]);
+    expect(notes.map(n => n.start)).toEqual([0, .33, .67, 1, 1.33, 1.67]);
+    expect(notes.map(n => n.velocity)).toEqual([75, 76, 77, 78, 79, 80]);
+  });
+
+  it("conditions touch on the player even for identical sampled note tokens", async () => {
+    const answer = async (velocity: number) => {
+      const logits = [scores([10020,0]), scores([11193,0]), scores([900,0])];
+      const notes: ScheduledNote[] = [];
+      await generatePhrase([phrase(60,0,.6,velocity)], async () => logits.shift()!, n => notes.push(n),
+        active, seededRandom(17), 1);
+      return notes[0];
+    };
+    const soft = await answer(46);
+    const loud = await answer(101);
+    expect(soft.midi).toBe(loud.midi);
+    expect(loud.velocity - soft.velocity).toBeGreaterThan(25);
   });
 
   it("bounds retrying a repeated pitch without transposing it or re-running identical predictions", async () => {
@@ -128,6 +142,18 @@ describe("browser AMT phrase generation", () => {
     expect(notes.map(n => n.start)).toEqual([0.25, 0.55, 1.1, 1.65, 1.65, 1.65]);
     expect(notes.slice(-3).map(n => [n.midi, n.duration])).toEqual([[60, 0.23], [64, 0.31], [67, 0.29]]);
     expect(predict).toHaveBeenCalledTimes(19);
+  });
+
+  it("releases a CRD melody at the next attack while leaving a held-bass call polyphonic", async () => {
+    for (const bass of [false,true]) {
+      const call = [phrase(60,0,bass ? .7 : .16),phrase(62,.23),phrase(64,.46)];
+      const notes: ScheduledNote[] = [];
+      const values = [scores([10080,0]),scores([11190,0]),scores([110,0]),scores([10026,0]),scores([11193,0]),scores([980,0])];
+      await generatePhrase(call,async () => values.shift()!,n => notes.push(n),active,seededRandom(17),1);
+      expect(notes).toHaveLength(2);
+      expect(notes[0].duration).toBe(bass ? .8 : notes[1].start);
+      expect(notes[1].duration).toBe(.26);
+    }
   });
 
   it("propagates model failures, vocabulary mismatches and cancellations without playing a rescue", async () => {

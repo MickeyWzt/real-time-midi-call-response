@@ -1,0 +1,24 @@
+{
+  "seed": 20261212,
+  "counts": {
+    "test/crd": 60,
+    "test/line": 60,
+    "test/piano": 60,
+    "valid/crd": 48,
+    "valid/line": 48,
+    "valid/piano": 48,
+    "train/crd": 2923,
+    "train/line": 512,
+    "train/piano": 512,
+    "train/performance": 7188,
+    "valid/performance": 1033,
+    "test/performance": 1340
+  },
+  "pairs_sha256": "335fdd85712c8ea5a445bf42006d0e640a3c7a4936ba6fc2ac9286a597caf2de",
+  "source_sha256": {
+    "maestro-v3.0.0-midi.zip": "70470ee253295c8d2c71e6d9d4a815189e35c89624b76d22fce5a019d5dde12c",
+    "CRD.zip": "04d140162d1c7da805218aab6f540af128ef8221019786eca688fac2ad49b954"
+  },
+  "splits": "Fixed CRD works from the previous pilot, official MAESTRO v3 splits",
+  "performance": "Adjacent piano passages from MAESTRO, not annotated conversational turns"
+}

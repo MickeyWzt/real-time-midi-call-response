@@ -4,3 +4,6 @@ dist/
 public/api/model/chunks/
 public/piano/autumn/
 src/model/amt-variants.onnx
+adapters/
+original/
+pytorch_model.bin

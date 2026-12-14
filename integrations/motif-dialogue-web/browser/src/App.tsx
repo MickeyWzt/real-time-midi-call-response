@@ -46,6 +46,10 @@ export function App() {
         </select>
       </label>
       <IntentControl value={state.requestedIntent} onChange={dialogue.setIntent} />
+      <div className="setting-row">
+        <span>三角钢琴采样</span>
+        <a href="/piano/grand/credits.txt" target="_blank" rel="noreferrer">Alexander Holm · CC BY 3.0</a>
+      </div>
       {dialogue.onDevice && <div className="setting-row">
         <span>本机 AI 模型</span>
         <button type="button" className="model-download" disabled={cached || preparing}

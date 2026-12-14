@@ -1,0 +1,6 @@
+numpy==2.4.6
+symusic==0.6.0
+peft==0.20.0
+transformers==5.9.0
+safetensors==0.7.0
+onnx==1.17.0

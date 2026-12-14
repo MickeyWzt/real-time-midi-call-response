@@ -12,7 +12,7 @@ An ordinary electric guitar can supply the call through a Hi-Z audio interface. 
 
 The repository is published through GitHub Pages and archived on Zenodo. GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision; the stable all-versions concept DOI is [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
 
-The browser instrument captures both hands, including a sustained chord under a moving melody, and plays simultaneous notes in the AMT's reply. The original, jazz and CRD accompaniment models can answer the same phrase for comparison. The paper's reported experiments use the frozen original. [运行双手和弦接句 / Run the browser instrument](integrations/motif-dialogue-web/browser/README.md) · [Model downloads and sources](models/README.md)
+**Motif Dialogue piano V7** captures both hands and can hold a chord under a moving melody. CRD adds expressive timing, dynamics and pedal control. The original, jazz and CRD accompaniment models can answer the same phrase for comparison. The paper's reported experiments use the frozen original. [运行双手和弦接句 / Run the browser instrument](integrations/motif-dialogue-web/browser/README.md) · [Model downloads and sources](models/README.md) · [试听与测试 / Listen and compare](results/piano-dialogue/README.md) · [Training scripts](models/piano-training/README.md)
 
 ## Live Demo
 
@@ -88,7 +88,7 @@ docs/
 
 ## What Is Not Included
 
-This archive intentionally excludes large or license-sensitive runtime artifacts:
+The original paper archive excludes the following runtime artifacts. The later browser experiments include adapted piano samples, small performance networks and fixed diagnostic outputs. AMT checkpoints are distributed separately.
 
 - model weights and Hugging Face caches
 - piano sample libraries, VST plugins, DAWs, and bundled audio software

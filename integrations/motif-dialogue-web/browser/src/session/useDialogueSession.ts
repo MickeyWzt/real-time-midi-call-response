@@ -6,6 +6,8 @@ import { analyzePhrase, SilenceBoundary } from "../domain/phrase";
 import type { CapturedNote, ResponseIntent, ScheduledNote } from "../domain/types";
 import { PianoFeedback } from "./PianoFeedback";
 import { BrowserModel } from "../model/BrowserModel";
+import { maxPedalMs, pedalMs } from "../model/pianoPedal";
+import { singleLine } from "../model/texture";
 import type { ModelVariant } from "../model/variants";
 import type { KeyboardLayout } from "../domain/keyboardMap";
 import { useComputerKeyboard } from "../input/useComputerKeyboard";
@@ -29,7 +31,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
   const [browserModel] = useState(() => new BrowserModel());
   const modelState = useSyncExternalStore(browserModel.subscribe, browserModel.snapshot);
   const [onDevice, setOnDevice] = useState(true);
-  const [variant, setVariant] = useState<ModelVariant>("original");
+  const [variant, setVariant] = useState<ModelVariant>("crd");
   const [lastCall, setLastCall] = useState<SavedCall | null>(null);
   const [usedFallback, setUsedFallback] = useState(false);
   const engineChoice = useRef<Promise<boolean> | null>(null);
@@ -52,6 +54,9 @@ export function useDialogueSession(layout: KeyboardLayout) {
     attackBuffer: ScheduledNote[];
     committed: boolean;
     responseStarted: boolean;
+    played: ScheduledNote[];
+    pedal: boolean;
+    bufferUntilMs: number;
     playbackStartMs: number;
     finishAtMs: number;
     done: Promise<Pick<EnhancedResponse, "engine" | "engineStatus" | "fallbackReason"> | null>;
@@ -103,10 +108,11 @@ export function useDialogueSession(layout: KeyboardLayout) {
     if (state.phase === "idle") {
       dispatch({ type: "FIRST_NOTE" });
     }
-    const transition = boundary.observeOnset(at);
-    if (transition?.type === "cancel") {
+    boundary.observeOnset(at);
+    if (speculative.current && !speculative.current.committed) {
       speculative.current?.controller.abort();
       speculative.current = null;
+      setEngineStatus("ready");
     }
     const previous = activeStarts.current.get(voice);
     if (previous) call.current.push({ ...previous, end: at });
@@ -120,7 +126,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     const active = activeStarts.current.get(voice);
     if (!active) return;
     activeStarts.current.delete(voice);
-    call.current.push({ ...active, end: Math.max(active.start + 0.06, nowSeconds()) });
+    call.current.push({ ...active, end: Math.max(active.start + 0.01, nowSeconds()) });
   }, [feedback, piano]);
 
   const setSustain = useCallback((down: boolean) => {
@@ -142,7 +148,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     const offset = notes[0].start * 1000;
     // If decoding exhausts the buffer, slide the remaining phrase forward.
     // Notes delivered together still keep their musical onset intervals.
-    stream.playbackStartMs = Math.max(stream.playbackStartMs, now - offset);
+    stream.playbackStartMs = Math.max(stream.playbackStartMs, now - offset, stream.bufferUntilMs - offset);
     const startDelay = Math.max(0, stream.playbackStartMs + offset - now);
     const start = window.setTimeout(() => {
       if (stream.controller.signal.aborted) return;
@@ -150,11 +156,13 @@ export function useDialogueSession(layout: KeyboardLayout) {
         stream.responseStarted = true;
         dispatch({ type: "RESPONSE_READY" });
       }
+      stream.played.push(...notes);
       for (const note of notes) {
         const voice = Symbol("response");
         playStrike(note.midi, note.velocity, voice);
         timers.current.push(window.setTimeout(() => {
-          if (feedback.release(voice)) piano.noteOff(voice);
+          if (!feedback.release(voice)) return;
+          piano.noteOff(voice, stream.pedal ? pedalMs(note, stream.played) : 0);
         }, note.duration * 1000));
       }
     }, startDelay);
@@ -186,6 +194,9 @@ export function useDialogueSession(layout: KeyboardLayout) {
       attackBuffer: [],
       committed: false,
       responseStarted: false,
+      played: [],
+      pedal: piano.timbre === "piano" && !singleLine(input.notes) && input.notes.some(n => n.midi !== input.notes[0].midi),
+      bufferUntilMs: 0,
       playbackStartMs: 0,
       finishAtMs: 0,
       done: Promise.resolve(null),
@@ -204,9 +215,24 @@ export function useDialogueSession(layout: KeyboardLayout) {
       }
       stream.attackBuffer = [];
     };
+    let firstReceivedMs: number | undefined;
+    let firstGroup = true;
     stream.done = requestResponse(input, controller.signal, (note) => {
       if (controller.signal.aborted) return;
-      if (stream.attackBuffer.length && note.start > stream.attackBuffer[0].start + ATTACK_BUFFER_SECONDS) flushAttacks();
+      const now = performance.now();
+      firstReceivedMs ??= now;
+      if (stream.attackBuffer.length && note.start > stream.attackBuffer[0].start + ATTACK_BUFFER_SECONDS) {
+        // Decode ahead only when the first chord costs about as much time as
+        // the interval to the next attack. Use the measured worker throughput.
+        if (onDevice && firstGroup) {
+          const cost = now - firstReceivedMs;
+          const interval = (note.start - stream.attackBuffer[0].start) * 1000;
+          const lead = Math.max(0, Math.min(650, 2 * cost - interval));
+          stream.bufferUntilMs = now + lead;
+        }
+        firstGroup = false;
+        flushAttacks();
+      }
       stream.attackBuffer.push(note);
     }).then(result => {
       flushAttacks();
@@ -214,7 +240,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     }).catch(() => null);
     speculative.current = stream;
     return stream;
-  }, [requestResponse, scheduleOnset]);
+  }, [requestResponse, scheduleOnset, piano, onDevice]);
 
   const playStream = useCallback(async (stream: PaperStream) => {
     processing.current = true;
@@ -235,7 +261,7 @@ export function useDialogueSession(layout: KeyboardLayout) {
     }
     setEngineStatus(enhanced.engineStatus);
     setUsedFallback(enhanced.engine === "motif_fallback");
-    const finishDelay = Math.max(0, stream.finishAtMs - performance.now()) + 220;
+    const finishDelay = Math.max(0, stream.finishAtMs - performance.now()) + (stream.pedal ? maxPedalMs + 30 : 220);
     timers.current.push(window.setTimeout(() => {
       dispatch({ type: "RESPONSE_FINISHED" });
       resetRound();
@@ -268,23 +294,26 @@ export function useDialogueSession(layout: KeyboardLayout) {
       // A held bass or chord is still part of the player's phrase. Wait for
       // its key release so the model receives the full performed duration.
       if (call.current.length > 0 && activeStarts.current.size === 0) {
-        const transition = boundary.tick(nowSeconds());
-        if (!transition || processing.current) return;
+        const now = nowSeconds();
+        const transition = boundary.tick(now);
+        if (processing.current) return;
         let stream = speculative.current;
-        if (!stream || stream.candidateTime !== transition.candidateTime) {
-          stream?.controller.abort();
-          const captured = captureAt(transition.type === "candidate" ? transition.candidateTime : nowSeconds());
+        // Precompute locally during silence. Any intervening attack aborts
+        // this work, and only the original confirmed boundary permits sound.
+        if (!transition && (!onDevice || stream || call.current.length < 2 || now - call.current.at(-1)!.end < .14)) return;
+        if (!stream) {
+          const captured = captureAt(now);
           if (captured.length < 2) {
-            if (transition.type === "commit") resetRound();
+            if (transition?.type === "commit") resetRound();
             return;
           }
-          stream = startStream(transition.candidateTime, saveInput(captured));
+          stream = startStream(transition?.candidateTime ?? now, saveInput(captured));
         }
-        if (transition.type === "commit") void playStream(stream);
+        if (transition?.type === "commit") void playStream(stream);
       }
     }, 20);
     return () => window.clearInterval(interval);
-  }, [boundary, captureAt, playStream, resetRound, saveInput, startStream, state.armed, state.phase]);
+  }, [boundary, captureAt, playStream, resetRound, saveInput, startStream, state.armed, state.phase, onDevice]);
 
   useEffect(() => {
     const controller = new AbortController();

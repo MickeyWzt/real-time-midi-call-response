@@ -29,8 +29,8 @@ it("interrupts the previous model and reuses the exact committed call, intent an
   act(() => { result.current.noteOn(64, 90, "keys"); result.current.noteOff(64, "keys"); });
   await act(async () => { await vi.advanceTimersByTimeAsync(950); });
   expect(result.current.canReplay).toBe(true);
-  expect(generate.mock.calls[0][3].variant).toBe("original");
-  for (const variant of ["jazz", "crd", "original"] as const) {
+  expect(generate.mock.calls[0][3].variant).toBe("crd");
+  for (const variant of ["original", "jazz", "crd"] as const) {
     const previous = generate.mock.calls.at(-1)!;
     act(() => result.current.selectVariant(variant));
     expect(previous[1].aborted).toBe(true);
@@ -136,6 +136,31 @@ it("plays slowly decoded chord voices together and releases each at its own dura
   expect(Math.abs(rolled.at - first.at - 20)).toBeLessThanOrEqual(1);
   expect(Math.abs(last.at - first.at - 200)).toBeLessThanOrEqual(1);
   expect([...lengths.entries()].sort((a, b) => a[0] - b[0])).toEqual([[60, 200], [64, 350], [67, 500], [70, 100], [72, 150]]);
+});
+
+it("cancels early local predictions when the player continues and never plays their notes", async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({json:async () => ({engine:"browser_amt"})}));
+  vi.spyOn(BrowserModel.prototype, "activate").mockResolvedValue(undefined);
+  vi.spyOn(PianoEngine.prototype, "unlock").mockResolvedValue(undefined);
+  const play = vi.spyOn(PianoEngine.prototype, "noteOn").mockResolvedValue(undefined);
+  const generate = vi.spyOn(BrowserModel.prototype, "generate").mockImplementation(async (call, _signal, emit) => {
+    emit({midi:call.length === 2 ? 70 : 71,start:0,duration:.16,velocity:76});
+    return {engine:"controlled_amt", engineStatus:"ready",fallbackReason:null};
+  });
+  const {result} = renderHook(() => useDialogueSession("floating"));
+  await act(async () => { await result.current.arm(); });
+  act(() => {
+    for (const p of [48,55]) { result.current.noteOn(p,75,"keys"); result.current.noteOff(p,"keys"); }
+  });
+  await act(async () => { await vi.advanceTimersByTimeAsync(330); });
+  expect(generate).toHaveBeenCalledTimes(1);
+  expect(play).toHaveBeenCalledTimes(2);
+  act(() => { result.current.noteOn(67,81,"keys"); result.current.noteOff(67,"keys"); });
+  expect(generate.mock.calls[0][1].aborted).toBe(true);
+  await act(async () => { await vi.advanceTimersByTimeAsync(2100); });
+  expect(generate.mock.calls[1][0]).toHaveLength(3);
+  expect(play.mock.calls.map(c => c[0])).toEqual([48,55,67,71]);
 });
 
 it("keeps the full bass note under changing right-hand notes in the model prompt", async () => {

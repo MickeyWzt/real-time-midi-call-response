@@ -1,4 +1,6 @@
 import type { CapturedNote, ScheduledNote } from "../domain/types";
+import { pianoTouch } from "./pianoTouch";
+import { singleLine } from "./texture";
 
 // Arrival-time vocabulary from anticipation/config.py and anticipation/vocab.py.
 const TICKS = 100;
@@ -29,7 +31,9 @@ interface ResponsePlan {
   maxPitch: number;
   center: number;
   descending: boolean;
-  polyphonic: boolean;
+  allowRepetition: boolean;
+  replyTick?: number;
+  monophonic?: boolean;
 }
 
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
@@ -37,23 +41,6 @@ const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(
 function roundEven(n: number) {
   const lower = Math.floor(n);
   return n - lower === 0.5 && lower % 2 === 0 ? lower : Math.round(n);
-}
-
-function cleanTail(call: ScheduledNote[], duration: number) {
-  let pitch = call[call.length - 1].midi;
-  let first = call.length - 1;
-  while (first > 0 && call[first - 1].midi === pitch) first--;
-  if (call.length - first < 4) {
-    const window = call.filter(note => note.start >= duration - 1.5);
-    const counts = new Map<number, number>();
-    for (const note of window) counts.set(note.midi, (counts.get(note.midi) ?? 0) + 1);
-    const mostCommon = [...counts].sort((a, b) => b[1] - a[1])[0];
-    if (!mostCommon || mostCommon[1] < 4 || mostCommon[1] < 0.7 * window.length) return call;
-    pitch = mostCommon[0];
-    first = call.findIndex(note => note.start >= duration - 1.5 && note.midi === pitch);
-  }
-  let kept = 0;
-  return call.filter((note, i) => i < first || note.midi !== pitch || ++kept <= 2);
 }
 
 function prepareCall(notes: CapturedNote[]) {
@@ -66,7 +53,7 @@ function prepareCall(notes: CapturedNote[]) {
         !Number.isFinite(note.velocity)) throw new Error("乐句包含无效的 MIDI 音符。");
     return {
       midi: note.midi, velocity: clamp(roundEven(note.velocity), 1, 127),
-      start: note.start - origin, duration: Math.max(0.08, note.end - note.start),
+      start: note.start - origin, duration: Math.max(0.01, note.end - note.start),
     };
   });
   let duration = 0;
@@ -88,9 +75,9 @@ function prepareCall(notes: CapturedNote[]) {
     maxPitch: clamp(high + 12, 21, 108),
     center: roundEven(pitchSum / call.length),
     descending: call[call.length - 1].midi - call[0].midi <= -3,
-    polyphonic,
+    allowRepetition: polyphonic || call.some((note, i) => i > 0 && note.midi === call[i-1].midi),
   };
-  return { plan, prompt: polyphonic ? call : cleanTail(call, duration) };
+  return { plan, prompt: call };
 }
 
 function rejectedPitch(midi: number, accepted: number[]) {
@@ -179,8 +166,10 @@ async function nextEvent(
   for (let attempt = 1; attempt <= 8; attempt++) {
     // A reply starts after the prompt. Within the reply, AMT encodes each
     // distinct pitch in a chord as another event at the very same tick.
-    const earliest = current - offset + Number(!accepted.length || (attempt === 8 && retryLater));
-    const time = await draw([], earliest, DUR, endTick - offset);
+    const earliest = current - offset + Number(!accepted.length || plan.monophonic || (attempt === 8 && retryLater));
+    const time = !accepted.length && plan.replyTick !== undefined
+      ? plan.replyTick - offset
+      : await draw([], earliest, DUR, endTick - offset);
     if (time + offset >= endTick) return;
     const duration = await draw([time], DUR, NOTE, DUR + 25);
     const firstPitch = NOTE + (responseRole ?? 0) * PITCHES;
@@ -201,7 +190,7 @@ async function nextEvent(
     }
     // Keep a persistent model-selected pitch intact (e.g. a repeated bass)
     // instead of rewriting a voice and feeding the invented interval back.
-    if (!plan.polyphonic && attempt < 8 && rejectedPitch(candidate.midi, accepted)) continue;
+    if (!plan.allowRepetition && attempt < 8 && rejectedPitch(candidate.midi, accepted)) continue;
     return candidate;
   }
 }
@@ -214,7 +203,7 @@ function emitRescue(prompt: ScheduledNote[], plan: ResponsePlan, emit: (note: Sc
   const accepted: number[] = [];
   for (const note of source) {
     let midi = clamp(2 * plan.center - note.midi + (plan.descending ? -5 : 5), plan.minPitch, plan.maxPitch);
-    if (rejectedPitch(midi, accepted)) midi = repairPitch(midi, accepted, plan);
+    if (!plan.allowRepetition && rejectedPitch(midi, accepted)) midi = repairPitch(midi, accepted, plan);
     accepted.push(midi);
     emit({
       midi, velocity: note.velocity, start: roundEven((note.start - start) * scale * TICKS) / TICKS,
@@ -236,12 +225,21 @@ export async function generatePhrase(
     tick: roundEven(note.start * TICKS), durationTicks: clamp(roundEven(note.duration * TICKS), 1, NOTE - DUR - 1),
     midi: note.midi, instrument: 0,
   }));
-  // The research stream measures response timing from the final retained onset.
-  const origin = history[history.length - 1].tick;
+  // CRD training aligns the reply 12 ticks after the final key release. This
+  // gap belongs to the model context, not a second pause for the listener.
+  if (responseRole === 1) {
+    const release = history.reduce((last, note) => Math.max(last, note.tick + note.durationTicks), 0);
+    plan.replyTick = release + 12;
+    plan.monophonic = singleLine(notes);
+  }
+  const touch = pianoTouch(prompt);
+  const origin = plan.replyTick ?? history[history.length - 1].tick;
   const end = origin + roundEven(plan.seconds * TICKS);
   const instruments = new Set([0]);
   const accepted: number[] = [];
   const onsetPitches = new Set<number>();
+  const lastAttack = new Map<number, number>();
+  let previous: ScheduledNote | undefined;
   let endTick = end;
   while (accepted.length < MAX_EVENTS) {
     const event = await nextEvent(history, endTick, plan, accepted, onsetPitches, instruments, predict, checkActive, random, responseRole);
@@ -252,12 +250,27 @@ export async function generatePhrase(
     accepted.push(event.midi);
     instruments.add(event.instrument);
     history.push(event);
+    // A repeated hammer within 30 ms of its own attack is a double trigger.
+    // Keep the sampled history intact, including all distinct chord pitches.
+    if (event.tick - (lastAttack.get(event.midi) ?? -Infinity) < 3) continue;
+    lastAttack.set(event.midi, event.tick);
     const start = (event.tick - origin) / TICKS;
-    emit({ midi: event.midi, velocity: 92, start, duration: event.durationTicks / TICKS });
+    const velocity = touch({ ...event, tick: event.tick - origin });
+    const scheduled = { midi: event.midi, velocity, start, duration: event.durationTicks / TICKS };
+    if (plan.monophonic) {
+      // The model still sees its own sampled durations. Release a single
+      // melodic voice before the next attack in the performance.
+      if (previous) {
+        previous.duration = Math.min(previous.duration, roundEven((start - previous.start) * TICKS) / TICKS);
+        emit(previous);
+      }
+      previous = scheduled;
+    } else emit(scheduled);
     // Let AMT finish the voicing at the last onset before closing the phrase.
     if (accepted.length >= plan.noteCount && start >= plan.seconds * 0.8) endTick = event.tick + 1;
   }
   checkActive();
+  if (previous) emit(previous);
   if (accepted.length) return "controlled_amt";
   emitRescue(prompt, plan, note => { checkActive(); emit(note); });
   return "motif_fallback";

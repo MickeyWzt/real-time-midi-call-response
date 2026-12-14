@@ -1,25 +1,21 @@
-const ANCHORS = [
-  { midi: 48, name: "C3" }, { midi: 51, name: "Ds3" },
-  { midi: 54, name: "Fs3" }, { midi: 57, name: "A3" },
-  { midi: 60, name: "C4" }, { midi: 63, name: "Ds4" },
-  { midi: 66, name: "Fs4" }, { midi: 69, name: "A4" },
-  { midi: 72, name: "C5" }, { midi: 75, name: "Ds5" },
-  { midi: 78, name: "Fs5" }, { midi: 81, name: "A5" },
-] as const;
-
-export interface SampleRegion {
-  anchorMidi: number;
-  url: string;
+// Alexander Holm, Salamander Grand Piano V3. See public/piano/grand/credits.txt.
+export function sampleRegionFor(midi: number, velocity: number) {
+  const anchorMidi = Math.min(108, Math.max(21, 3 * Math.round(midi / 3)));
+  const layer = velocity < 55 ? 4 : velocity < 89 ? 9 : 13;
+  return { anchorMidi, layer };
 }
 
-export function sampleRegionFor(midi: number, velocity: number): SampleRegion {
-  let nearest: (typeof ANCHORS)[number] = ANCHORS[0];
-  for (const anchor of ANCHORS) {
-    if (Math.abs(anchor.midi - midi) < Math.abs(nearest.midi - midi)) nearest = anchor;
+// Thirty little-endian byte counts, then thirty independent MP3 streams.
+export function splitLayer(data: ArrayBuffer) {
+  const header = new DataView(data, 0, 120);
+  const samples = new Map<number, ArrayBuffer>();
+  let at = 120;
+  for (let i = 0; i < 30; i++) {
+    const length = header.getUint32(4 * i, true);
+    if (!length || at + length > data.byteLength) throw new Error("钢琴采样不完整");
+    samples.set(21 + i * 3, data.slice(at, at + length));
+    at += length;
   }
-  const layer = velocity >= 120 ? "v120-127" : velocity >= 96 ? "v96-119" : "v1-95";
-  return {
-    anchorMidi: nearest.midi,
-    url: `/piano/autumn/${nearest.name}_${layer}.wav`,
-  };
+  if (at !== data.byteLength) throw new Error("钢琴采样长度不符");
+  return samples;
 }

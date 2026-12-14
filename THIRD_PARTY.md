@@ -26,7 +26,7 @@ are not included in this repository.
 ## MIDI and audio utilities
 
 The realtime demo is designed for Windows with loopMIDI and an external or
-virtual MIDI input. Optional piano plugins or sample libraries are not bundled.
+virtual MIDI input. The desktop paper demo requires separate piano software. The browser instrument includes three adapted velocity layers of Salamander Grand Piano V3 by Alexander Holm under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Source and modifications](integrations/motif-dialogue-web/browser/public/piano/grand/credits.txt) · [Piano research models, credits and terms](integrations/motif-dialogue-web/browser/public/model/Piano-NOTICE.md)
 
 The three WAV files in `examples/guitar/` contain an excerpt of a Guitar-TECHS performance licensed under CC BY 4.0. The piano comparison adds an MFP-generated response. The sampled-guitar example also uses sounds from the excerpt to perform a new response. [Source, credits and modifications](docs/guitar-input.md)
 
@@ -46,5 +46,5 @@ The Git source checkout excludes:
 - Hugging Face caches and model weights
 - VST plugins and standalone audio software
 - Apple AudioUnit SDK contents (pinned submodule reference only)
-- piano sample libraries
+- full piano sample libraries
 - thesis PDFs, private notes, and experiment logs
