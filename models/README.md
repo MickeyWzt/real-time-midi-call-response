@@ -1,10 +1,10 @@
 # Motif Dialogue model downloads
 
-## Piano V7
+## Piano V8
 
 [Download amt-piano-v7.zip](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v3/amt-piano-v7.zip) · [Original base](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v1/amt-original.zip) · [SHA-256](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v3/SHA256SUMS.txt) · [Play locally](../integrations/motif-dialogue-web/browser/README.md) · [Training](piano-training/README.md)
 
-CRD adds expressive timing, dynamics and pedal control. The piano pack includes the ONNX graph, PEFT adapters and notices. Use one adapter at a time on the original. The V7 and V8 graph SHA-256 is `063442e5ef49523ba94812080bd2530b11b76ba489bf1f7fa91ace09a4e60913`. The CRD timing adapter is `crd/` with SHA-256 `56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e`. Use the matching browser source because the newer graph takes a vector of candidate vocabulary rows. Jazz retains its original adapter.
+A local launcher can reuse the verified original checkpoint without another model download. The piano pack includes the ONNX graph, PEFT adapters and notices. Use one adapter at a time on the original. The V7 and V8 graph SHA-256 is `063442e5ef49523ba94812080bd2530b11b76ba489bf1f7fa91ace09a4e60913`. The CRD timing adapter is `crd/` with SHA-256 `56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e`. Use the matching browser source because the newer graph takes a vector of candidate vocabulary rows. Jazz retains its original adapter.
 
 The new piano adaptations use MAESTRO v3 and CRD. See [research model credits and terms](../integrations/motif-dialogue-web/browser/public/model/Piano-NOTICE.md), including [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The paper baseline remains unchanged.
 

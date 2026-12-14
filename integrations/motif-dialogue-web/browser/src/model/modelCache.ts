@@ -1,4 +1,5 @@
 import manifest from "./manifest.json";
+import type { LocalWeights } from "./localFiles";
 
 export const modelBytes = manifest.size;
 const cacheName = `mfp-paper-amt-${manifest.revision}-v1`;
@@ -102,7 +103,29 @@ export async function downloadWeights(onBytes: (bytes: number) => void, signal: 
 }
 
 // Runs inside the inference Worker. No model buffer is allocated on the UI thread.
-export async function readWeights(): Promise<Uint8Array> {
+export async function readWeights(source?: LocalWeights): Promise<Uint8Array> {
+  if (source) {
+    if (source === "launcher" && location.hostname !== "127.0.0.1") throw new Error("本机入口地址无效。");
+    if (source !== "launcher" && source.size !== manifest.size) throw new Error("本机模型大小不符。");
+    const weights = new Uint8Array(manifest.size);
+    for (let i = 0; i < manifest.chunks.length; i++) {
+      const start = i * manifest.chunkSize;
+      const length = chunkBytes(i);
+      let bytes: ArrayBuffer;
+      if (source === "launcher") {
+        const response = await fetch(`/api/local-weights/${i}`, {cache:"no-store", redirect:"error", mode:"same-origin"});
+        if (!response.ok) throw new Error("请重新启动本机钢琴。");
+        bytes = await response.arrayBuffer();
+      } else {
+        bytes = await source.slice(start, start + length).arrayBuffer();
+      }
+      if (bytes.byteLength !== length || await checksum(bytes) !== manifest.chunks[i]) {
+        throw new Error("本机模型校验失败，请检查模型版本。");
+      }
+      weights.set(new Uint8Array(bytes), start);
+    }
+    return weights;
+  }
   const cache = await openCache();
   const weights = new Uint8Array(manifest.size);
   for (let i = 0; i < manifest.chunks.length; i++) {

@@ -3,6 +3,7 @@ import wasmModuleUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd
 import wasmBinaryUrl from "../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url";
 import type { CapturedNote } from "../domain/types";
 import { readWeights } from "./modelCache";
+import type { LocalWeights } from "./localFiles";
 import { generatePhrase } from "./phraseDecoder";
 import { slotRows } from "./slotRows";
 import graphUrl from "./amt-variants.onnx?url";
@@ -15,7 +16,7 @@ const VOCABULARY = 55_028;
 const PREFILL_BATCH = 32;
 const cacheSlots = Array.from({length: 12}, (_, layer) => [`k_${layer}`, `v_${layer}`]).flat();
 
-type Task = { type: "load" } | { type: "generate"; id: number; notes: CapturedNote[]; choice: GenerationChoice } | { type: "cancel"; id: number };
+type Task = { type: "load"; source?: LocalWeights } | { type: "generate"; id: number; notes: CapturedNote[]; choice: GenerationChoice } | { type: "cancel"; id: number };
 
 env.wasm.numThreads = 1;
 env.wasm.proxy = false;
@@ -25,10 +26,10 @@ env.wasm.wasmPaths = {
 };
 
 let session: Promise<InferenceSession> | undefined;
-function loadSession() {
+function loadSession(source?: LocalWeights) {
   if (!session) {
     session = (async () => {
-      const weights = await readWeights();
+      const weights = await readWeights(source);
       return InferenceSession.create(graphUrl, {
         executionProviders: ["wasm"],
         executionMode: "sequential",
@@ -160,7 +161,7 @@ function failure(error: unknown, fallback: string) {
 
 self.onmessage = ({data}: MessageEvent<Task>) => {
   if (data.type === "load") {
-    void loadSession().then(
+    void loadSession(data.source).then(
       () => self.postMessage({type: "ready"}),
       error => self.postMessage({type: "error", message: failure(error, "模型启动失败，请检查浏览器的可用内存和 WebAssembly 支持。")}),
     );

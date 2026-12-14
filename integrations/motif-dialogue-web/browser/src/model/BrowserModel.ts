@@ -1,6 +1,7 @@
 import type { CapturedNote, ScheduledNote } from "../domain/types";
 import type { EnhancedResponse } from "../api/responseClient";
 import { cachedBytes, downloadWeights, modelBytes } from "./modelCache";
+import { chooseFolder, hasLauncher, rememberedFile, remember, forget, type SavedWeight, type LocalWeights } from "./localFiles";
 import type { GenerationChoice } from "./variants";
 
 type Phase = "checking" | "idle" | "downloading" | "loading" | "ready" | "error";
@@ -26,6 +27,16 @@ export class BrowserModel {
   private readonly replies = new Map<number, Reply>();
   private nextId = 0;
   private epoch = 0;
+  private source: LocalWeights | undefined = hasLauncher() ? "launcher" : undefined;
+  private handle?: SavedWeight;
+  private inspection?: Promise<void>;
+
+  get storage() {
+    if (this.source === "launcher") return "launcher";
+    if (this.source) return "file";
+    if (this.handle) return "permission";
+    return "cache";
+  }
 
   snapshot = () => this.state;
   subscribe = (listener: () => void) => {
@@ -38,14 +49,75 @@ export class BrowserModel {
     for (const listener of this.listeners) listener();
   }
 
-  async inspect() {
+  inspect() {
+    return this.inspection = this.checkSources();
+  }
+
+  private async checkSources() {
     const epoch = this.epoch;
+    if (this.source) { this.update("idle"); return; }
     try {
+      const saved = await rememberedFile();
+      if (epoch !== this.epoch) return;
+      if (saved) {
+        const allowed = await saved.queryPermission({mode:"read"}).catch(() => "denied");
+        if (epoch !== this.epoch) return;
+        if (allowed === "granted") {
+          const file = await saved.getFile().catch(() => undefined);
+          if (epoch !== this.epoch) return;
+          if (file?.size === modelBytes) {
+            this.source = file;
+            this.handle = saved;
+            this.update("idle");
+            return;
+          }
+        }
+        this.handle = saved;
+      }
       const bytes = await cachedBytes();
-      if (epoch === this.epoch && !this.worker && !this.transfer) this.update("idle", bytes);
+      if (epoch === this.epoch && !this.worker && !this.transfer) {
+        if (bytes === modelBytes) this.handle = undefined;
+        this.update("idle", bytes);
+      }
     } catch (err) {
       if (epoch === this.epoch && !this.transfer) this.update("error", 0, this.message(err));
     }
+  }
+
+  async connectFile() {
+    if (this.worker || this.transfer || this.source === "launcher") return;
+    const epoch = ++this.epoch;
+    this.update("checking");
+    try {
+      let selected: {file: File; handle: SavedWeight};
+      if (this.handle && !this.source) {
+        const handle = this.handle;
+        if (await handle.requestPermission({mode:"read"}) !== "granted") throw new Error("没有获得读取权限。可重新选择目录。");
+        selected = {file:await handle.getFile(),handle};
+      } else selected = await chooseFolder();
+      if (epoch !== this.epoch) return;
+      if (selected.file.size !== modelBytes) throw new Error("底模文件已更改，请重新选择目录。");
+      this.source = selected.file;
+      this.handle = selected.handle;
+      this.update("idle");
+      await remember(selected.handle);
+    } catch (e) {
+      if (epoch !== this.epoch) return;
+      if (e instanceof DOMException && e.name === "AbortError") this.update("idle");
+      else {
+        this.handle = undefined;
+        this.update("error", this.state.bytes, e instanceof DOMException ? "上次的模型已不可用，请重新选择目录。" : this.message(e));
+      }
+    }
+  }
+
+  disconnectFile() {
+    if (this.worker || this.source === "launcher") return;
+    const epoch = ++this.epoch;
+    this.source = undefined;
+    this.handle = undefined;
+    this.update("checking");
+    void forget().then(() => { if (epoch === this.epoch) void this.inspect(); });
   }
 
   private message(error: unknown) {
@@ -55,7 +127,7 @@ export class BrowserModel {
   }
 
   download(): Promise<void> {
-    if (this.worker) return Promise.resolve();
+    if (this.worker || this.source) return Promise.resolve();
     if (this.transfer) return this.transfer.promise;
     const epoch = ++this.epoch;
     const controller = new AbortController();
@@ -75,7 +147,13 @@ export class BrowserModel {
   }
 
   async activate() {
+    await this.inspection;
     if (this.state.phase === "ready") return;
+    if (this.storage === "permission") {
+      const msg = "请在设置中允许读取上次找到的模型。";
+      this.update("error", this.state.bytes, msg);
+      throw new Error(msg);
+    }
     const download = this.download();
     const epoch = this.epoch;
     await download;
@@ -102,7 +180,7 @@ export class BrowserModel {
         else reply.resolve({engine:data.engine, engineStatus:"ready",
           fallbackReason:data.engine === "motif_fallback" ? "empty_or_unusable_generation" : null});
       };
-      worker.postMessage({type:"load"});
+      worker.postMessage({type:"load", source:this.source});
     });
     this.loading = loading;
     try { await loading; }

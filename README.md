@@ -12,7 +12,7 @@ An ordinary electric guitar can supply the call through a Hi-Z audio interface. 
 
 The repository is published through GitHub Pages and archived on Zenodo. GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision; the stable all-versions concept DOI is [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
 
-**Motif Dialogue piano V7** captures both hands and can hold a chord under a moving melody. CRD adds expressive timing, dynamics and pedal control. The original, jazz and CRD accompaniment models can answer the same phrase for comparison. The paper's reported experiments use the frozen original. [运行双手和弦接句 / Run the browser instrument](integrations/motif-dialogue-web/browser/README.md) · [Model downloads and sources](models/README.md) · [试听与测试 / Listen and compare](results/piano-dialogue/README.md) · [Training scripts](models/piano-training/README.md)
+**Motif Dialogue piano V8** captures both hands and can hold a chord under a moving melody. A local launcher can reuse the verified original checkpoint without another model download. The original, jazz and CRD accompaniment models can answer the same phrase for comparison. The paper's reported experiments use the frozen original. [运行双手和弦接句 / Run the browser instrument](integrations/motif-dialogue-web/browser/README.md) · [Model downloads and sources](models/README.md) · [试听与测试 / Listen and compare](results/piano-dialogue/README.md) · [Training scripts](models/piano-training/README.md)
 
 ## Live Demo
 

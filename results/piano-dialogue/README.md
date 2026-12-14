@@ -18,3 +18,7 @@
 共 9 个开发用输入，每个 6 个种子。双声部指标要求两个不同的低音在 MIDI 60 以下至少重叠 80 ms，其间两个不同高音在 MIDI 60 或以上起音，间隔至少 80 ms。双手样例的输入输出音级分布重合度从 79.6% 降至 73.1%。在另外 6 个留出真人钢琴片段中，两版均只有 2 个满足双声部条件。这些检查只衡量结构和预测，不能推出听众偏好。
 
 试听音色使用 Alexander Holm 的 [Salamander Grand Piano V3](../../integrations/motif-dialogue-web/browser/public/piano/grand/credits.txt)。许可为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。录音由选取、裁切、调整电平与重采样后的音色渲染。训练数据来源和使用条件见[研究说明](../../integrations/motif-dialogue-web/browser/public/model/Piano-NOTICE.md)。
+
+## V8 复用本机模型
+
+V8 与 V7 的 ONNX 图和演奏参数相同。新增的桌面入口会查找已缓存的底模，按 SHA-256 校验后在本机读取。浏览器也可以经授权关联文件。V8 沿用上面的 V7 固定输入记录。

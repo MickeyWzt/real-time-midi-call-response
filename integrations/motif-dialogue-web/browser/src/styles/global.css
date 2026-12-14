@@ -41,6 +41,7 @@ button:disabled { cursor: default; }
 .settings summary::-webkit-details-marker { display: none; }
 .settings summary:hover, .settings[open] summary { background: var(--line); color: var(--text); }
 .settings-panel {
+  max-height: calc(100dvh - 90px); overflow-y: auto;
   position: absolute; right: 0; top: calc(100% + 8px); width: min(270px, calc(100vw - 32px));
   padding: 10px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: 0 4px 8px #17212b09, 0 16px 40px #17212b16;
@@ -50,6 +51,9 @@ button:disabled { cursor: default; }
 .model-download { min-height: 36px; padding-inline: 8px; border-radius: 6px; color: var(--text); }
 .model-download:hover:enabled { background: var(--line); }
 .model-download:disabled { color: var(--quiet); }
+.model-folder { padding-bottom: 8px; }
+.model-folder button { width: 100%; background: var(--line); }
+.model-folder small { display: block; line-height: 1.5; margin-top: 6px; color: var(--muted); }
 .settings-panel select { max-width: 140px; min-height: 38px; border-radius: 4px; }
 .switch { appearance: none; display: inline-block; position: relative; width: 30px; height: 18px; margin: 0; border: 1px solid #7c8390; border-radius: 12px; background: var(--surface); cursor: pointer; }
 .switch::before { content: ""; position: absolute; width: 12px; height: 12px; inset: 2px auto auto 2px; border-radius: 50%; background: var(--quiet); transition: transform .16s ease-out; }

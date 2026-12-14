@@ -29,6 +29,31 @@ function download() {
   return downloadWeights(() => {}, new AbortController().signal);
 }
 
+it("reads a local file without fetching or caching another copy and checks every part", async () => {
+  const fetcher = vi.fn();
+  vi.stubGlobal("fetch", fetcher);
+  const file = (...bytes: number[]) => new File([new Uint8Array(bytes)], "pytorch_model.bin");
+  expect(await readWeights(file(1,2,3,4,5,6))).toEqual(new Uint8Array([1,2,3,4,5,6]));
+  await expect(readWeights(file(1,2))).rejects.toThrow("大小不符");
+  await expect(readWeights(file(1,2,3,4,5,0))).rejects.toThrow("校验失败");
+  expect(fetcher).not.toHaveBeenCalled();
+  expect(cache.size).toBe(0);
+});
+
+it("allows the local launcher only on loopback and never falls through to the download service", async () => {
+  const fetcher = vi.fn(async (path: string) => new Response(parts[Number(path.split("/").pop())]));
+  vi.stubGlobal("fetch", fetcher);
+  await expect(readWeights("launcher")).rejects.toThrow("入口地址无效");
+  expect(fetcher).not.toHaveBeenCalled();
+  vi.stubGlobal("location", new URL("http://127.0.0.1:4195/"));
+  expect(await readWeights("launcher")).toEqual(new Uint8Array([1,2,3,4,5,6]));
+  expect(fetcher.mock.calls.map(([url]) => url)).toEqual(parts.map((_, i) => "/api/local-weights/" + i));
+  fetcher.mockResolvedValueOnce(new Response(null, {status:410}));
+  await expect(readWeights("launcher")).rejects.toThrow("重新启动");
+  expect(fetcher).toHaveBeenCalledTimes(4);
+  expect(cache.size).toBe(0);
+});
+
 it("checks the cache without network, resumes verified chunks, and reuses a complete model", async () => {
   const indices: number[] = [];
   let interrupted = true;

@@ -1,10 +1,22 @@
-# 浮音钢琴 V7 · Motif Dialogue
+# 浮音钢琴 V8 · Motif Dialogue
 
 左手按住和弦，右手弹旋律，松开最后一个键后等钢琴回答。选择原版、爵士或 CRD，再点「重答上句」，即可用同一句和同一随机种子比较。重新演奏会产生新种子。默认选择 CRD。
 
 ## 从源码运行
 
 在当前目录使用 Node.js 24 与 Python 3.11 或更高版本。先运行 `npm ci`。
+
+### 本机已有底模
+
+本机启动器会查找项目内的 `original/pytorch_model.bin`、Hugging Face 缓存和常用目录。底模是同一份 Stanford AMT Small。启动器完整校验 SHA-256，仅读取匹配文件，绑定 127.0.0.1。没有缓存时，可将 [amt-original.zip](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v1/amt-original.zip) 解压到当前目录。
+
+```sh
+python prepare_models.py --local
+npm run build
+python -X utf8 scripts/local_piano.py
+```
+
+`--local` 只准备小型计算图和适配器，跳过底模分片复制。用 `python -X utf8 scripts/local_piano.py --check` 验证安装。也可以在兼容浏览器的设置中授权查找文件。撤销关联会保留原文件。
 
 ### 静态浏览器版
 

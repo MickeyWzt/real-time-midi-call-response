@@ -1,6 +1,10 @@
 """Prepare the released AMT graph and static checkpoint chunks for the browser."""
 
 import argparse
+import os
+from contextlib import ExitStack
+
+from scripts.local_piano import candidates, find_model
 import hashlib
 import json
 import shutil
@@ -71,11 +75,24 @@ def prepare(args, temporary):
                 write_verified(dest(name), zipped.read(name), digest)
 
     manifest = json.loads((ROOT / "src/model/manifest.json").read_text(encoding="utf-8"))
+    project = ROOT.parents[2] if ROOT.name == "browser" else ROOT
+    local = None if args.original_zip else find_model(candidates(project, Path.home(), os.environ))
+    if args.local:
+        if not local:
+            sys.exit("No matching base. Extract amt-original.zip here and run again.")
+        print("Ready: verified local base and adapter pack. Build and run scripts/local_piano.py.")
+        return
+
     chunks = ROOT / "public/api/model/chunks"
     if not all(matches(chunks / str(i), digest) for i, digest in enumerate(manifest["chunks"])):
-        archive = archive_path(args.original_zip, temporary, "amt-models-v1", "amt-original.zip",
-                               "c59e8fe235b1663efee506b01c0e3710d65b402adae131d7c3782bb32406b969")
-        with zipfile.ZipFile(archive) as zipped, zipped.open("original/pytorch_model.bin") as checkpoint:
+        with ExitStack() as stack:
+            if local:
+                checkpoint = stack.enter_context(local.open("rb"))
+            else:
+                archive = archive_path(args.original_zip, temporary, "amt-models-v1", "amt-original.zip",
+                                       "c59e8fe235b1663efee506b01c0e3710d65b402adae131d7c3782bb32406b969")
+                zipped = stack.enter_context(zipfile.ZipFile(archive))
+                checkpoint = stack.enter_context(zipped.open("original/pytorch_model.bin"))
             for index, digest in enumerate(manifest["chunks"]):
                 write_verified(chunks / str(index), checkpoint.read(manifest["chunkSize"]), digest)
             if checkpoint.read(1):
@@ -86,7 +103,9 @@ def prepare(args, temporary):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph-zip", type=Path, help="Use the matching amt-piano-v7.zip archive")
-    parser.add_argument("--original-zip", type=Path, help="Use an existing amt-models-v1 original checkpoint ZIP")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--local", action="store_true", help="Reuse a local checkpoint without copying chunks")
+    group.add_argument("--original-zip", type=Path, help="Use an existing amt-models-v1 original checkpoint ZIP")
     options = parser.parse_args()
     try:
         with tempfile.TemporaryDirectory() as staging:
