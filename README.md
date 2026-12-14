@@ -8,7 +8,9 @@ Code and supporting materials for the paper **Adapting a Frozen Anticipatory Mus
 
 This repository wraps an offline autoregressive symbolic-music Transformer for live MIDI call-and-response performance. The system listens to a human MIDI phrase, detects a likely phrase endpoint, generates a response with an Anticipatory Music Transformer backend, applies phrase-level musical control, and schedules MIDI playback with latency-aware buffering.
 
-An ordinary electric guitar can supply the call through a Hi-Z audio interface. The CPU bridge detects single notes and plays the AI reply using samples of the player's own guitar, with an adjustable level relative to the call. Live Studio and Motif Dialogue use the same AMT model as for keyboard input. [听吉他原句与同音色回应 / Audio example](examples/guitar/same-guitar.wav) · [接线与实测结果 / Guitar guide](docs/guitar-input.md)
+**浮音吉他工作室 · Guitar Studio v1** takes a guitar recording or live audio, groups strummed strings into one gesture and plays the reply with sound from that take. It runs separately from the piano and AMT, with six guitar-specific models on CPU. [Windows x64 独立版](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v1/guitar-studio-windows-x64.zip) · [试听连续扫弦 / Listen](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v1/groove.wav) · [Usage and source](guitar-studio/README.md) · [Training](guitar-studio/training/README.md) · [Evaluation](guitar-studio/reports/验证.md)
+
+**Earlier MIDI guitar bridge.** An ordinary electric guitar can supply the call through a Hi-Z audio interface. The CPU bridge detects single notes and plays the AI reply using samples of the player's own guitar, with an adjustable level relative to the call. Live Studio and Motif Dialogue use the same AMT model as for keyboard input. [听吉他原句与同音色回应 / Audio example](examples/guitar/same-guitar.wav) · [接线与实测结果 / Guitar guide](docs/guitar-input.md)
 
 The repository is published through GitHub Pages and archived on Zenodo. GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision; the stable all-versions concept DOI is [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
 
@@ -47,6 +49,7 @@ These layers support an engineering adaptation, structural manipulation checks, 
 ## Repository Layout
 
 ```text
+guitar-studio/                       independent audio guitar app, training and evaluation
 code/
   live_call_response.py              realtime MIDI engine
   midi_vad_endpoint.py               adaptive phrase endpoint detector

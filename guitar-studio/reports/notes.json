@@ -1,0 +1,4470 @@
+{
+ "single": {
+  "egfx-clean": {
+   "count": 54,
+   "correct": 54,
+   "cases": [
+    {
+     "file": "Bridge_1_0.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_1_12.wav",
+     "ref": 76,
+     "notes": [
+      [
+       76
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_1_5.wav",
+     "ref": 69,
+     "notes": [
+      [
+       69
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_2_0.wav",
+     "ref": 59,
+     "notes": [
+      [
+       59
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_2_12.wav",
+     "ref": 71,
+     "notes": [
+      [
+       71
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_2_5.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_3_0.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_3_12.wav",
+     "ref": 67,
+     "notes": [
+      [
+       67
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_3_5.wav",
+     "ref": 60,
+     "notes": [
+      [
+       60
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_4_0.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_4_12.wav",
+     "ref": 62,
+     "notes": [
+      [
+       62
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_4_5.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_5_0.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_5_12.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_5_5.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_6_0.wav",
+     "ref": 40,
+     "notes": [
+      [
+       40
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_6_12.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge_6_5.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_1_0.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_1_12.wav",
+     "ref": 76,
+     "notes": [
+      [
+       76
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_1_5.wav",
+     "ref": 69,
+     "notes": [
+      [
+       69
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_2_0.wav",
+     "ref": 59,
+     "notes": [
+      [
+       59
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_2_12.wav",
+     "ref": 71,
+     "notes": [
+      [
+       71
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_2_5.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_3_0.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_3_12.wav",
+     "ref": 67,
+     "notes": [
+      [
+       67
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_3_5.wav",
+     "ref": 60,
+     "notes": [
+      [
+       60
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_4_0.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_4_12.wav",
+     "ref": 62,
+     "notes": [
+      [
+       62
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_4_5.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_5_0.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_5_12.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_5_5.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_6_0.wav",
+     "ref": 40,
+     "notes": [
+      [
+       40
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_6_12.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle_6_5.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_1_0.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_1_12.wav",
+     "ref": 76,
+     "notes": [
+      [
+       76
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_1_5.wav",
+     "ref": 69,
+     "notes": [
+      [
+       69
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_2_0.wav",
+     "ref": 59,
+     "notes": [
+      [
+       59
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_2_12.wav",
+     "ref": 71,
+     "notes": [
+      [
+       71
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_2_5.wav",
+     "ref": 64,
+     "notes": [
+      [
+       64
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_3_0.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_3_12.wav",
+     "ref": 67,
+     "notes": [
+      [
+       67
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_3_5.wav",
+     "ref": 60,
+     "notes": [
+      [
+       60
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_4_0.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_4_12.wav",
+     "ref": 62,
+     "notes": [
+      [
+       62
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_4_5.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_5_0.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_5_12.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_5_5.wav",
+     "ref": 50,
+     "notes": [
+      [
+       50
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_6_0.wav",
+     "ref": 40,
+     "notes": [
+      [
+       40
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_6_12.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Neck_6_5.wav",
+     "ref": 45,
+     "notes": [
+      [
+       45
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  },
+  "egfx-check": {
+   "count": 36,
+   "correct": 36,
+   "cases": [
+    {
+     "file": "Bridge-Middle_1_15.wav",
+     "ref": 79,
+     "notes": [
+      [
+       79
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_1_2.wav",
+     "ref": 66,
+     "notes": [
+      [
+       66
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_1_7.wav",
+     "ref": 71,
+     "notes": [
+      [
+       71
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_2_15.wav",
+     "ref": 74,
+     "notes": [
+      [
+       74
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_2_2.wav",
+     "ref": 61,
+     "notes": [
+      [
+       61
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_2_7.wav",
+     "ref": 66,
+     "notes": [
+      [
+       66
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_3_15.wav",
+     "ref": 70,
+     "notes": [
+      [
+       70
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_3_2.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_3_7.wav",
+     "ref": 62,
+     "notes": [
+      [
+       62
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_4_15.wav",
+     "ref": 65,
+     "notes": [
+      [
+       65
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_4_2.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_4_7.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_5_15.wav",
+     "ref": 60,
+     "notes": [
+      [
+       60
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_5_2.wav",
+     "ref": 47,
+     "notes": [
+      [
+       47
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_5_7.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_6_15.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_6_2.wav",
+     "ref": 42,
+     "notes": [
+      [
+       42
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Bridge-Middle_6_7.wav",
+     "ref": 47,
+     "notes": [
+      [
+       47
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_1_15.wav",
+     "ref": 79,
+     "notes": [
+      [
+       79
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_1_2.wav",
+     "ref": 66,
+     "notes": [
+      [
+       66
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_1_7.wav",
+     "ref": 71,
+     "notes": [
+      [
+       71
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_2_15.wav",
+     "ref": 74,
+     "notes": [
+      [
+       74
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_2_2.wav",
+     "ref": 61,
+     "notes": [
+      [
+       61
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_2_7.wav",
+     "ref": 66,
+     "notes": [
+      [
+       66
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_3_15.wav",
+     "ref": 70,
+     "notes": [
+      [
+       70
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_3_2.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_3_7.wav",
+     "ref": 62,
+     "notes": [
+      [
+       62
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_4_15.wav",
+     "ref": 65,
+     "notes": [
+      [
+       65
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_4_2.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_4_7.wav",
+     "ref": 57,
+     "notes": [
+      [
+       57
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_5_15.wav",
+     "ref": 60,
+     "notes": [
+      [
+       60
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_5_2.wav",
+     "ref": 47,
+     "notes": [
+      [
+       47
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_5_7.wav",
+     "ref": 52,
+     "notes": [
+      [
+       52
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_6_15.wav",
+     "ref": 55,
+     "notes": [
+      [
+       55
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_6_2.wav",
+     "ref": 42,
+     "notes": [
+      [
+       42
+      ]
+     ],
+     "ok": true
+    },
+    {
+     "file": "Middle-Neck_6_7.wav",
+     "ref": 47,
+     "notes": [
+      [
+       47
+      ]
+     ],
+     "ok": true
+    }
+   ]
+  }
+ },
+ "slide": {
+  "total": {
+   "count": 21,
+   "one_start": 21,
+   "landed": 21,
+   "extra": 0
+  },
+  "cases": [
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 1.8678,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 1.0,
+    "observed": 0.946,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 3.9967,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 2.0,
+    "observed": 1.963,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 6.1159,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 3.0,
+    "observed": 2.943,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 8.5127,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 4.0,
+    "observed": 3.947,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 10.6612,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 5.0,
+    "observed": 4.962,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 12.898,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 6.0,
+    "observed": 5.941,
+    "landed": true
+   },
+   {
+    "name": "AR_G_V_slide.wav",
+    "start": 15.1543,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 7.0,
+    "observed": 6.936,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 1.8188,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 1.0,
+    "observed": 1.061,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 3.8727,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 2.0,
+    "observed": 2.068,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 6.338,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 3.0,
+    "observed": 3.052,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 8.9078,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 4.0,
+    "observed": 4.022,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 11.5951,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 5.0,
+    "observed": 5.033,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 14.302,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 6.0,
+    "observed": 6.012,
+    "landed": true
+   },
+   {
+    "name": "FS_G_V_slide.wav",
+    "start": 16.9502,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 7.0,
+    "observed": 6.997,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 1.7567,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 1.0,
+    "observed": 0.986,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 3.5233,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 2.0,
+    "observed": 1.944,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 5.6784,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 3.0,
+    "observed": 2.905,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 8.049,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 4.0,
+    "observed": 3.853,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 10.3771,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 5.0,
+    "observed": 4.818,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 12.8392,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 6.0,
+    "observed": 5.803,
+    "landed": true
+   },
+   {
+    "name": "LP_G_V_slide.wav",
+    "start": 15.458,
+    "notes": [
+     [
+      60
+     ]
+    ],
+    "ok": true,
+    "ref": 60,
+    "delta": 7.0,
+    "observed": 6.777,
+    "landed": true
+   }
+  ]
+ },
+ "double": {
+  "total": {
+   "one_moving": {
+    "count": 60,
+    "start_notes": 57,
+    "plateau_both": 57,
+    "trajectory_both": 57
+   },
+   "both_moving": {
+    "count": 60,
+    "start_notes": 56,
+    "plateau_both": 55,
+    "trajectory_both": 55
+   }
+  },
+  "cases": [
+   {
+    "seed": 789512,
+    "ref": [
+     61,
+     69
+    ],
+    "interval": 8,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      61,
+      69
+     ]
+    ],
+    "observed": [
+     0.071,
+     2.017
+    ],
+    "mean_absolute_error": [
+     0.07089954013605443,
+     0.02576883757147983
+    ]
+   },
+   {
+    "seed": 789513,
+    "ref": [
+     58,
+     66
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      58,
+      66
+     ]
+    ],
+    "observed": [
+     2.067,
+     2.031
+    ],
+    "mean_absolute_error": [
+     0.0625116417233562,
+     0.034098440831862795
+    ]
+   },
+   {
+    "seed": 789514,
+    "ref": [
+     53,
+     58
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      53,
+      58
+     ]
+    ],
+    "observed": [
+     2.068,
+     0.092
+    ],
+    "mean_absolute_error": [
+     0.07586502675736978,
+     0.08149298784727733
+    ]
+   },
+   {
+    "seed": 789515,
+    "ref": [
+     58,
+     71
+    ],
+    "interval": 13,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      58,
+      71
+     ]
+    ],
+    "observed": [
+     2.021,
+     -1.955
+    ],
+    "mean_absolute_error": [
+     0.03255576598639473,
+     0.05315441719464457
+    ]
+   },
+   {
+    "seed": 789516,
+    "ref": [
+     59,
+     63
+    ],
+    "interval": 4,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      59,
+      63
+     ]
+    ],
+    "observed": [
+     0.071,
+     1.044
+    ],
+    "mean_absolute_error": [
+     0.08082772244897958,
+     0.055713355753183376
+    ]
+   },
+   {
+    "seed": 789517,
+    "ref": [
+     65,
+     71
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      65,
+      71
+     ]
+    ],
+    "observed": [
+     2.029,
+     -1.987
+    ],
+    "mean_absolute_error": [
+     0.033102859863945754,
+     0.017082986916140547
+    ]
+   },
+   {
+    "seed": 789518,
+    "ref": [
+     58,
+     67
+    ],
+    "interval": 9,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      58,
+      67
+     ]
+    ],
+    "observed": [
+     1.066,
+     0.03
+    ],
+    "mean_absolute_error": [
+     0.06961606167800462,
+     0.03470538196281106
+    ]
+   },
+   {
+    "seed": 789519,
+    "ref": [
+     59,
+     63
+    ],
+    "interval": 4,
+    "bends": [
+     1,
+     2
+    ],
+    "detected": [
+     [
+      59,
+      63
+     ]
+    ],
+    "observed": [
+     1.068,
+     2.061
+    ],
+    "mean_absolute_error": [
+     0.07194939092970529,
+     0.06848392627947689
+    ]
+   },
+   {
+    "seed": 789520,
+    "ref": [
+     68,
+     72
+    ],
+    "interval": 4,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      68,
+      72
+     ]
+    ],
+    "observed": [
+     0.049,
+     1.018
+    ],
+    "mean_absolute_error": [
+     0.059053481632653074,
+     0.021043380320153227
+    ]
+   },
+   {
+    "seed": 789521,
+    "ref": [
+     65,
+     73
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      65,
+      73
+     ]
+    ],
+    "observed": [
+     2.035,
+     2.032
+    ],
+    "mean_absolute_error": [
+     0.03548415873015891,
+     0.030402710598240165
+    ]
+   },
+   {
+    "seed": 789522,
+    "ref": [
+     52,
+     64
+    ],
+    "interval": 12,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      52,
+      64
+     ]
+    ],
+    "observed": [
+     1.052,
+     0.01
+    ],
+    "mean_absolute_error": [
+     0.06670484263038556,
+     0.028246777999393125
+    ]
+   },
+   {
+    "seed": 789523,
+    "ref": [
+     50,
+     59
+    ],
+    "interval": 9,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      50,
+      59
+     ]
+    ],
+    "observed": [
+     2.068,
+     -1.938
+    ],
+    "mean_absolute_error": [
+     0.0742407668934242,
+     0.07382406423827396
+    ]
+   },
+   {
+    "seed": 789524,
+    "ref": [
+     53,
+     62
+    ],
+    "interval": 9,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      53,
+      62
+     ]
+    ],
+    "observed": [
+     -0.026,
+     2.105
+    ],
+    "mean_absolute_error": [
+     0.06997652789115645,
+     0.12466468124780264
+    ]
+   },
+   {
+    "seed": 789525,
+    "ref": [
+     53,
+     61
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      53,
+      61
+     ]
+    ],
+    "observed": [
+     1.082,
+     -1.932
+    ],
+    "mean_absolute_error": [
+     0.07965323718820864,
+     0.06583283322718131
+    ]
+   },
+   {
+    "seed": 789526,
+    "ref": [
+     56,
+     63
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      56,
+      63
+     ]
+    ],
+    "observed": [
+     1.069,
+     0.061
+    ],
+    "mean_absolute_error": [
+     0.06991757732426312,
+     0.07233585307281504
+    ]
+   },
+   {
+    "seed": 789527,
+    "ref": [
+     51,
+     55
+    ],
+    "interval": 4,
+    "bends": [
+     2,
+     1
+    ],
+    "detected": [
+     [
+      51,
+      55
+     ]
+    ],
+    "observed": [
+     2.082,
+     1.076
+    ],
+    "mean_absolute_error": [
+     0.08226230022675755,
+     0.07952361559507222
+    ]
+   },
+   {
+    "seed": 789528,
+    "ref": [
+     43,
+     54
+    ],
+    "interval": 11,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      43,
+      54
+     ]
+    ],
+    "observed": [
+     0.121,
+     1.107
+    ],
+    "mean_absolute_error": [
+     0.10998693333333336,
+     0.17072070324880453
+    ]
+   },
+   {
+    "seed": 789529,
+    "ref": [
+     61,
+     67
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      61,
+      67
+     ]
+    ],
+    "observed": [
+     2.065,
+     -0.965
+    ],
+    "mean_absolute_error": [
+     0.06278334512471671,
+     0.03571354507731256
+    ]
+   },
+   {
+    "seed": 789530,
+    "ref": [
+     60,
+     68
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      60,
+      68
+     ]
+    ],
+    "observed": [
+     2.07,
+     0.024
+    ],
+    "mean_absolute_error": [
+     0.07241057641723374,
+     0.029353461498188828
+    ]
+   },
+   {
+    "seed": 789531,
+    "ref": [
+     48,
+     55
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     1
+    ],
+    "detected": [
+     [
+      48,
+      55
+     ]
+    ],
+    "observed": [
+     1.079,
+     1.085
+    ],
+    "mean_absolute_error": [
+     0.0850988603174604,
+     0.08395257232128292
+    ]
+   },
+   {
+    "seed": 789532,
+    "ref": [
+     69,
+     72
+    ],
+    "interval": 3,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      69,
+      72
+     ]
+    ],
+    "observed": [
+     0.03,
+     2.028
+    ],
+    "mean_absolute_error": [
+     0.0328151455782313,
+     0.03401824145454474
+    ]
+   },
+   {
+    "seed": 789533,
+    "ref": [
+     49,
+     56
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      56,
+      61
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789534,
+    "ref": [
+     56,
+     62
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      56,
+      62
+     ]
+    ],
+    "observed": [
+     2.085,
+     0.066
+    ],
+    "mean_absolute_error": [
+     0.07052227029478475,
+     0.06414786139377394
+    ]
+   },
+   {
+    "seed": 789535,
+    "ref": [
+     54,
+     67
+    ],
+    "interval": 13,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      54,
+      67
+     ]
+    ],
+    "observed": [
+     2.058,
+     -1.946
+    ],
+    "mean_absolute_error": [
+     0.06609653287981875,
+     0.07068425037494178
+    ]
+   },
+   {
+    "seed": 789536,
+    "ref": [
+     53,
+     57
+    ],
+    "interval": 4,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      53,
+      57
+     ]
+    ],
+    "observed": [
+     0.089,
+     2.079
+    ],
+    "mean_absolute_error": [
+     0.10001353605442176,
+     0.08381619735263456
+    ]
+   },
+   {
+    "seed": 789537,
+    "ref": [
+     57,
+     65
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      57,
+      65
+     ]
+    ],
+    "observed": [
+     1.071,
+     -1.936
+    ],
+    "mean_absolute_error": [
+     0.06941764535147399,
+     0.061795001075244764
+    ]
+   },
+   {
+    "seed": 789538,
+    "ref": [
+     55,
+     64
+    ],
+    "interval": 9,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      55,
+      64
+     ]
+    ],
+    "observed": [
+     1.076,
+     0.064
+    ],
+    "mean_absolute_error": [
+     0.0785462657596372,
+     0.061440921132735665
+    ]
+   },
+   {
+    "seed": 789539,
+    "ref": [
+     43,
+     53
+    ],
+    "interval": 10,
+    "bends": [
+     1,
+     2
+    ],
+    "detected": [
+     [
+      43,
+      53
+     ]
+    ],
+    "observed": [
+     1.122,
+     2.171
+    ],
+    "mean_absolute_error": [
+     0.11123393514739233,
+     0.11229590902762347
+    ]
+   },
+   {
+    "seed": 789540,
+    "ref": [
+     52,
+     57
+    ],
+    "interval": 5,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      52,
+      57
+     ]
+    ],
+    "observed": [
+     0.081,
+     1.057
+    ],
+    "mean_absolute_error": [
+     0.08525475918367348,
+     0.07126336689603338
+    ]
+   },
+   {
+    "seed": 789541,
+    "ref": [
+     62,
+     69
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      62,
+      69
+     ]
+    ],
+    "observed": [
+     2.045,
+     -0.976
+    ],
+    "mean_absolute_error": [
+     0.03979637097505687,
+     0.03980291625959201
+    ]
+   },
+   {
+    "seed": 789542,
+    "ref": [
+     67,
+     73
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      67,
+      73
+     ]
+    ],
+    "observed": [
+     2.049,
+     0.016
+    ],
+    "mean_absolute_error": [
+     0.059570977777777936,
+     0.02042713125834651
+    ]
+   },
+   {
+    "seed": 789543,
+    "ref": [
+     55,
+     58
+    ],
+    "interval": 3,
+    "bends": [
+     1,
+     1
+    ],
+    "detected": [
+     [
+      55,
+      58
+     ]
+    ],
+    "observed": [
+     1.055,
+     1.109
+    ],
+    "mean_absolute_error": [
+     0.07073551609977335,
+     0.12748568891260573
+    ]
+   },
+   {
+    "seed": 789544,
+    "ref": [
+     58,
+     69
+    ],
+    "interval": 11,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      58,
+      69
+     ]
+    ],
+    "observed": [
+     0.067,
+     1.997
+    ],
+    "mean_absolute_error": [
+     0.06849097959183675,
+     0.051891690017400516
+    ]
+   },
+   {
+    "seed": 789545,
+    "ref": [
+     61,
+     66
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      61,
+      66
+     ]
+    ],
+    "observed": [
+     2.031,
+     -0.975
+    ],
+    "mean_absolute_error": [
+     0.03902881768707503,
+     0.02863296880370815
+    ]
+   },
+   {
+    "seed": 789546,
+    "ref": [
+     72,
+     78
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      72,
+      78
+     ]
+    ],
+    "observed": [
+     2.016,
+     0.039
+    ],
+    "mean_absolute_error": [
+     0.0214270095238097,
+     0.041736206400315466
+    ]
+   },
+   {
+    "seed": 789547,
+    "ref": [
+     68,
+     80
+    ],
+    "interval": 12,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      68
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789548,
+    "ref": [
+     53,
+     57
+    ],
+    "interval": 4,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      53,
+      57
+     ]
+    ],
+    "observed": [
+     0.092,
+     2.096
+    ],
+    "mean_absolute_error": [
+     0.08391772789115647,
+     0.07282865624045526
+    ]
+   },
+   {
+    "seed": 789549,
+    "ref": [
+     68,
+     71
+    ],
+    "interval": 3,
+    "bends": [
+     1,
+     2
+    ],
+    "detected": [
+     [
+      68,
+      71
+     ]
+    ],
+    "observed": [
+     1.024,
+     2.006
+    ],
+    "mean_absolute_error": [
+     0.028421778382464086,
+     0.016014938592051477
+    ]
+   },
+   {
+    "seed": 789550,
+    "ref": [
+     68,
+     75
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      68,
+      75
+     ]
+    ],
+    "observed": [
+     2.018,
+     -0.008
+    ],
+    "mean_absolute_error": [
+     0.022620225850340306,
+     0.0127782956928137
+    ]
+   },
+   {
+    "seed": 789551,
+    "ref": [
+     60,
+     67
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      60,
+      67
+     ]
+    ],
+    "observed": [
+     2.063,
+     -1.977
+    ],
+    "mean_absolute_error": [
+     0.06193988390022681,
+     0.02953383727161298
+    ]
+   },
+   {
+    "seed": 789552,
+    "ref": [
+     67,
+     72
+    ],
+    "interval": 5,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      67,
+      72
+     ]
+    ],
+    "observed": [
+     0.026,
+     2.013
+    ],
+    "mean_absolute_error": [
+     0.03025863945578232,
+     0.012354866286232584
+    ]
+   },
+   {
+    "seed": 789553,
+    "ref": [
+     72,
+     79
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      72,
+      79
+     ]
+    ],
+    "observed": [
+     1.992,
+     -0.972
+    ],
+    "mean_absolute_error": [
+     0.009776826455026349,
+     0.01512765470275975
+    ]
+   },
+   {
+    "seed": 789554,
+    "ref": [
+     59,
+     66
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      59,
+      66
+     ]
+    ],
+    "observed": [
+     2.068,
+     0.061
+    ],
+    "mean_absolute_error": [
+     0.06574064580498881,
+     0.06368855097640477
+    ]
+   },
+   {
+    "seed": 789555,
+    "ref": [
+     62,
+     72
+    ],
+    "interval": 10,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      62,
+      72
+     ]
+    ],
+    "observed": [
+     1.065,
+     -0.973
+    ],
+    "mean_absolute_error": [
+     0.06355702358276653,
+     0.03279515702354176
+    ]
+   },
+   {
+    "seed": 789556,
+    "ref": [
+     67,
+     74
+    ],
+    "interval": 7,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      67,
+      74
+     ]
+    ],
+    "observed": [
+     0.051,
+     2.005
+    ],
+    "mean_absolute_error": [
+     0.05938591700680273,
+     0.011061268651870659
+    ]
+   },
+   {
+    "seed": 789557,
+    "ref": [
+     52,
+     58
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     1
+    ],
+    "detected": [
+     [
+      52,
+      58
+     ]
+    ],
+    "observed": [
+     2.055,
+     1.022
+    ],
+    "mean_absolute_error": [
+     0.07155895600907032,
+     0.03295009116563232
+    ]
+   },
+   {
+    "seed": 789558,
+    "ref": [
+     57,
+     69
+    ],
+    "interval": 12,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      57
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789559,
+    "ref": [
+     58,
+     69
+    ],
+    "interval": 11,
+    "bends": [
+     2,
+     1
+    ],
+    "detected": [
+     [
+      58,
+      69
+     ]
+    ],
+    "observed": [
+     2.062,
+     1.016
+    ],
+    "mean_absolute_error": [
+     0.07102439002267583,
+     0.0315799218182119
+    ]
+   },
+   {
+    "seed": 789560,
+    "ref": [
+     57,
+     66
+    ],
+    "interval": 9,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      57,
+      66
+     ]
+    ],
+    "observed": [
+     0.039,
+     2.067
+    ],
+    "mean_absolute_error": [
+     0.07154825986394553,
+     0.03946793404225212
+    ]
+   },
+   {
+    "seed": 789561,
+    "ref": [
+     55,
+     67
+    ],
+    "interval": 12,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      55
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789562,
+    "ref": [
+     65,
+     68
+    ],
+    "interval": 3,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      65,
+      68
+     ]
+    ],
+    "observed": [
+     2.096,
+     -0.025
+    ],
+    "mean_absolute_error": [
+     0.05954148677248692,
+     0.03799338648035069
+    ]
+   },
+   {
+    "seed": 789563,
+    "ref": [
+     48,
+     59
+    ],
+    "interval": 11,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      48,
+      59
+     ]
+    ],
+    "observed": [
+     2.063,
+     2.082
+    ],
+    "mean_absolute_error": [
+     0.059867723356009206,
+     0.08847297933481366
+    ]
+   },
+   {
+    "seed": 789564,
+    "ref": [
+     66,
+     73
+    ],
+    "interval": 7,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      66,
+      73
+     ]
+    ],
+    "observed": [
+     0.06,
+     1.016
+    ],
+    "mean_absolute_error": [
+     0.06417470612244898,
+     0.018833198296188406
+    ]
+   },
+   {
+    "seed": 789565,
+    "ref": [
+     56,
+     67
+    ],
+    "interval": 11,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      56,
+      67
+     ]
+    ],
+    "observed": [
+     2.066,
+     -0.965
+    ],
+    "mean_absolute_error": [
+     0.0677606049886623,
+     0.042382674559546044
+    ]
+   },
+   {
+    "seed": 789566,
+    "ref": [
+     58,
+     65
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      58,
+      65
+     ]
+    ],
+    "observed": [
+     1.074,
+     0.041
+    ],
+    "mean_absolute_error": [
+     0.07042218730158738,
+     0.041029774900344644
+    ]
+   },
+   {
+    "seed": 789567,
+    "ref": [
+     61,
+     68
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      61,
+      68
+     ]
+    ],
+    "observed": [
+     2.065,
+     2.049
+    ],
+    "mean_absolute_error": [
+     0.07129973015873033,
+     0.052350809315000045
+    ]
+   },
+   {
+    "seed": 789568,
+    "ref": [
+     59,
+     66
+    ],
+    "interval": 7,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      59,
+      66
+     ]
+    ],
+    "observed": [
+     0.06,
+     1.032
+    ],
+    "mean_absolute_error": [
+     0.0695548993197279,
+     0.03375632836050976
+    ]
+   },
+   {
+    "seed": 789569,
+    "ref": [
+     57,
+     70
+    ],
+    "interval": 13,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      57,
+      70
+     ]
+    ],
+    "observed": [
+     1.021,
+     -0.957
+    ],
+    "mean_absolute_error": [
+     0.03294415011337876,
+     0.05627346746662047
+    ]
+   },
+   {
+    "seed": 789570,
+    "ref": [
+     61,
+     66
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      61,
+      66
+     ]
+    ],
+    "observed": [
+     2.067,
+     0.034
+    ],
+    "mean_absolute_error": [
+     0.061772956009070484,
+     0.036346192096936236
+    ]
+   },
+   {
+    "seed": 789571,
+    "ref": [
+     66,
+     71
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      66,
+      71
+     ]
+    ],
+    "observed": [
+     2.028,
+     2.009
+    ],
+    "mean_absolute_error": [
+     0.030932735600907098,
+     0.013844047392510272
+    ]
+   },
+   {
+    "seed": 789572,
+    "ref": [
+     63,
+     71
+    ],
+    "interval": 8,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      63,
+      71
+     ]
+    ],
+    "observed": [
+     0.003,
+     1.992
+    ],
+    "mean_absolute_error": [
+     0.018547406802721097,
+     0.010420327578298536
+    ]
+   },
+   {
+    "seed": 789573,
+    "ref": [
+     62,
+     69
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      62,
+      69
+     ]
+    ],
+    "observed": [
+     1.04,
+     -1.981
+    ],
+    "mean_absolute_error": [
+     0.04188998684807265,
+     0.05053582981443991
+    ]
+   },
+   {
+    "seed": 789574,
+    "ref": [
+     43,
+     51
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      44,
+      51
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789575,
+    "ref": [
+     56,
+     66
+    ],
+    "interval": 10,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      56,
+      66
+     ]
+    ],
+    "observed": [
+     1.058,
+     -0.942
+    ],
+    "mean_absolute_error": [
+     0.06649900181405904,
+     0.06441013347005643
+    ]
+   },
+   {
+    "seed": 789576,
+    "ref": [
+     63,
+     67
+    ],
+    "interval": 4,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      63,
+      67
+     ]
+    ],
+    "observed": [
+     0.069,
+     2.024
+    ],
+    "mean_absolute_error": [
+     0.07359582312925171,
+     0.02617221063635605
+    ]
+   },
+   {
+    "seed": 789577,
+    "ref": [
+     51,
+     58
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      51,
+      58
+     ]
+    ],
+    "observed": [
+     1.065,
+     -0.933
+    ],
+    "mean_absolute_error": [
+     0.06855942766439915,
+     0.0668541027688809
+    ]
+   },
+   {
+    "seed": 789578,
+    "ref": [
+     67,
+     69
+    ],
+    "interval": 2,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      67,
+      69
+     ]
+    ],
+    "observed": [
+     1.074,
+     0.03
+    ],
+    "mean_absolute_error": [
+     0.09348762494331073,
+     0.04676503091739062
+    ]
+   },
+   {
+    "seed": 789579,
+    "ref": [
+     58,
+     70
+    ],
+    "interval": 12,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      58
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789580,
+    "ref": [
+     57,
+     64
+    ],
+    "interval": 7,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      57,
+      64
+     ]
+    ],
+    "observed": [
+     0.03,
+     2.007
+    ],
+    "mean_absolute_error": [
+     0.03341210340136055,
+     0.027439594601082043
+    ]
+   },
+   {
+    "seed": 789581,
+    "ref": [
+     53,
+     61
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     -2
+    ],
+    "detected": [
+     [
+      53,
+      61
+     ]
+    ],
+    "observed": [
+     2.052,
+     -1.974
+    ],
+    "mean_absolute_error": [
+     0.07264692879818596,
+     0.031427099532692244
+    ]
+   },
+   {
+    "seed": 789582,
+    "ref": [
+     49,
+     62
+    ],
+    "interval": 13,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      49,
+      62
+     ]
+    ],
+    "observed": [
+     1.115,
+     0.055
+    ],
+    "mean_absolute_error": [
+     0.12405432018140601,
+     0.21927776304054158
+    ]
+   },
+   {
+    "seed": 789583,
+    "ref": [
+     67,
+     76
+    ],
+    "interval": 9,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      67,
+      76
+     ]
+    ],
+    "observed": [
+     1.05,
+     -1.958
+    ],
+    "mean_absolute_error": [
+     0.060248586848072654,
+     0.038521564097549074
+    ]
+   },
+   {
+    "seed": 789584,
+    "ref": [
+     63,
+     69
+    ],
+    "interval": 6,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      63,
+      69
+     ]
+    ],
+    "observed": [
+     0.067,
+     1.031
+    ],
+    "mean_absolute_error": [
+     0.06950284897959183,
+     0.04161427444482033
+    ]
+   },
+   {
+    "seed": 789585,
+    "ref": [
+     58,
+     62
+    ],
+    "interval": 4,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      58,
+      62
+     ]
+    ],
+    "observed": [
+     1.058,
+     -0.951
+    ],
+    "mean_absolute_error": [
+     0.061252360544217746,
+     0.0631974777659426
+    ]
+   },
+   {
+    "seed": 789586,
+    "ref": [
+     56,
+     63
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      56,
+      63
+     ]
+    ],
+    "observed": [
+     1.067,
+     0.009
+    ],
+    "mean_absolute_error": [
+     0.06812205623582766,
+     0.022456156873886565
+    ]
+   },
+   {
+    "seed": 789587,
+    "ref": [
+     60,
+     69
+    ],
+    "interval": 9,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      60,
+      69
+     ]
+    ],
+    "observed": [
+     1.055,
+     -0.97
+    ],
+    "mean_absolute_error": [
+     0.0691708902494332,
+     0.03287683653810793
+    ]
+   },
+   {
+    "seed": 789588,
+    "ref": [
+     68,
+     79
+    ],
+    "interval": 11,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      68,
+      79
+     ]
+    ],
+    "observed": [
+     0.018,
+     2.014
+    ],
+    "mean_absolute_error": [
+     0.022961091156462592,
+     0.013800892751487515
+    ]
+   },
+   {
+    "seed": 789589,
+    "ref": [
+     53,
+     61
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      53,
+      61
+     ]
+    ],
+    "observed": [
+     1.082,
+     -1.934
+    ],
+    "mean_absolute_error": [
+     0.07887390113378688,
+     0.06462394241566177
+    ]
+   },
+   {
+    "seed": 789590,
+    "ref": [
+     46,
+     51
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      46,
+      51
+     ]
+    ],
+    "observed": [
+     2.096,
+     0.061
+    ],
+    "mean_absolute_error": [
+     0.113760690702948,
+     0.06899252905033658
+    ]
+   },
+   {
+    "seed": 789591,
+    "ref": [
+     59,
+     66
+    ],
+    "interval": 7,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      59,
+      66
+     ]
+    ],
+    "observed": [
+     2.058,
+     -0.965
+    ],
+    "mean_absolute_error": [
+     0.06582222267573715,
+     0.03549169217238424
+    ]
+   },
+   {
+    "seed": 789592,
+    "ref": [
+     61,
+     67
+    ],
+    "interval": 6,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      61,
+      67
+     ]
+    ],
+    "observed": [
+     0.058,
+     1.03
+    ],
+    "mean_absolute_error": [
+     0.06139154829931973,
+     0.03543884510263871
+    ]
+   },
+   {
+    "seed": 789593,
+    "ref": [
+     48,
+     54
+    ],
+    "interval": 6,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      48,
+      54
+     ]
+    ],
+    "observed": [
+     1.108,
+     -1.98
+    ],
+    "mean_absolute_error": [
+     0.1352346276643992,
+     0.07266066324667361
+    ]
+   },
+   {
+    "seed": 789594,
+    "ref": [
+     59,
+     65
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      59,
+      65
+     ]
+    ],
+    "observed": [
+     2.084,
+     0.063
+    ],
+    "mean_absolute_error": [
+     0.06875598458049904,
+     0.05996100359930687
+    ]
+   },
+   {
+    "seed": 789595,
+    "ref": [
+     52,
+     63
+    ],
+    "interval": 11,
+    "bends": [
+     1,
+     1
+    ],
+    "detected": [
+     [
+      52,
+      63
+     ]
+    ],
+    "observed": [
+     1.049,
+     1.017
+    ],
+    "mean_absolute_error": [
+     0.0698587746031746,
+     0.028965121001225516
+    ]
+   },
+   {
+    "seed": 789596,
+    "ref": [
+     54,
+     63
+    ],
+    "interval": 9,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      54,
+      63
+     ]
+    ],
+    "observed": [
+     0.078,
+     1.07
+    ],
+    "mean_absolute_error": [
+     0.08029267891156464,
+     0.07066084343357548
+    ]
+   },
+   {
+    "seed": 789597,
+    "ref": [
+     46,
+     52
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      46,
+      52
+     ]
+    ],
+    "observed": [
+     2.085,
+     -0.915
+    ],
+    "mean_absolute_error": [
+     0.08241543129251719,
+     0.08640829533300537
+    ]
+   },
+   {
+    "seed": 789598,
+    "ref": [
+     53,
+     63
+    ],
+    "interval": 10,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      53,
+      63
+     ]
+    ],
+    "observed": [
+     2.037,
+     0.006
+    ],
+    "mean_absolute_error": [
+     0.05144749614512487,
+     0.018315694616134616
+    ]
+   },
+   {
+    "seed": 789599,
+    "ref": [
+     50,
+     59
+    ],
+    "interval": 9,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      50,
+      59
+     ]
+    ],
+    "observed": [
+     1.12,
+     -1.928
+    ],
+    "mean_absolute_error": [
+     0.130764351473923,
+     0.07452750888110687
+    ]
+   },
+   {
+    "seed": 789600,
+    "ref": [
+     49,
+     56
+    ],
+    "interval": 7,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      49,
+      56
+     ]
+    ],
+    "observed": [
+     0.129,
+     2.058
+    ],
+    "mean_absolute_error": [
+     0.13078461904761904,
+     0.06643474622702171
+    ]
+   },
+   {
+    "seed": 789601,
+    "ref": [
+     52,
+     55
+    ],
+    "interval": 3,
+    "bends": [
+     1,
+     1
+    ],
+    "detected": [
+     [
+      52,
+      55
+     ]
+    ],
+    "observed": [
+     1.063,
+     1.069
+    ],
+    "mean_absolute_error": [
+     0.07011355827664408,
+     0.08291536665156464
+    ]
+   },
+   {
+    "seed": 789602,
+    "ref": [
+     50,
+     58
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      50,
+      58
+     ]
+    ],
+    "observed": [
+     2.126,
+     0.018
+    ],
+    "mean_absolute_error": [
+     0.12954714104308404,
+     0.030430692741879893
+    ]
+   },
+   {
+    "seed": 789603,
+    "ref": [
+     57,
+     61
+    ],
+    "interval": 4,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      57,
+      61
+     ]
+    ],
+    "observed": [
+     1.115,
+     -1.902
+    ],
+    "mean_absolute_error": [
+     0.08839972154195021,
+     0.08417677359309529
+    ]
+   },
+   {
+    "seed": 789604,
+    "ref": [
+     56,
+     69
+    ],
+    "interval": 13,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      56,
+      69
+     ]
+    ],
+    "observed": [
+     0.058,
+     1.047
+    ],
+    "mean_absolute_error": [
+     0.05819997142857145,
+     0.054439619716011266
+    ]
+   },
+   {
+    "seed": 789605,
+    "ref": [
+     57,
+     68
+    ],
+    "interval": 11,
+    "bends": [
+     1,
+     1
+    ],
+    "detected": [
+     [
+      57,
+      68
+     ]
+    ],
+    "observed": [
+     1.064,
+     1.071
+    ],
+    "mean_absolute_error": [
+     0.06215459637188211,
+     0.05791847891452341
+    ]
+   },
+   {
+    "seed": 789606,
+    "ref": [
+     63,
+     68
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      63,
+      68
+     ]
+    ],
+    "observed": [
+     2.066,
+     0.03
+    ],
+    "mean_absolute_error": [
+     0.06678366077097522,
+     0.027610532761324382
+    ]
+   },
+   {
+    "seed": 789607,
+    "ref": [
+     53,
+     57
+    ],
+    "interval": 4,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      53,
+      57
+     ]
+    ],
+    "observed": [
+     2.063,
+     2.066
+    ],
+    "mean_absolute_error": [
+     0.07041151655328814,
+     0.0781908426905308
+    ]
+   },
+   {
+    "seed": 789608,
+    "ref": [
+     69,
+     72
+    ],
+    "interval": 3,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      69,
+      72
+     ]
+    ],
+    "observed": [
+     0.031,
+     2.029
+    ],
+    "mean_absolute_error": [
+     0.03210181224489796,
+     0.03332440873823772
+    ]
+   },
+   {
+    "seed": 789609,
+    "ref": [
+     42,
+     50
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     2
+    ],
+    "detected": [
+     [
+      42,
+      50
+     ]
+    ],
+    "observed": [
+     1.141,
+     2.088
+    ],
+    "mean_absolute_error": [
+     0.10512709297052167,
+     0.07358860136338123
+    ]
+   },
+   {
+    "seed": 789610,
+    "ref": [
+     70,
+     75
+    ],
+    "interval": 5,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      70,
+      75
+     ]
+    ],
+    "observed": [
+     1.035,
+     0.027
+    ],
+    "mean_absolute_error": [
+     0.03272358140589579,
+     0.03195224824636928
+    ]
+   },
+   {
+    "seed": 789611,
+    "ref": [
+     65,
+     71
+    ],
+    "interval": 6,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      65,
+      71
+     ]
+    ],
+    "observed": [
+     1.063,
+     -1.007
+    ],
+    "mean_absolute_error": [
+     0.058579253514739325,
+     0.009399426536901286
+    ]
+   },
+   {
+    "seed": 789612,
+    "ref": [
+     45,
+     53
+    ],
+    "interval": 8,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      45,
+      53
+     ]
+    ],
+    "observed": [
+     0.148,
+     1.061
+    ],
+    "mean_absolute_error": [
+     0.1438035292517007,
+     0.06471886356004154
+    ]
+   },
+   {
+    "seed": 789613,
+    "ref": [
+     69,
+     74
+    ],
+    "interval": 5,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      69,
+      74
+     ]
+    ],
+    "observed": [
+     1.028,
+     -0.97
+    ],
+    "mean_absolute_error": [
+     0.03187778140589573,
+     0.03418080554182362
+    ]
+   },
+   {
+    "seed": 789614,
+    "ref": [
+     70,
+     73
+    ],
+    "interval": 3,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      70,
+      73
+     ]
+    ],
+    "observed": [
+     2.051,
+     0.05
+    ],
+    "mean_absolute_error": [
+     0.03723733877551032,
+     0.04151740225619558
+    ]
+   },
+   {
+    "seed": 789615,
+    "ref": [
+     72,
+     80
+    ],
+    "interval": 8,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      72,
+      80
+     ]
+    ],
+    "observed": [
+     2.016,
+     2.031
+    ],
+    "mean_absolute_error": [
+     0.021106897959183843,
+     0.03380344634335685
+    ]
+   },
+   {
+    "seed": 789616,
+    "ref": [
+     67,
+     78
+    ],
+    "interval": 11,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      67
+     ]
+    ],
+    "observed": [],
+    "mean_absolute_error": null
+   },
+   {
+    "seed": 789617,
+    "ref": [
+     49,
+     53
+    ],
+    "interval": 4,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      49,
+      53
+     ]
+    ],
+    "observed": [
+     1.112,
+     -1.917
+    ],
+    "mean_absolute_error": [
+     0.089324035676493,
+     0.11758779660646206
+    ]
+   },
+   {
+    "seed": 789618,
+    "ref": [
+     65,
+     70
+    ],
+    "interval": 5,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      65,
+      70
+     ]
+    ],
+    "observed": [
+     2.025,
+     0.013
+    ],
+    "mean_absolute_error": [
+     0.03164089115646276,
+     0.015043098024805695
+    ]
+   },
+   {
+    "seed": 789619,
+    "ref": [
+     45,
+     51
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     1
+    ],
+    "detected": [
+     [
+      45,
+      51
+     ]
+    ],
+    "observed": [
+     2.144,
+     1.066
+    ],
+    "mean_absolute_error": [
+     0.14172694648526096,
+     0.0675297923355327
+    ]
+   },
+   {
+    "seed": 789620,
+    "ref": [
+     61,
+     67
+    ],
+    "interval": 6,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      61,
+      67
+     ]
+    ],
+    "observed": [
+     0.038,
+     2.023
+    ],
+    "mean_absolute_error": [
+     0.04569601360544219,
+     0.04794302260192056
+    ]
+   },
+   {
+    "seed": 789621,
+    "ref": [
+     66,
+     74
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      66,
+      74
+     ]
+    ],
+    "observed": [
+     1.029,
+     -0.994
+    ],
+    "mean_absolute_error": [
+     0.03181281526832961,
+     0.013568494525780432
+    ]
+   },
+   {
+    "seed": 789622,
+    "ref": [
+     54,
+     63
+    ],
+    "interval": 9,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      54,
+      63
+     ]
+    ],
+    "observed": [
+     2.058,
+     0.069
+    ],
+    "mean_absolute_error": [
+     0.08084647029478477,
+     0.0706262167950134
+    ]
+   },
+   {
+    "seed": 789623,
+    "ref": [
+     51,
+     59
+    ],
+    "interval": 8,
+    "bends": [
+     1,
+     -1
+    ],
+    "detected": [
+     [
+      51,
+      59
+     ]
+    ],
+    "observed": [
+     1.064,
+     -0.939
+    ],
+    "mean_absolute_error": [
+     0.07135985079365086,
+     0.07227609944221712
+    ]
+   },
+   {
+    "seed": 789624,
+    "ref": [
+     62,
+     73
+    ],
+    "interval": 11,
+    "bends": [
+     0,
+     2
+    ],
+    "detected": [
+     [
+      62,
+      73
+     ]
+    ],
+    "observed": [
+     0.05,
+     1.994
+    ],
+    "mean_absolute_error": [
+     0.06909648027210885,
+     0.031855075343235076
+    ]
+   },
+   {
+    "seed": 789625,
+    "ref": [
+     62,
+     66
+    ],
+    "interval": 4,
+    "bends": [
+     2,
+     2
+    ],
+    "detected": [
+     [
+      62,
+      66
+     ]
+    ],
+    "observed": [
+     2.068,
+     2.021
+    ],
+    "mean_absolute_error": [
+     0.07268164444444465,
+     0.024685827958837628
+    ]
+   },
+   {
+    "seed": 789626,
+    "ref": [
+     64,
+     71
+    ],
+    "interval": 7,
+    "bends": [
+     1,
+     0
+    ],
+    "detected": [
+     [
+      64,
+      71
+     ]
+    ],
+    "observed": [
+     1.066,
+     0.03
+    ],
+    "mean_absolute_error": [
+     0.057042014058956994,
+     0.0351021511382029
+    ]
+   },
+   {
+    "seed": 789627,
+    "ref": [
+     52,
+     64
+    ],
+    "interval": 12,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      52,
+      64
+     ]
+    ],
+    "observed": [
+     2.086,
+     2.11
+    ],
+    "mean_absolute_error": [
+     0.0901898820861679,
+     1.5817102830149055
+    ]
+   },
+   {
+    "seed": 789628,
+    "ref": [
+     63,
+     69
+    ],
+    "interval": 6,
+    "bends": [
+     0,
+     1
+    ],
+    "detected": [
+     [
+      63,
+      69
+     ]
+    ],
+    "observed": [
+     0.061,
+     1.024
+    ],
+    "mean_absolute_error": [
+     0.06922967210884354,
+     0.023120243160945332
+    ]
+   },
+   {
+    "seed": 789629,
+    "ref": [
+     66,
+     70
+    ],
+    "interval": 4,
+    "bends": [
+     2,
+     -1
+    ],
+    "detected": [
+     [
+      66,
+      70
+     ]
+    ],
+    "observed": [
+     1.818,
+     -1.056
+    ],
+    "mean_absolute_error": [
+     0.0869490046863191,
+     0.048122256637362464
+    ]
+   },
+   {
+    "seed": 789630,
+    "ref": [
+     67,
+     73
+    ],
+    "interval": 6,
+    "bends": [
+     2,
+     0
+    ],
+    "detected": [
+     [
+      67,
+      73
+     ]
+    ],
+    "observed": [
+     2.036,
+     0.027
+    ],
+    "mean_absolute_error": [
+     0.03704621859410449,
+     0.03126932506274746
+    ]
+   },
+   {
+    "seed": 789631,
+    "ref": [
+     58,
+     70
+    ],
+    "interval": 12,
+    "bends": [
+     1,
+     -2
+    ],
+    "detected": [
+     [
+      58,
+      70
+     ]
+    ],
+    "observed": [
+     1.072,
+     -1.979
+    ],
+    "mean_absolute_error": [
+     0.06017790294784582,
+     0.034472963400238955
+    ]
+   }
+  ]
+ },
+ "holdout": {
+  "total": {
+   "recordings": 8,
+   "attacks": 326,
+   "skipped": 17,
+   "triads": 283,
+   "matched": 283,
+   "first_is_chord": 282,
+   "chroma": 273,
+   "exact": 272,
+   "unpaired": 43
+  },
+  "problems": [
+   [
+    "P1_chords_Set1_min.wav",
+    56.007,
+    [
+     58,
+     63,
+     66
+    ],
+    [
+     63,
+     66
+    ]
+   ],
+   [
+    "P1_chords_Set1_min.wav",
+    60.02,
+    [
+     59,
+     64,
+     67
+    ],
+    [
+     59,
+     64
+    ]
+   ],
+   [
+    "P1_chords_Set1_min.wav",
+    128.074,
+    [
+     62,
+     66,
+     71
+    ],
+    [
+     62,
+     66
+    ]
+   ],
+   [
+    "P1_chords_Set1_min.wav",
+    144.039,
+    [
+     66,
+     70,
+     74
+    ],
+    [
+     66,
+     70,
+     75
+    ]
+   ],
+   [
+    "P1_chords_Set2_maj.wav",
+    31.997,
+    [
+     61,
+     65,
+     68
+    ],
+    [
+     61,
+     65
+    ]
+   ],
+   [
+    "P1_chords_Set2_maj.wav",
+    116.019,
+    [
+     54,
+     59,
+     63
+    ],
+    [
+     59,
+     63,
+     66
+    ]
+   ],
+   [
+    "P1_chords_Set4_min.wav",
+    88.04,
+    [
+     51,
+     55,
+     60
+    ],
+    [
+     55,
+     60
+    ]
+   ],
+   [
+    "P1_chords_Set4_min.wav",
+    103.944,
+    [
+     43,
+     48,
+     51
+    ],
+    [
+     48
+    ]
+   ],
+   [
+    "P2_chords_Set2_maj.wav",
+    111.876,
+    [
+     53,
+     58,
+     62
+    ],
+    [
+     53,
+     58
+    ]
+   ],
+   [
+    "P2_chords_Set3_maj.wav",
+    119.884,
+    [
+     51,
+     56,
+     60
+    ],
+    [
+     51,
+     56
+    ]
+   ],
+   [
+    "P2_chords_Set4_min.wav",
+    47.792,
+    [
+     56,
+     59,
+     63
+    ],
+    [
+     56,
+     59
+    ]
+   ]
+  ]
+ }
+}

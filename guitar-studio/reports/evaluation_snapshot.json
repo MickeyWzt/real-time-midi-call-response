@@ -1,0 +1,30 @@
+{
+ "purpose": "Frozen models and pipeline before evaluating reserved audio.",
+ "sha256": {
+  "models/brush.npz": "e6b433953ec481aaaa8814b579dae18da7484be8ee995b5b06feb2589324da6d",
+  "models/contact.npz": "38cd4a8ad001bdef9471d5283239e479ecc59092cf9d5e8d425cc136c1eb0157",
+  "models/ear.npz": "6c9f71c2be33d63764d0a827c201329e146815464da75c9274def47defe63468",
+  "models/hand.npz": "80676290a4e771c0d80564266a51f4feaa22c2585f3cb8b0f607075369ccc510",
+  "models/phrasing.npz": "7be16ca7d56abc1a1f297a7e889ab978adc37d6ff0c9d593148d283a257f9cab",
+  "models/strings.npz": "7dbda72f2382d0b73a3e8f053417d060775f650653e469d4e8110972861a0280",
+  "studio/__init__.py": "0120338793a1df32f20c64cd6139e804174f7846acbbe25b785d13b67ca45a60",
+  "studio/__main__.py": "2aa192d2e526ac833166029d88af421729c23dae83874bdb51fde97705093f93",
+  "studio/brush.py": "750fb272773b3153b884575b6801e2c560922a9445a11e1d58fe530144f491b9",
+  "studio/compose.py": "dec36fcd6a3f2a448f2fa4c185f8bcfd5b072a76d6ea440706b3afe11b77ba45",
+  "studio/detect.py": "60e9c8c66455eb31d6483891479355b9c67428957aad6e7faa44ec4848c20135",
+  "studio/engine.py": "39ea7ed9fc6af8bf16659a0e25c6ffe6d6c88ac5b1eef29634d3a217ec98513c",
+  "studio/events.py": "9deacbab3cae8500c4a9b2b317d067a209274083639bc016f8bd3d43e4b87c69",
+  "studio/features.py": "959e3df468a78ca42002311877b7c3ea61c2b7cf7c240769402d985cd78644e7",
+  "studio/hand.py": "8aaef3173c5eb67c1cb1db7b528f8218c7f725fbd48d9694c52ab4df4c0cee3b",
+  "studio/library.py": "587a01067fd383a0b3253254e31b0f375729c29abbde1bf2a9088ca01726bb15",
+  "studio/listen.py": "08268ddbc576be9de914f84577ebcf53d2be3adc32102ffa35f612ee3b4951af",
+  "studio/live.py": "b399ebefeb74278cac628d503161383cefe8dd92786455567e9f99780aeaa468",
+  "studio/phrase_net.py": "aac630d61d87c07855a2043f272d0b29388b9b9ba9fee65ace30da07bdf2954b",
+  "studio/pitch.py": "014f815cd47101d7f85e2aa8a1bc006ca5f8f8bc5c576a6e4e836a8f09784cf5",
+  "studio/strings.py": "506d77636fc094d07d08b05057b93f8e36a205ad7fa4b6fb90ccadf2dfdc1a1d",
+  "studio/strumming.py": "17782476cfae58c2fc8271ac560302ac8676825148c542d2675a5d204f90622f",
+  "studio/texture.py": "e9f99a1443700e441d6c9e4a87e74e5f6136c4fc6895d4f1a2918ee723b72a3e",
+  "studio/voice.py": "806f20d4e12cd4b71935b3eec87ba5074c4cc3d6a5bd5d82d557df3e730e4a8e",
+  "studio/web.py": "36d6bf9894a31232c1f8d648409a66394fc758985875cdc93f95badcf09c331e"
+ }
+}

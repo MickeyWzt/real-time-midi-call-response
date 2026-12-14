@@ -1,0 +1,640 @@
+{
+ "summary": {
+  "solo": {
+   "refs": 2469,
+   "detected": 2257,
+   "matched": 2149,
+   "type": 2066,
+   "chroma": 2003,
+   "voicing": 1963,
+   "fingering": 1632,
+   "extras": 108,
+   "precision": 0.95215,
+   "recall": 0.87039,
+   "f1": 0.90944,
+   "type_recall": 0.83678,
+   "chroma_recall": 0.81126,
+   "voicing_recall": 0.79506,
+   "fingering_recall": 0.661
+  },
+  "comp": {
+   "refs": 3388,
+   "detected": 3163,
+   "matched": 2909,
+   "type": 2490,
+   "chroma": 1823,
+   "voicing": 1523,
+   "fingering": 1265,
+   "extras": 254,
+   "precision": 0.9197,
+   "recall": 0.85862,
+   "f1": 0.88811,
+   "type_recall": 0.73495,
+   "chroma_recall": 0.53808,
+   "voicing_recall": 0.44953,
+   "fingering_recall": 0.37338
+  }
+ },
+ "recordings": {
+  "04_BN1-129-Eb_comp": {
+   "refs": 48,
+   "detected": 52,
+   "matched": 48,
+   "type": 47,
+   "chroma": 35,
+   "voicing": 31,
+   "fingering": 31,
+   "extras": 4
+  },
+  "04_BN1-129-Eb_solo": {
+   "refs": 42,
+   "detected": 39,
+   "matched": 36,
+   "type": 36,
+   "chroma": 36,
+   "voicing": 36,
+   "fingering": 35,
+   "extras": 3
+  },
+  "04_BN1-147-Gb_comp": {
+   "refs": 48,
+   "detected": 49,
+   "matched": 46,
+   "type": 44,
+   "chroma": 17,
+   "voicing": 16,
+   "fingering": 16,
+   "extras": 3
+  },
+  "04_BN1-147-Gb_solo": {
+   "refs": 50,
+   "detected": 45,
+   "matched": 43,
+   "type": 41,
+   "chroma": 40,
+   "voicing": 40,
+   "fingering": 19,
+   "extras": 2
+  },
+  "04_BN2-131-B_comp": {
+   "refs": 68,
+   "detected": 66,
+   "matched": 64,
+   "type": 63,
+   "chroma": 40,
+   "voicing": 40,
+   "fingering": 33,
+   "extras": 2
+  },
+  "04_BN2-131-B_solo": {
+   "refs": 66,
+   "detected": 62,
+   "matched": 58,
+   "type": 56,
+   "chroma": 51,
+   "voicing": 51,
+   "fingering": 39,
+   "extras": 4
+  },
+  "04_BN2-166-Ab_comp": {
+   "refs": 70,
+   "detected": 69,
+   "matched": 67,
+   "type": 65,
+   "chroma": 30,
+   "voicing": 27,
+   "fingering": 25,
+   "extras": 2
+  },
+  "04_BN2-166-Ab_solo": {
+   "refs": 48,
+   "detected": 44,
+   "matched": 43,
+   "type": 42,
+   "chroma": 41,
+   "voicing": 41,
+   "fingering": 33,
+   "extras": 1
+  },
+  "04_BN3-119-G_comp": {
+   "refs": 75,
+   "detected": 72,
+   "matched": 71,
+   "type": 69,
+   "chroma": 57,
+   "voicing": 52,
+   "fingering": 50,
+   "extras": 1
+  },
+  "04_BN3-119-G_solo": {
+   "refs": 67,
+   "detected": 67,
+   "matched": 59,
+   "type": 58,
+   "chroma": 55,
+   "voicing": 55,
+   "fingering": 35,
+   "extras": 8
+  },
+  "04_BN3-154-E_comp": {
+   "refs": 73,
+   "detected": 71,
+   "matched": 51,
+   "type": 20,
+   "chroma": 6,
+   "voicing": 3,
+   "fingering": 2,
+   "extras": 20
+  },
+  "04_BN3-154-E_solo": {
+   "refs": 81,
+   "detected": 70,
+   "matched": 66,
+   "type": 62,
+   "chroma": 63,
+   "voicing": 60,
+   "fingering": 53,
+   "extras": 4
+  },
+  "04_Funk1-114-Ab_comp": {
+   "refs": 88,
+   "detected": 79,
+   "matched": 74,
+   "type": 68,
+   "chroma": 37,
+   "voicing": 35,
+   "fingering": 35,
+   "extras": 5
+  },
+  "04_Funk1-114-Ab_solo": {
+   "refs": 96,
+   "detected": 81,
+   "matched": 73,
+   "type": 66,
+   "chroma": 61,
+   "voicing": 59,
+   "fingering": 54,
+   "extras": 8
+  },
+  "04_Funk1-97-C_comp": {
+   "refs": 98,
+   "detected": 96,
+   "matched": 88,
+   "type": 85,
+   "chroma": 80,
+   "voicing": 78,
+   "fingering": 49,
+   "extras": 8
+  },
+  "04_Funk1-97-C_solo": {
+   "refs": 107,
+   "detected": 93,
+   "matched": 87,
+   "type": 83,
+   "chroma": 84,
+   "voicing": 81,
+   "fingering": 67,
+   "extras": 6
+  },
+  "04_Funk2-108-Eb_comp": {
+   "refs": 128,
+   "detected": 114,
+   "matched": 104,
+   "type": 99,
+   "chroma": 68,
+   "voicing": 63,
+   "fingering": 49,
+   "extras": 10
+  },
+  "04_Funk2-108-Eb_solo": {
+   "refs": 119,
+   "detected": 107,
+   "matched": 103,
+   "type": 102,
+   "chroma": 99,
+   "voicing": 99,
+   "fingering": 82,
+   "extras": 4
+  },
+  "04_Funk2-119-G_comp": {
+   "refs": 137,
+   "detected": 126,
+   "matched": 118,
+   "type": 107,
+   "chroma": 64,
+   "voicing": 59,
+   "fingering": 54,
+   "extras": 8
+  },
+  "04_Funk2-119-G_solo": {
+   "refs": 118,
+   "detected": 100,
+   "matched": 99,
+   "type": 93,
+   "chroma": 95,
+   "voicing": 89,
+   "fingering": 56,
+   "extras": 1
+  },
+  "04_Funk3-112-C#_comp": {
+   "refs": 148,
+   "detected": 125,
+   "matched": 113,
+   "type": 104,
+   "chroma": 62,
+   "voicing": 49,
+   "fingering": 39,
+   "extras": 12
+  },
+  "04_Funk3-112-C#_solo": {
+   "refs": 90,
+   "detected": 83,
+   "matched": 79,
+   "type": 78,
+   "chroma": 74,
+   "voicing": 74,
+   "fingering": 58,
+   "extras": 4
+  },
+  "04_Funk3-98-A_comp": {
+   "refs": 145,
+   "detected": 139,
+   "matched": 131,
+   "type": 121,
+   "chroma": 66,
+   "voicing": 60,
+   "fingering": 50,
+   "extras": 8
+  },
+  "04_Funk3-98-A_solo": {
+   "refs": 115,
+   "detected": 103,
+   "matched": 96,
+   "type": 96,
+   "chroma": 91,
+   "voicing": 91,
+   "fingering": 77,
+   "extras": 7
+  },
+  "04_Jazz1-130-D_comp": {
+   "refs": 65,
+   "detected": 53,
+   "matched": 52,
+   "type": 49,
+   "chroma": 32,
+   "voicing": 31,
+   "fingering": 29,
+   "extras": 1
+  },
+  "04_Jazz1-130-D_solo": {
+   "refs": 52,
+   "detected": 47,
+   "matched": 46,
+   "type": 43,
+   "chroma": 44,
+   "voicing": 41,
+   "fingering": 37,
+   "extras": 1
+  },
+  "04_Jazz1-200-B_comp": {
+   "refs": 61,
+   "detected": 48,
+   "matched": 35,
+   "type": 22,
+   "chroma": 7,
+   "voicing": 7,
+   "fingering": 7,
+   "extras": 13
+  },
+  "04_Jazz1-200-B_solo": {
+   "refs": 64,
+   "detected": 55,
+   "matched": 53,
+   "type": 52,
+   "chroma": 52,
+   "voicing": 52,
+   "fingering": 43,
+   "extras": 2
+  },
+  "04_Jazz2-110-Bb_comp": {
+   "refs": 49,
+   "detected": 49,
+   "matched": 41,
+   "type": 40,
+   "chroma": 24,
+   "voicing": 24,
+   "fingering": 19,
+   "extras": 8
+  },
+  "04_Jazz2-110-Bb_solo": {
+   "refs": 78,
+   "detected": 67,
+   "matched": 64,
+   "type": 64,
+   "chroma": 59,
+   "voicing": 59,
+   "fingering": 53,
+   "extras": 3
+  },
+  "04_Jazz2-187-F#_comp": {
+   "refs": 73,
+   "detected": 70,
+   "matched": 61,
+   "type": 58,
+   "chroma": 33,
+   "voicing": 30,
+   "fingering": 17,
+   "extras": 9
+  },
+  "04_Jazz2-187-F#_solo": {
+   "refs": 63,
+   "detected": 59,
+   "matched": 58,
+   "type": 55,
+   "chroma": 56,
+   "voicing": 53,
+   "fingering": 41,
+   "extras": 1
+  },
+  "04_Jazz3-137-Eb_comp": {
+   "refs": 79,
+   "detected": 75,
+   "matched": 67,
+   "type": 64,
+   "chroma": 37,
+   "voicing": 35,
+   "fingering": 31,
+   "extras": 8
+  },
+  "04_Jazz3-137-Eb_solo": {
+   "refs": 73,
+   "detected": 76,
+   "matched": 67,
+   "type": 63,
+   "chroma": 58,
+   "voicing": 55,
+   "fingering": 41,
+   "extras": 9
+  },
+  "04_Jazz3-150-C_comp": {
+   "refs": 72,
+   "detected": 70,
+   "matched": 61,
+   "type": 58,
+   "chroma": 38,
+   "voicing": 35,
+   "fingering": 30,
+   "extras": 9
+  },
+  "04_Jazz3-150-C_solo": {
+   "refs": 82,
+   "detected": 71,
+   "matched": 69,
+   "type": 65,
+   "chroma": 65,
+   "voicing": 63,
+   "fingering": 58,
+   "extras": 2
+  },
+  "04_Rock1-130-A_comp": {
+   "refs": 95,
+   "detected": 93,
+   "matched": 93,
+   "type": 75,
+   "chroma": 69,
+   "voicing": 55,
+   "fingering": 20,
+   "extras": 0
+  },
+  "04_Rock1-130-A_solo": {
+   "refs": 79,
+   "detected": 61,
+   "matched": 58,
+   "type": 51,
+   "chroma": 48,
+   "voicing": 46,
+   "fingering": 41,
+   "extras": 3
+  },
+  "04_Rock1-90-C#_comp": {
+   "refs": 99,
+   "detected": 93,
+   "matched": 88,
+   "type": 80,
+   "chroma": 68,
+   "voicing": 57,
+   "fingering": 56,
+   "extras": 5
+  },
+  "04_Rock1-90-C#_solo": {
+   "refs": 71,
+   "detected": 69,
+   "matched": 64,
+   "type": 64,
+   "chroma": 61,
+   "voicing": 61,
+   "fingering": 50,
+   "extras": 5
+  },
+  "04_Rock2-142-D_comp": {
+   "refs": 97,
+   "detected": 94,
+   "matched": 90,
+   "type": 81,
+   "chroma": 60,
+   "voicing": 26,
+   "fingering": 24,
+   "extras": 4
+  },
+  "04_Rock2-142-D_solo": {
+   "refs": 69,
+   "detected": 63,
+   "matched": 63,
+   "type": 60,
+   "chroma": 59,
+   "voicing": 57,
+   "fingering": 53,
+   "extras": 0
+  },
+  "04_Rock2-85-F_comp": {
+   "refs": 124,
+   "detected": 131,
+   "matched": 117,
+   "type": 94,
+   "chroma": 97,
+   "voicing": 93,
+   "fingering": 87,
+   "extras": 14
+  },
+  "04_Rock2-85-F_solo": {
+   "refs": 103,
+   "detected": 92,
+   "matched": 88,
+   "type": 83,
+   "chroma": 80,
+   "voicing": 79,
+   "fingering": 70,
+   "extras": 4
+  },
+  "04_Rock3-117-Bb_comp": {
+   "refs": 175,
+   "detected": 153,
+   "matched": 151,
+   "type": 136,
+   "chroma": 104,
+   "voicing": 63,
+   "fingering": 58,
+   "extras": 2
+  },
+  "04_Rock3-117-Bb_solo": {
+   "refs": 95,
+   "detected": 98,
+   "matched": 92,
+   "type": 86,
+   "chroma": 80,
+   "voicing": 78,
+   "fingering": 68,
+   "extras": 6
+  },
+  "04_Rock3-148-C_comp": {
+   "refs": 144,
+   "detected": 118,
+   "matched": 118,
+   "type": 93,
+   "chroma": 76,
+   "voicing": 51,
+   "fingering": 48,
+   "extras": 0
+  },
+  "04_Rock3-148-C_solo": {
+   "refs": 70,
+   "detected": 69,
+   "matched": 65,
+   "type": 65,
+   "chroma": 57,
+   "voicing": 57,
+   "fingering": 48,
+   "extras": 4
+  },
+  "04_SS1-100-C#_comp": {
+   "refs": 131,
+   "detected": 141,
+   "matched": 123,
+   "type": 110,
+   "chroma": 105,
+   "voicing": 101,
+   "fingering": 87,
+   "extras": 18
+  },
+  "04_SS1-100-C#_solo": {
+   "refs": 65,
+   "detected": 58,
+   "matched": 55,
+   "type": 52,
+   "chroma": 46,
+   "voicing": 46,
+   "fingering": 33,
+   "extras": 3
+  },
+  "04_SS1-68-E_comp": {
+   "refs": 236,
+   "detected": 197,
+   "matched": 187,
+   "type": 157,
+   "chroma": 98,
+   "voicing": 30,
+   "fingering": 28,
+   "extras": 10
+  },
+  "04_SS1-68-E_solo": {
+   "refs": 107,
+   "detected": 93,
+   "matched": 92,
+   "type": 87,
+   "chroma": 90,
+   "voicing": 87,
+   "fingering": 71,
+   "extras": 1
+  },
+  "04_SS2-107-Ab_comp": {
+   "refs": 174,
+   "detected": 178,
+   "matched": 152,
+   "type": 123,
+   "chroma": 102,
+   "voicing": 95,
+   "fingering": 80,
+   "extras": 26
+  },
+  "04_SS2-107-Ab_solo": {
+   "refs": 67,
+   "detected": 67,
+   "matched": 65,
+   "type": 65,
+   "chroma": 62,
+   "voicing": 62,
+   "fingering": 57,
+   "extras": 2
+  },
+  "04_SS2-88-F_comp": {
+   "refs": 179,
+   "detected": 189,
+   "matched": 169,
+   "type": 99,
+   "chroma": 97,
+   "voicing": 94,
+   "fingering": 80,
+   "extras": 20
+  },
+  "04_SS2-88-F_solo": {
+   "refs": 83,
+   "detected": 80,
+   "matched": 78,
+   "type": 77,
+   "chroma": 76,
+   "voicing": 76,
+   "fingering": 69,
+   "extras": 2
+  },
+  "04_SS3-84-Bb_comp": {
+   "refs": 209,
+   "detected": 191,
+   "matched": 181,
+   "type": 139,
+   "chroma": 107,
+   "voicing": 86,
+   "fingering": 76,
+   "extras": 10
+  },
+  "04_SS3-84-Bb_solo": {
+   "refs": 127,
+   "detected": 118,
+   "matched": 115,
+   "type": 108,
+   "chroma": 110,
+   "voicing": 107,
+   "fingering": 97,
+   "extras": 3
+  },
+  "04_SS3-98-C_comp": {
+   "refs": 200,
+   "detected": 162,
+   "matched": 148,
+   "type": 120,
+   "chroma": 107,
+   "voicing": 97,
+   "fingering": 55,
+   "extras": 14
+  },
+  "04_SS3-98-C_solo": {
+   "refs": 122,
+   "detected": 120,
+   "matched": 115,
+   "type": 113,
+   "chroma": 110,
+   "voicing": 108,
+   "fingering": 94,
+   "extras": 5
+  }
+ }
+}

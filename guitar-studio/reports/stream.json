@@ -1,0 +1,480 @@
+{
+  "note": "File injection via a silent output clock. No microphone, actual audible output, or physical latency measurement.",
+  "device": {
+    "index": 8,
+    "kind": "output",
+    "host": "Windows WASAPI",
+    "name": "扬声器 (Realtek(R) Audio)",
+    "rates": [
+      48000
+    ],
+    "channels": 2,
+    "latency_ms": 3.0
+  },
+  "cases": [
+    {
+      "example": "acoustic",
+      "call": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "answer": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "Asus4",
+        "A",
+        "A",
+        "A"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 803,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 63.98,
+      "after_gate_to_buffer_ms": 1.71,
+      "estimated_quiet_to_buffer_ms": 261.71,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 297,
+        "voicings": 1,
+        "curves": 3
+      },
+      "file_end_offset_ms": 262.61,
+      "ms": {
+        "listen": 75.739,
+        "compose": 13.089,
+        "render": 38.619,
+        "total": 127.447,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.136
+      },
+      "callback_p99_ms": 0.267,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "eight-strokes",
+      "call": [
+        "C",
+        "C",
+        "G",
+        "G",
+        "Am",
+        "Am",
+        "F",
+        "F"
+      ],
+      "answer": [
+        "F",
+        "F",
+        "Am",
+        "Am",
+        "G",
+        "G",
+        "C"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 717,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 50.88,
+      "after_gate_to_buffer_ms": 1.4,
+      "estimated_quiet_to_buffer_ms": 261.4,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 296,
+        "voicings": 6,
+        "curves": 0
+      },
+      "file_end_offset_ms": -20.62,
+      "ms": {
+        "listen": 40.797,
+        "compose": 13.04,
+        "render": 28.324,
+        "total": 82.161,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.03
+      },
+      "callback_p99_ms": 0.232,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "bend",
+      "call": [
+        "E5"
+      ],
+      "answer": [
+        "Eb5",
+        "C#5",
+        "E5"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 409,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 52.42,
+      "after_gate_to_buffer_ms": 1.94,
+      "estimated_quiet_to_buffer_ms": 261.94,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 92,
+        "voicings": 0,
+        "curves": 0
+      },
+      "file_end_offset_ms": 152.62,
+      "ms": {
+        "listen": 28.776,
+        "compose": 6.862,
+        "render": 27.366,
+        "total": 63.004,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.029
+      },
+      "callback_p99_ms": 0.227,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "string-skips",
+      "call": [
+        "E2",
+        "E4",
+        "B2",
+        "B3",
+        "E3",
+        "Em"
+      ],
+      "answer": [
+        "B2",
+        "B3",
+        "E2",
+        "D4",
+        "A3",
+        "B3",
+        "B2",
+        "Em"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 530,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 58.97,
+      "after_gate_to_buffer_ms": 2.37,
+      "estimated_quiet_to_buffer_ms": 262.37,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 229,
+        "voicings": 5,
+        "curves": 5
+      },
+      "file_end_offset_ms": -24.27,
+      "ms": {
+        "listen": 43.734,
+        "compose": 16.37,
+        "render": 43.32,
+        "total": 103.423,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.024
+      },
+      "callback_p99_ms": 0.23,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "rapid",
+      "call": [
+        "C",
+        "C",
+        "G",
+        "G",
+        "Am",
+        "Am",
+        "F",
+        "F"
+      ],
+      "answer": [
+        "F",
+        "F",
+        "Am",
+        "Am",
+        "G",
+        "G",
+        "G",
+        "C",
+        "C"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 334,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 71.53,
+      "after_gate_to_buffer_ms": 8.01,
+      "estimated_quiet_to_buffer_ms": 268.01,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 92,
+        "voicings": 6,
+        "curves": 0
+      },
+      "file_end_offset_ms": -17.99,
+      "ms": {
+        "listen": 26.306,
+        "compose": 9.163,
+        "render": 16.814,
+        "total": 52.283,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.022
+      },
+      "callback_p99_ms": 0.2,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "groove",
+      "call": [
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "answer": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 1427,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 40.5,
+      "after_gate_to_buffer_ms": 7.66,
+      "estimated_quiet_to_buffer_ms": 267.66,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 704,
+        "voicings": 31,
+        "curves": 0
+      },
+      "file_end_offset_ms": 257.3,
+      "ms": {
+        "listen": 87.67,
+        "compose": 41.704,
+        "render": 42.712,
+        "total": 172.087,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.123
+      },
+      "callback_p99_ms": 0.211,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "drive",
+      "call": [
+        "E4",
+        "G4",
+        "A4",
+        "B4",
+        "A4",
+        "G4",
+        "E4"
+      ],
+      "answer": [
+        "G4",
+        "E4",
+        "G4",
+        "A4",
+        "B4",
+        "G4",
+        "A4",
+        "E4"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 633,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 60.74,
+      "after_gate_to_buffer_ms": 4.25,
+      "estimated_quiet_to_buffer_ms": 264.25,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 296,
+        "voicings": 6,
+        "curves": 6
+      },
+      "file_end_offset_ms": -12.21,
+      "ms": {
+        "listen": 32.647,
+        "compose": 9.95,
+        "render": 34.838,
+        "total": 77.434,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.021
+      },
+      "callback_p99_ms": 0.108,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "double",
+      "call": [
+        "B3+Eb4"
+      ],
+      "answer": [
+        "A3+C#4",
+        "G3+B3",
+        "B3+Eb4"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 364,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 59.41,
+      "after_gate_to_buffer_ms": 3.45,
+      "estimated_quiet_to_buffer_ms": 263.45,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 92,
+        "voicings": 0,
+        "curves": 0
+      },
+      "file_end_offset_ms": 107.05,
+      "ms": {
+        "listen": 22.501,
+        "compose": 3.983,
+        "render": 13.603,
+        "total": 40.088,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.029
+      },
+      "callback_p99_ms": 0.182,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    },
+    {
+      "example": "triple",
+      "call": [
+        "F"
+      ],
+      "answer": [
+        "F",
+        "Eb",
+        "F"
+      ],
+      "sample_rate": 48000,
+      "method": "auto",
+      "blocks": 394,
+      "pause_ms": 260,
+      "host_output_ms": 23.458,
+      "first_ms": 50.39,
+      "after_gate_to_buffer_ms": 5.08,
+      "estimated_quiet_to_buffer_ms": 265.08,
+      "stop_reason": "pause",
+      "prepared_during_rest": true,
+      "reuse": {
+        "feature_frames": 92,
+        "voicings": 0,
+        "curves": 0
+      },
+      "file_end_offset_ms": 28.73,
+      "ms": {
+        "listen": 19.14,
+        "compose": 2.681,
+        "render": 13.127,
+        "total": 34.949,
+        "quiet_before_response": 260.0,
+        "after_gate": 0.027
+      },
+      "callback_p99_ms": 0.241,
+      "max_difference": 0.0,
+      "buffer_flags": [],
+      "dropped": 0
+    }
+  ]
+}

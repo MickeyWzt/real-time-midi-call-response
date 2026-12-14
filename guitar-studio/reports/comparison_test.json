@@ -1,0 +1,1545 @@
+{
+ "summary": {
+  "line": {
+   "bridge": {
+    "refs": 3721,
+    "detected": 1203,
+    "matched": 1053,
+    "type": 1011,
+    "chroma": 819,
+    "direction": 724,
+    "both": 595,
+    "extras": 150,
+    "precision": 0.87531,
+    "recall": 0.28299,
+    "f1": 0.4277,
+    "type_recall": 0.2717,
+    "both_recall": 0.1599,
+    "chroma_recall": 0.2201,
+    "direction_recall": 0.19457
+   },
+   "studio": {
+    "refs": 3721,
+    "detected": 3158,
+    "matched": 3054,
+    "type": 3054,
+    "chroma": 2386,
+    "direction": 2692,
+    "both": 2109,
+    "extras": 104,
+    "precision": 0.96707,
+    "recall": 0.82075,
+    "f1": 0.88792,
+    "type_recall": 0.82075,
+    "both_recall": 0.56678,
+    "chroma_recall": 0.64123,
+    "direction_recall": 0.72346
+   },
+   "recordings": 27,
+   "studio_higher_joint": 26
+  },
+  "phone": {
+   "bridge": {
+    "refs": 3721,
+    "detected": 1539,
+    "matched": 1172,
+    "type": 1034,
+    "chroma": 736,
+    "direction": 734,
+    "both": 523,
+    "extras": 367,
+    "precision": 0.76153,
+    "recall": 0.31497,
+    "f1": 0.44563,
+    "type_recall": 0.27788,
+    "both_recall": 0.14055,
+    "chroma_recall": 0.1978,
+    "direction_recall": 0.19726
+   },
+   "studio": {
+    "refs": 3721,
+    "detected": 3605,
+    "matched": 3451,
+    "type": 3449,
+    "chroma": 2438,
+    "direction": 2894,
+    "both": 2017,
+    "extras": 154,
+    "precision": 0.95728,
+    "recall": 0.92744,
+    "f1": 0.94212,
+    "type_recall": 0.9269,
+    "both_recall": 0.54206,
+    "chroma_recall": 0.6552,
+    "direction_recall": 0.77775
+   },
+   "recordings": 27,
+   "studio_higher_joint": 27
+  }
+ },
+ "records": [
+  {
+   "recording": "recording_4001",
+   "source": "line",
+   "samples": 2703330,
+   "rate": 44100,
+   "sha256_mono": "76d25b84d8ccd505c3732715acf853132e584c8c3da9983d47e952a944b8bd2e",
+   "bridge": {
+    "refs": 80,
+    "detected": 46,
+    "matched": 40,
+    "type": 36,
+    "chroma": 36,
+    "direction": 34,
+    "both": 34,
+    "extras": 6
+   },
+   "studio": {
+    "refs": 80,
+    "detected": 81,
+    "matched": 67,
+    "type": 67,
+    "chroma": 60,
+    "direction": 60,
+    "both": 60,
+    "extras": 14
+   }
+  },
+  {
+   "recording": "recording_4001",
+   "source": "phone",
+   "samples": 2703330,
+   "rate": 44100,
+   "sha256_mono": "094a35f903bea141ed32d3f00189d00d3c988c263493714368bc43398d5ef0fc",
+   "bridge": {
+    "refs": 80,
+    "detected": 63,
+    "matched": 45,
+    "type": 35,
+    "chroma": 29,
+    "direction": 35,
+    "both": 29,
+    "extras": 18
+   },
+   "studio": {
+    "refs": 80,
+    "detected": 62,
+    "matched": 53,
+    "type": 53,
+    "chroma": 49,
+    "direction": 50,
+    "both": 46,
+    "extras": 9
+   }
+  },
+  {
+   "recording": "recording_4002",
+   "source": "line",
+   "samples": 2829015,
+   "rate": 44100,
+   "sha256_mono": "eecbe86d249f80233a0a9c8ae6e79cf6c243a8499ad3ef6b717225d59fd2bf53",
+   "bridge": {
+    "refs": 84,
+    "detected": 66,
+    "matched": 59,
+    "type": 59,
+    "chroma": 59,
+    "direction": 1,
+    "both": 1,
+    "extras": 7
+   },
+   "studio": {
+    "refs": 84,
+    "detected": 88,
+    "matched": 75,
+    "type": 75,
+    "chroma": 75,
+    "direction": 58,
+    "both": 58,
+    "extras": 13
+   }
+  },
+  {
+   "recording": "recording_4002",
+   "source": "phone",
+   "samples": 2829015,
+   "rate": 44100,
+   "sha256_mono": "67e73934692f20b2941426e5565d7241ad3fccd22550d5632721567a85c81d9e",
+   "bridge": {
+    "refs": 84,
+    "detected": 69,
+    "matched": 54,
+    "type": 53,
+    "chroma": 51,
+    "direction": 1,
+    "both": 0,
+    "extras": 15
+   },
+   "studio": {
+    "refs": 84,
+    "detected": 83,
+    "matched": 79,
+    "type": 79,
+    "chroma": 65,
+    "direction": 54,
+    "both": 42,
+    "extras": 4
+   }
+  },
+  {
+   "recording": "recording_4003",
+   "source": "line",
+   "samples": 2705535,
+   "rate": 44100,
+   "sha256_mono": "ec0879301e459abe6c685e8c09e1d41c9ee6143b38d3f01a987e8146d705b8ef",
+   "bridge": {
+    "refs": 80,
+    "detected": 75,
+    "matched": 68,
+    "type": 68,
+    "chroma": 68,
+    "direction": 68,
+    "both": 68,
+    "extras": 7
+   },
+   "studio": {
+    "refs": 80,
+    "detected": 88,
+    "matched": 79,
+    "type": 79,
+    "chroma": 79,
+    "direction": 79,
+    "both": 79,
+    "extras": 9
+   }
+  },
+  {
+   "recording": "recording_4003",
+   "source": "phone",
+   "samples": 2705535,
+   "rate": 44100,
+   "sha256_mono": "0c3ac7a37d3c226171fe26284d4ab594bad49d28efa94646fd8263d91112e928",
+   "bridge": {
+    "refs": 80,
+    "detected": 75,
+    "matched": 55,
+    "type": 54,
+    "chroma": 36,
+    "direction": 54,
+    "both": 36,
+    "extras": 20
+   },
+   "studio": {
+    "refs": 80,
+    "detected": 77,
+    "matched": 76,
+    "type": 76,
+    "chroma": 65,
+    "direction": 76,
+    "both": 65,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4004",
+   "source": "line",
+   "samples": 2176335,
+   "rate": 44100,
+   "sha256_mono": "146297b405d188cc4e4330e6fa6e9618dca889b0ba6a8e9acc8c8a0b4aba3950",
+   "bridge": {
+    "refs": 64,
+    "detected": 52,
+    "matched": 51,
+    "type": 51,
+    "chroma": 40,
+    "direction": 3,
+    "both": 3,
+    "extras": 1
+   },
+   "studio": {
+    "refs": 64,
+    "detected": 70,
+    "matched": 64,
+    "type": 64,
+    "chroma": 48,
+    "direction": 38,
+    "both": 26,
+    "extras": 6
+   }
+  },
+  {
+   "recording": "recording_4004",
+   "source": "phone",
+   "samples": 2176335,
+   "rate": 44100,
+   "sha256_mono": "d5f79af060dcc129f73592868df9873e7db191c9e2459824141f412fd3e699e6",
+   "bridge": {
+    "refs": 64,
+    "detected": 53,
+    "matched": 48,
+    "type": 46,
+    "chroma": 37,
+    "direction": 1,
+    "both": 1,
+    "extras": 5
+   },
+   "studio": {
+    "refs": 64,
+    "detected": 66,
+    "matched": 64,
+    "type": 64,
+    "chroma": 48,
+    "direction": 35,
+    "both": 26,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4005",
+   "source": "line",
+   "samples": 2646000,
+   "rate": 44100,
+   "sha256_mono": "51959ebe454950256140ea00ee28026697ced32f8d608f0ce538d5100f420374",
+   "bridge": {
+    "refs": 171,
+    "detected": 27,
+    "matched": 24,
+    "type": 23,
+    "chroma": 3,
+    "direction": 9,
+    "both": 2,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 171,
+    "detected": 164,
+    "matched": 161,
+    "type": 161,
+    "chroma": 11,
+    "direction": 139,
+    "both": 10,
+    "extras": 3
+   }
+  },
+  {
+   "recording": "recording_4005",
+   "source": "phone",
+   "samples": 2646000,
+   "rate": 44100,
+   "sha256_mono": "96e1e2ae687b8e306b21e6d57bb9716f4e65e4959b576ce6bb2fb39c265d06c1",
+   "bridge": {
+    "refs": 171,
+    "detected": 48,
+    "matched": 40,
+    "type": 33,
+    "chroma": 4,
+    "direction": 23,
+    "both": 3,
+    "extras": 8
+   },
+   "studio": {
+    "refs": 171,
+    "detected": 170,
+    "matched": 168,
+    "type": 168,
+    "chroma": 9,
+    "direction": 143,
+    "both": 7,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4006",
+   "source": "line",
+   "samples": 2485035,
+   "rate": 44100,
+   "sha256_mono": "0f85fa4bb686352a00da7ed0951cf374ea498f50bc4b1d4da902913d0622845a",
+   "bridge": {
+    "refs": 145,
+    "detected": 39,
+    "matched": 34,
+    "type": 33,
+    "chroma": 21,
+    "direction": 28,
+    "both": 20,
+    "extras": 5
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 143,
+    "matched": 143,
+    "type": 143,
+    "chroma": 100,
+    "direction": 137,
+    "both": 97,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4006",
+   "source": "phone",
+   "samples": 2485035,
+   "rate": 44100,
+   "sha256_mono": "386ad22165acbb934bc8c660d118d8e84218a8845689594bfa68372291e6ccd1",
+   "bridge": {
+    "refs": 145,
+    "detected": 52,
+    "matched": 50,
+    "type": 50,
+    "chroma": 27,
+    "direction": 46,
+    "both": 26,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 143,
+    "matched": 143,
+    "type": 143,
+    "chroma": 92,
+    "direction": 129,
+    "both": 81,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4007",
+   "source": "line",
+   "samples": 2469600,
+   "rate": 44100,
+   "sha256_mono": "b68b27ffedc28aa0063e3511b4f89cbe6dd8e1a3a2cee50312544ea744f0ef0b",
+   "bridge": {
+    "refs": 163,
+    "detected": 53,
+    "matched": 49,
+    "type": 42,
+    "chroma": 38,
+    "direction": 25,
+    "both": 24,
+    "extras": 4
+   },
+   "studio": {
+    "refs": 163,
+    "detected": 145,
+    "matched": 145,
+    "type": 145,
+    "chroma": 144,
+    "direction": 123,
+    "both": 122,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4007",
+   "source": "phone",
+   "samples": 2469600,
+   "rate": 44100,
+   "sha256_mono": "6ca3fa3aafbe55dee01b9e24abe6f6295e226fb0c10d0f5b8a18a33a0d6a8d2f",
+   "bridge": {
+    "refs": 163,
+    "detected": 80,
+    "matched": 42,
+    "type": 27,
+    "chroma": 25,
+    "direction": 21,
+    "both": 19,
+    "extras": 38
+   },
+   "studio": {
+    "refs": 163,
+    "detected": 158,
+    "matched": 158,
+    "type": 158,
+    "chroma": 151,
+    "direction": 126,
+    "both": 119,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4008",
+   "source": "line",
+   "samples": 2628360,
+   "rate": 44100,
+   "sha256_mono": "9f14cb0d05368696604da01793a702e9c320bdfa743b132faebef423817a4e26",
+   "bridge": {
+    "refs": 145,
+    "detected": 72,
+    "matched": 66,
+    "type": 66,
+    "chroma": 64,
+    "direction": 58,
+    "both": 57,
+    "extras": 6
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 137,
+    "matched": 135,
+    "type": 135,
+    "chroma": 132,
+    "direction": 120,
+    "both": 117,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4008",
+   "source": "phone",
+   "samples": 2628360,
+   "rate": 44100,
+   "sha256_mono": "aeccb96204af0892bd7c465660f5ef30e259096e416dda34f1ee05d669bd55af",
+   "bridge": {
+    "refs": 145,
+    "detected": 76,
+    "matched": 72,
+    "type": 72,
+    "chroma": 62,
+    "direction": 58,
+    "both": 52,
+    "extras": 4
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 135,
+    "matched": 134,
+    "type": 134,
+    "chroma": 120,
+    "direction": 119,
+    "both": 107,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4009",
+   "source": "line",
+   "samples": 2725380,
+   "rate": 44100,
+   "sha256_mono": "f2cea50b1a8af111a65acb822ab0c2c50a888727b6d84cf9d8f0af5dd223de1c",
+   "bridge": {
+    "refs": 261,
+    "detected": 22,
+    "matched": 19,
+    "type": 17,
+    "chroma": 15,
+    "direction": 9,
+    "both": 7,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 261,
+    "detected": 230,
+    "matched": 228,
+    "type": 228,
+    "chroma": 219,
+    "direction": 174,
+    "both": 167,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4009",
+   "source": "phone",
+   "samples": 2725380,
+   "rate": 44100,
+   "sha256_mono": "f5b8ced327cc6f1692ab69f4cbfc8687a61d61ba8ae96f896ed0f4f30074bdfa",
+   "bridge": {
+    "refs": 261,
+    "detected": 64,
+    "matched": 53,
+    "type": 37,
+    "chroma": 33,
+    "direction": 31,
+    "both": 28,
+    "extras": 11
+   },
+   "studio": {
+    "refs": 261,
+    "detected": 260,
+    "matched": 229,
+    "type": 228,
+    "chroma": 179,
+    "direction": 135,
+    "both": 106,
+    "extras": 31
+   }
+  },
+  {
+   "recording": "recording_4010",
+   "source": "line",
+   "samples": 2727585,
+   "rate": 44100,
+   "sha256_mono": "8b36ef984f095a4a3bc2d5ee6bdc961ba21a95b45f054b888af811ff2f0577b4",
+   "bridge": {
+    "refs": 201,
+    "detected": 51,
+    "matched": 49,
+    "type": 49,
+    "chroma": 39,
+    "direction": 34,
+    "both": 31,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 201,
+    "detected": 192,
+    "matched": 191,
+    "type": 191,
+    "chroma": 173,
+    "direction": 173,
+    "both": 156,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4010",
+   "source": "phone",
+   "samples": 2727585,
+   "rate": 44100,
+   "sha256_mono": "83fb4f29364252c335db9e66a74f93eb58e33a8e69d26a0f9cdc429c467283be",
+   "bridge": {
+    "refs": 201,
+    "detected": 59,
+    "matched": 58,
+    "type": 58,
+    "chroma": 46,
+    "direction": 48,
+    "both": 42,
+    "extras": 1
+   },
+   "studio": {
+    "refs": 201,
+    "detected": 196,
+    "matched": 195,
+    "type": 195,
+    "chroma": 176,
+    "direction": 164,
+    "both": 145,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4011",
+   "source": "line",
+   "samples": 2621745,
+   "rate": 44100,
+   "sha256_mono": "7b6cb5e5e890ec70a92593053b15626025c3eb83fdb77dcf7aa2b5709d1b2f88",
+   "bridge": {
+    "refs": 241,
+    "detected": 15,
+    "matched": 12,
+    "type": 11,
+    "chroma": 7,
+    "direction": 8,
+    "both": 5,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 241,
+    "detected": 130,
+    "matched": 130,
+    "type": 130,
+    "chroma": 110,
+    "direction": 106,
+    "both": 86,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4011",
+   "source": "phone",
+   "samples": 2621745,
+   "rate": 44100,
+   "sha256_mono": "c347806bc2eee2fa2c66c4e4e29a5d56488b52ac7fb5d5c46688b5312839b980",
+   "bridge": {
+    "refs": 241,
+    "detected": 41,
+    "matched": 40,
+    "type": 40,
+    "chroma": 17,
+    "direction": 29,
+    "both": 13,
+    "extras": 1
+   },
+   "studio": {
+    "refs": 241,
+    "detected": 236,
+    "matched": 236,
+    "type": 236,
+    "chroma": 127,
+    "direction": 194,
+    "both": 100,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4012",
+   "source": "line",
+   "samples": 2471805,
+   "rate": 44100,
+   "sha256_mono": "661e3ea9cc4ac6641f3f9103c62554cb9e042b81262ce0ff7d6fcf7dd592851a",
+   "bridge": {
+    "refs": 145,
+    "detected": 33,
+    "matched": 28,
+    "type": 24,
+    "chroma": 23,
+    "direction": 15,
+    "both": 14,
+    "extras": 5
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 121,
+    "matched": 116,
+    "type": 116,
+    "chroma": 116,
+    "direction": 108,
+    "both": 108,
+    "extras": 5
+   }
+  },
+  {
+   "recording": "recording_4012",
+   "source": "phone",
+   "samples": 2471805,
+   "rate": 44100,
+   "sha256_mono": "00a9effc84819b4ed7661167cc12a0e948aa5a94dfa70fc8df69fc35cc449af8",
+   "bridge": {
+    "refs": 145,
+    "detected": 42,
+    "matched": 32,
+    "type": 22,
+    "chroma": 19,
+    "direction": 9,
+    "both": 9,
+    "extras": 10
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 136,
+    "matched": 128,
+    "type": 128,
+    "chroma": 122,
+    "direction": 95,
+    "both": 93,
+    "extras": 8
+   }
+  },
+  {
+   "recording": "recording_4013",
+   "source": "line",
+   "samples": 2632770,
+   "rate": 44100,
+   "sha256_mono": "edc7b4274e9eb4d3721765e3e120502fb0d4cb6288bda4dfdae73aaa75e2009c",
+   "bridge": {
+    "refs": 145,
+    "detected": 71,
+    "matched": 63,
+    "type": 55,
+    "chroma": 21,
+    "direction": 55,
+    "both": 21,
+    "extras": 8
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 138,
+    "matched": 132,
+    "type": 132,
+    "chroma": 46,
+    "direction": 124,
+    "both": 42,
+    "extras": 6
+   }
+  },
+  {
+   "recording": "recording_4013",
+   "source": "phone",
+   "samples": 2632770,
+   "rate": 44100,
+   "sha256_mono": "50eaebc9cc4ed452f51d55f5721ad33f4afda0f55b7d327dc0bae037cb5ec0d4",
+   "bridge": {
+    "refs": 145,
+    "detected": 53,
+    "matched": 36,
+    "type": 24,
+    "chroma": 8,
+    "direction": 24,
+    "both": 8,
+    "extras": 17
+   },
+   "studio": {
+    "refs": 145,
+    "detected": 135,
+    "matched": 132,
+    "type": 132,
+    "chroma": 46,
+    "direction": 129,
+    "both": 44,
+    "extras": 3
+   }
+  },
+  {
+   "recording": "recording_4014",
+   "source": "line",
+   "samples": 2456370,
+   "rate": 44100,
+   "sha256_mono": "f77e3c6fbff454eff757834fcd89a8f2386495062341fda718a2bba60ae3d1fe",
+   "bridge": {
+    "refs": 109,
+    "detected": 29,
+    "matched": 20,
+    "type": 17,
+    "chroma": 17,
+    "direction": 12,
+    "both": 12,
+    "extras": 9
+   },
+   "studio": {
+    "refs": 109,
+    "detected": 98,
+    "matched": 89,
+    "type": 89,
+    "chroma": 88,
+    "direction": 88,
+    "both": 88,
+    "extras": 9
+   }
+  },
+  {
+   "recording": "recording_4014",
+   "source": "phone",
+   "samples": 2456370,
+   "rate": 44100,
+   "sha256_mono": "582f4ca153bfbf9bdcf2dc3e9839dbe64268c35367c15d16b6d00a2e4a02c683",
+   "bridge": {
+    "refs": 109,
+    "detected": 36,
+    "matched": 28,
+    "type": 22,
+    "chroma": 22,
+    "direction": 16,
+    "both": 16,
+    "extras": 8
+   },
+   "studio": {
+    "refs": 109,
+    "detected": 106,
+    "matched": 80,
+    "type": 80,
+    "chroma": 76,
+    "direction": 73,
+    "both": 72,
+    "extras": 26
+   }
+  },
+  {
+   "recording": "recording_4015",
+   "source": "line",
+   "samples": 2222640,
+   "rate": 44100,
+   "sha256_mono": "83bf8ba0f406d9e51a5746fda2909ebf302c9eddb6d049bd3be74b262e555354",
+   "bridge": {
+    "refs": 97,
+    "detected": 23,
+    "matched": 15,
+    "type": 15,
+    "chroma": 15,
+    "direction": 14,
+    "both": 14,
+    "extras": 8
+   },
+   "studio": {
+    "refs": 97,
+    "detected": 78,
+    "matched": 74,
+    "type": 74,
+    "chroma": 74,
+    "direction": 72,
+    "both": 72,
+    "extras": 4
+   }
+  },
+  {
+   "recording": "recording_4015",
+   "source": "phone",
+   "samples": 2222640,
+   "rate": 44100,
+   "sha256_mono": "d2d1feb54216eb0b1b2530f070cf89d477996d21cf0423f437197233573b92c8",
+   "bridge": {
+    "refs": 97,
+    "detected": 44,
+    "matched": 23,
+    "type": 14,
+    "chroma": 14,
+    "direction": 11,
+    "both": 11,
+    "extras": 21
+   },
+   "studio": {
+    "refs": 97,
+    "detected": 96,
+    "matched": 94,
+    "type": 94,
+    "chroma": 91,
+    "direction": 88,
+    "both": 87,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4016",
+   "source": "line",
+   "samples": 2630610,
+   "rate": 44100,
+   "sha256_mono": "e146f5f9f457c5924e2517f38d31d203cfc344a26638a8d7feac5668b1196c07",
+   "bridge": {
+    "refs": 121,
+    "detected": 75,
+    "matched": 55,
+    "type": 55,
+    "chroma": 54,
+    "direction": 43,
+    "both": 42,
+    "extras": 20
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 119,
+    "matched": 113,
+    "type": 113,
+    "chroma": 112,
+    "direction": 96,
+    "both": 95,
+    "extras": 6
+   }
+  },
+  {
+   "recording": "recording_4016",
+   "source": "phone",
+   "samples": 2630610,
+   "rate": 44100,
+   "sha256_mono": "929a793b89f9f7a0f459c2712cd20e8fcc00e31d1fedb717c680c32f754d47ac",
+   "bridge": {
+    "refs": 121,
+    "detected": 64,
+    "matched": 49,
+    "type": 48,
+    "chroma": 41,
+    "direction": 34,
+    "both": 28,
+    "extras": 15
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 123,
+    "matched": 115,
+    "type": 115,
+    "chroma": 99,
+    "direction": 111,
+    "both": 95,
+    "extras": 8
+   }
+  },
+  {
+   "recording": "recording_4017",
+   "source": "line",
+   "samples": 2612925,
+   "rate": 44100,
+   "sha256_mono": "e1234387e147ee779ebe18f51277f0d3baa9b0fb86f71e1ee79fcd5f5752f7cd",
+   "bridge": {
+    "refs": 115,
+    "detected": 64,
+    "matched": 61,
+    "type": 61,
+    "chroma": 56,
+    "direction": 44,
+    "both": 42,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 115,
+    "detected": 90,
+    "matched": 88,
+    "type": 88,
+    "chroma": 85,
+    "direction": 77,
+    "both": 74,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4017",
+   "source": "phone",
+   "samples": 2612925,
+   "rate": 44100,
+   "sha256_mono": "ed92db471ffe2552e914f821e5082e35b0611592cef1dae309e4fe60d3ab06e4",
+   "bridge": {
+    "refs": 115,
+    "detected": 61,
+    "matched": 40,
+    "type": 33,
+    "chroma": 31,
+    "direction": 23,
+    "both": 22,
+    "extras": 21
+   },
+   "studio": {
+    "refs": 115,
+    "detected": 101,
+    "matched": 100,
+    "type": 100,
+    "chroma": 92,
+    "direction": 85,
+    "both": 81,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4018",
+   "source": "line",
+   "samples": 3263400,
+   "rate": 44100,
+   "sha256_mono": "b6d4b14d7517bbbf22fb0257f0b3809463938d379e460f9277be787a45da484e",
+   "bridge": {
+    "refs": 106,
+    "detected": 47,
+    "matched": 44,
+    "type": 44,
+    "chroma": 29,
+    "direction": 32,
+    "both": 19,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 106,
+    "detected": 81,
+    "matched": 75,
+    "type": 75,
+    "chroma": 49,
+    "direction": 74,
+    "both": 49,
+    "extras": 6
+   }
+  },
+  {
+   "recording": "recording_4018",
+   "source": "phone",
+   "samples": 3263400,
+   "rate": 44100,
+   "sha256_mono": "1a01eca58ebccd51b56120c14fa1425068c93926080b88b6895043abf01523b7",
+   "bridge": {
+    "refs": 106,
+    "detected": 74,
+    "matched": 40,
+    "type": 36,
+    "chroma": 22,
+    "direction": 11,
+    "both": 8,
+    "extras": 34
+   },
+   "studio": {
+    "refs": 106,
+    "detected": 98,
+    "matched": 89,
+    "type": 89,
+    "chroma": 57,
+    "direction": 88,
+    "both": 57,
+    "extras": 9
+   }
+  },
+  {
+   "recording": "recording_4019",
+   "source": "line",
+   "samples": 2672460,
+   "rate": 44100,
+   "sha256_mono": "34b1d2b5b8841a446d46b1dcb8d86c3e6ba3b3e3746c901c7696d23b5f532a43",
+   "bridge": {
+    "refs": 62,
+    "detected": 44,
+    "matched": 40,
+    "type": 40,
+    "chroma": 40,
+    "direction": 34,
+    "both": 34,
+    "extras": 4
+   },
+   "studio": {
+    "refs": 62,
+    "detected": 51,
+    "matched": 50,
+    "type": 50,
+    "chroma": 50,
+    "direction": 49,
+    "both": 49,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4019",
+   "source": "phone",
+   "samples": 2672460,
+   "rate": 44100,
+   "sha256_mono": "53a94d30fdaebfdc9f09eaa0fa4cc985845b49838406272c841c5c2dddfe053e",
+   "bridge": {
+    "refs": 62,
+    "detected": 52,
+    "matched": 37,
+    "type": 35,
+    "chroma": 35,
+    "direction": 11,
+    "both": 11,
+    "extras": 15
+   },
+   "studio": {
+    "refs": 62,
+    "detected": 60,
+    "matched": 56,
+    "type": 56,
+    "chroma": 55,
+    "direction": 55,
+    "both": 55,
+    "extras": 4
+   }
+  },
+  {
+   "recording": "recording_4020",
+   "source": "line",
+   "samples": 2469600,
+   "rate": 44100,
+   "sha256_mono": "c1d198b9d3c338feb1bbc860d799e3ecddff9c1b2b08e7bd3c5726ea7302b195",
+   "bridge": {
+    "refs": 91,
+    "detected": 46,
+    "matched": 41,
+    "type": 37,
+    "chroma": 32,
+    "direction": 28,
+    "both": 24,
+    "extras": 5
+   },
+   "studio": {
+    "refs": 91,
+    "detected": 79,
+    "matched": 74,
+    "type": 74,
+    "chroma": 71,
+    "direction": 69,
+    "both": 66,
+    "extras": 5
+   }
+  },
+  {
+   "recording": "recording_4020",
+   "source": "phone",
+   "samples": 2469600,
+   "rate": 44100,
+   "sha256_mono": "9bbbcfc80b52397e2ddcf770f99eefec3f92d3923fd29bd5ebf1e12dd1f99bd5",
+   "bridge": {
+    "refs": 91,
+    "detected": 51,
+    "matched": 40,
+    "type": 29,
+    "chroma": 26,
+    "direction": 25,
+    "both": 22,
+    "extras": 11
+   },
+   "studio": {
+    "refs": 91,
+    "detected": 82,
+    "matched": 75,
+    "type": 75,
+    "chroma": 72,
+    "direction": 68,
+    "both": 66,
+    "extras": 7
+   }
+  },
+  {
+   "recording": "recording_4021",
+   "source": "line",
+   "samples": 2632770,
+   "rate": 44100,
+   "sha256_mono": "736a1bdae3742fea1eb720e1ae744fc0dfc8efef67bd1488d36b96203772cae5",
+   "bridge": {
+    "refs": 97,
+    "detected": 22,
+    "matched": 16,
+    "type": 16,
+    "chroma": 16,
+    "direction": 15,
+    "both": 15,
+    "extras": 6
+   },
+   "studio": {
+    "refs": 97,
+    "detected": 55,
+    "matched": 53,
+    "type": 53,
+    "chroma": 53,
+    "direction": 49,
+    "both": 49,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4021",
+   "source": "phone",
+   "samples": 2632770,
+   "rate": 44100,
+   "sha256_mono": "c0f68d8e2e2ed4609282c68aec5e9778195b30443e414a12e894d56a36bdd12b",
+   "bridge": {
+    "refs": 97,
+    "detected": 39,
+    "matched": 21,
+    "type": 15,
+    "chroma": 15,
+    "direction": 14,
+    "both": 14,
+    "extras": 18
+   },
+   "studio": {
+    "refs": 97,
+    "detected": 92,
+    "matched": 83,
+    "type": 83,
+    "chroma": 82,
+    "direction": 77,
+    "both": 76,
+    "extras": 9
+   }
+  },
+  {
+   "recording": "recording_4022",
+   "source": "line",
+   "samples": 2615130,
+   "rate": 44100,
+   "sha256_mono": "cf2ec3c7a93bcc72918f5baa4d67ce259e7b729137989bd215dc683369c970e0",
+   "bridge": {
+    "refs": 289,
+    "detected": 25,
+    "matched": 24,
+    "type": 18,
+    "chroma": 16,
+    "direction": 12,
+    "both": 11,
+    "extras": 1
+   },
+   "studio": {
+    "refs": 289,
+    "detected": 205,
+    "matched": 204,
+    "type": 204,
+    "chroma": 190,
+    "direction": 166,
+    "both": 155,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4022",
+   "source": "phone",
+   "samples": 2615130,
+   "rate": 44100,
+   "sha256_mono": "4fc1c3eaaf571ea98ed6ca0cbcf408451e1b43f6da1649fe5231b238017e3f11",
+   "bridge": {
+    "refs": 289,
+    "detected": 37,
+    "matched": 35,
+    "type": 32,
+    "chroma": 32,
+    "direction": 32,
+    "both": 32,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 289,
+    "detected": 275,
+    "matched": 275,
+    "type": 274,
+    "chroma": 223,
+    "direction": 158,
+    "both": 127,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4023",
+   "source": "line",
+   "samples": 2626200,
+   "rate": 44100,
+   "sha256_mono": "b2635f8011af70846f3f965b2b04ca101f70a2635ab7bc28015b7f43e4d6481e",
+   "bridge": {
+    "refs": 193,
+    "detected": 73,
+    "matched": 68,
+    "type": 68,
+    "chroma": 63,
+    "direction": 64,
+    "both": 60,
+    "extras": 5
+   },
+   "studio": {
+    "refs": 193,
+    "detected": 160,
+    "matched": 159,
+    "type": 159,
+    "chroma": 138,
+    "direction": 152,
+    "both": 136,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4023",
+   "source": "phone",
+   "samples": 2626200,
+   "rate": 44100,
+   "sha256_mono": "2e796e18a77679ea4a19450b3e8d4d5884cf35e30c75cc1b880c8c00a6f5a7d1",
+   "bridge": {
+    "refs": 193,
+    "detected": 63,
+    "matched": 61,
+    "type": 61,
+    "chroma": 58,
+    "direction": 56,
+    "both": 54,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 193,
+    "detected": 189,
+    "matched": 188,
+    "type": 188,
+    "chroma": 159,
+    "direction": 169,
+    "both": 146,
+    "extras": 1
+   }
+  },
+  {
+   "recording": "recording_4024",
+   "source": "line",
+   "samples": 2634975,
+   "rate": 44100,
+   "sha256_mono": "64cbc8faa79c34e42fa853cd8f65bfbb33adc154efac221860e288879ecf7acb",
+   "bridge": {
+    "refs": 121,
+    "detected": 23,
+    "matched": 20,
+    "type": 20,
+    "chroma": 19,
+    "direction": 17,
+    "both": 16,
+    "extras": 3
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 109,
+    "matched": 107,
+    "type": 107,
+    "chroma": 107,
+    "direction": 102,
+    "both": 102,
+    "extras": 2
+   }
+  },
+  {
+   "recording": "recording_4024",
+   "source": "phone",
+   "samples": 2634975,
+   "rate": 44100,
+   "sha256_mono": "8daf8ffaed432b71bb6d18995d6ab976deac3b00b693575b940839f297fa8699",
+   "bridge": {
+    "refs": 121,
+    "detected": 74,
+    "matched": 33,
+    "type": 24,
+    "chroma": 23,
+    "direction": 23,
+    "both": 22,
+    "extras": 41
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 129,
+    "matched": 118,
+    "type": 118,
+    "chroma": 116,
+    "direction": 112,
+    "both": 110,
+    "extras": 11
+   }
+  },
+  {
+   "recording": "recording_4025",
+   "source": "line",
+   "samples": 2745225,
+   "rate": 44100,
+   "sha256_mono": "99f6c3ae9565e73c9add13cfea6c2ff154f8bed8bb03c1d9f64c9ea0e848d546",
+   "bridge": {
+    "refs": 141,
+    "detected": 54,
+    "matched": 52,
+    "type": 52,
+    "chroma": 14,
+    "direction": 40,
+    "both": 9,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 141,
+    "detected": 126,
+    "matched": 122,
+    "type": 122,
+    "chroma": 34,
+    "direction": 110,
+    "both": 30,
+    "extras": 4
+   }
+  },
+  {
+   "recording": "recording_4025",
+   "source": "phone",
+   "samples": 2745225,
+   "rate": 44100,
+   "sha256_mono": "cb6a879e4002456cb993f0177a9c665a6bdd3d309b40e6decf50f1303d56d08a",
+   "bridge": {
+    "refs": 141,
+    "detected": 64,
+    "matched": 38,
+    "type": 32,
+    "chroma": 9,
+    "direction": 30,
+    "both": 9,
+    "extras": 26
+   },
+   "studio": {
+    "refs": 141,
+    "detected": 149,
+    "matched": 139,
+    "type": 139,
+    "chroma": 41,
+    "direction": 123,
+    "both": 40,
+    "extras": 10
+   }
+  },
+  {
+   "recording": "recording_4027",
+   "source": "line",
+   "samples": 2637180,
+   "rate": 44100,
+   "sha256_mono": "a0f1fa9ebe0f36081fe1519801ea38add26f9fa79a3e440c0a7b1ebf23f97d51",
+   "bridge": {
+    "refs": 133,
+    "detected": 20,
+    "matched": 9,
+    "type": 8,
+    "chroma": 1,
+    "direction": 3,
+    "both": 0,
+    "extras": 11
+   },
+   "studio": {
+    "refs": 133,
+    "detected": 91,
+    "matched": 91,
+    "type": 91,
+    "chroma": 0,
+    "direction": 79,
+    "both": 0,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4027",
+   "source": "phone",
+   "samples": 2637180,
+   "rate": 44100,
+   "sha256_mono": "d0dc4d3573ca40feeb53f809d23d45c9b99c8533f64059b2e9313672124e585b",
+   "bridge": {
+    "refs": 133,
+    "detected": 45,
+    "matched": 43,
+    "type": 43,
+    "chroma": 0,
+    "direction": 29,
+    "both": 0,
+    "extras": 2
+   },
+   "studio": {
+    "refs": 133,
+    "detected": 129,
+    "matched": 126,
+    "type": 126,
+    "chroma": 1,
+    "direction": 124,
+    "both": 1,
+    "extras": 3
+   }
+  },
+  {
+   "recording": "recording_4028",
+   "source": "line",
+   "samples": 2623950,
+   "rate": 44100,
+   "sha256_mono": "2476cd3a03894b3ed6338a83755464c7c2350169feda5922d1e04e2f7b77fcf4",
+   "bridge": {
+    "refs": 121,
+    "detected": 36,
+    "matched": 26,
+    "type": 26,
+    "chroma": 13,
+    "direction": 19,
+    "both": 10,
+    "extras": 10
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 89,
+    "matched": 89,
+    "type": 89,
+    "chroma": 22,
+    "direction": 70,
+    "both": 16,
+    "extras": 0
+   }
+  },
+  {
+   "recording": "recording_4028",
+   "source": "phone",
+   "samples": 2623950,
+   "rate": 44100,
+   "sha256_mono": "fd2c442cddb2c3c8d5fc9278c74ba2299b51098d311f362e63e97be20a25fe41",
+   "bridge": {
+    "refs": 121,
+    "detected": 60,
+    "matched": 59,
+    "type": 59,
+    "chroma": 14,
+    "direction": 39,
+    "both": 8,
+    "extras": 1
+   },
+   "studio": {
+    "refs": 121,
+    "detected": 119,
+    "matched": 118,
+    "type": 118,
+    "chroma": 25,
+    "direction": 114,
+    "both": 23,
+    "extras": 1
+   }
+  }
+ ],
+ "bridge_sha256": {
+  "guitar_chords.py": "58a1c6739def99cab0dcc2cff2b13e890476921a9203bda0b7c4407d19fcfaaf",
+  "guitar_shapes.py": "1e0f6d528f795047619786cc6d23f2171dbf984edb24ee06bf804ac4a3bee404",
+  "guitar_tracker.py": "0af251e42c949f746b0e6c740ceffba9d629a43adedb630faa8bfac211710868"
+ }
+}

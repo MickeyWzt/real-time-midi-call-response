@@ -1,0 +1,11 @@
+.venv/
+.train/
+__pycache__/
+*.pyc
+data/
+takes/
+*.part
+*.log
+.pytest_cache/
+models/*.npz
+runtime/

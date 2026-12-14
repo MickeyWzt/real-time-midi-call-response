@@ -1,0 +1,17 @@
+{
+  "portable": true,
+  "isolated_imports": true,
+  "web_launcher_help": true,
+  "input_and_output_sha256": {
+    "input": "8c0e3541a74549c5b5c33ad12cda6909c31ae4fe91cbe0c900fa6728b4ce91f9",
+    "reply": "959af15ed5ed0c1f6bdf366727e4e71e140450d82a6da9efd5f48807b0f7932c",
+    "dialogue": "1b711290f1070f588c4f048b2a7b1e75aef8f39868bd079ca6a5ae75b9641960"
+  },
+  "web_api_covered": true,
+  "tests": 25,
+  "device_endpoints_inspected": 10,
+  "microphone_opened": false,
+  "files": 2732,
+  "archive_sha256": "76bba4519aa1b949529fa04a991ad11bc00759d263a88f1977e9d3e126eb567e",
+  "archive_bytes": 93171355
+}

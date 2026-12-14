@@ -1,0 +1,958 @@
+{
+  "config": {
+    "epochs": 58,
+    "seed": 91377,
+    "device": "cuda"
+  },
+  "parameters": 93579,
+  "train": 36435,
+  "dev": 5857,
+  "dev_mix": 1505,
+  "best": 28,
+  "history": [
+    {
+      "epoch": 1,
+      "train": 6.71796,
+      "dev": {
+        "loss": 2.75124,
+        "pitches": 0.45286,
+        "count": 0.6183,
+        "frets": 0.03355
+      },
+      "synth": {
+        "loss": 2.92455,
+        "pitches": 0.45111,
+        "count": 0.50654,
+        "frets": 0.08385
+      },
+      "export_max_diff": 4.76837158203125e-06
+    },
+    {
+      "epoch": 2,
+      "train": 2.324,
+      "dev": {
+        "loss": 2.20294,
+        "pitches": 0.53359,
+        "count": 0.65749,
+        "frets": 0.19408
+      },
+      "synth": {
+        "loss": 1.68201,
+        "pitches": 0.59125,
+        "count": 0.77447,
+        "frets": 0.2351
+      },
+      "export_max_diff": 3.814697265625e-06
+    },
+    {
+      "epoch": 3,
+      "train": 1.83296,
+      "dev": {
+        "loss": 1.95911,
+        "pitches": 0.57965,
+        "count": 0.70124,
+        "frets": 0.27432
+      },
+      "synth": {
+        "loss": 1.09839,
+        "pitches": 0.82894,
+        "count": 0.86245,
+        "frets": 0.41385
+      },
+      "export_max_diff": 5.7220458984375e-06
+    },
+    {
+      "epoch": 4,
+      "train": 1.57874,
+      "dev": {
+        "loss": 1.94331,
+        "pitches": 0.59951,
+        "count": 0.6754,
+        "frets": 0.31038
+      },
+      "synth": {
+        "loss": 0.86303,
+        "pitches": 0.89173,
+        "count": 0.90524,
+        "frets": 0.49413
+      },
+      "export_max_diff": 5.7220458984375e-06
+    },
+    {
+      "epoch": 5,
+      "train": 1.42893,
+      "dev": {
+        "loss": 1.80146,
+        "pitches": 0.59613,
+        "count": 0.69719,
+        "frets": 0.31437
+      },
+      "synth": {
+        "loss": 0.67716,
+        "pitches": 0.9163,
+        "count": 0.93538,
+        "frets": 0.60245
+      },
+      "export_max_diff": 6.67572021484375e-06
+    },
+    {
+      "epoch": 6,
+      "train": 1.33523,
+      "dev": {
+        "loss": 1.71703,
+        "pitches": 0.62231,
+        "count": 0.72489,
+        "frets": 0.33971
+      },
+      "synth": {
+        "loss": 0.58521,
+        "pitches": 0.95038,
+        "count": 0.95538,
+        "frets": 0.64524
+      },
+      "export_max_diff": 6.67572021484375e-06
+    },
+    {
+      "epoch": 7,
+      "train": 1.24915,
+      "dev": {
+        "loss": 1.70752,
+        "pitches": 0.63701,
+        "count": 0.72117,
+        "frets": 0.36063
+      },
+      "synth": {
+        "loss": 0.50209,
+        "pitches": 0.9488,
+        "count": 0.96885,
+        "frets": 0.69014
+      },
+      "export_max_diff": 4.76837158203125e-06
+    },
+    {
+      "epoch": 8,
+      "train": 1.19577,
+      "dev": {
+        "loss": 1.72538,
+        "pitches": 0.64394,
+        "count": 0.73114,
+        "frets": 0.38854
+      },
+      "synth": {
+        "loss": 0.49415,
+        "pitches": 0.9426,
+        "count": 0.98096,
+        "frets": 0.70423
+      }
+    },
+    {
+      "epoch": 9,
+      "train": 1.15686,
+      "dev": {
+        "loss": 1.6883,
+        "pitches": 0.6271,
+        "count": 0.73604,
+        "frets": 0.3687
+      },
+      "synth": {
+        "loss": 0.43843,
+        "pitches": 0.95231,
+        "count": 0.97784,
+        "frets": 0.72538
+      },
+      "export_max_diff": 5.7220458984375e-06
+    },
+    {
+      "epoch": 10,
+      "train": 1.12647,
+      "dev": {
+        "loss": 1.634,
+        "pitches": 0.6391,
+        "count": 0.75124,
+        "frets": 0.38641
+      },
+      "synth": {
+        "loss": 0.45427,
+        "pitches": 0.9501,
+        "count": 0.98067,
+        "frets": 0.73135
+      },
+      "export_max_diff": 6.67572021484375e-06
+    },
+    {
+      "epoch": 11,
+      "train": 1.09864,
+      "dev": {
+        "loss": 1.68191,
+        "pitches": 0.64383,
+        "count": 0.7433,
+        "frets": 0.4009
+      },
+      "synth": {
+        "loss": 0.40848,
+        "pitches": 0.96817,
+        "count": 0.97692,
+        "frets": 0.74346
+      }
+    },
+    {
+      "epoch": 12,
+      "train": 1.07502,
+      "dev": {
+        "loss": 1.64821,
+        "pitches": 0.65373,
+        "count": 0.73942,
+        "frets": 0.42852
+      },
+      "synth": {
+        "loss": 0.38141,
+        "pitches": 0.97159,
+        "count": 0.98409,
+        "frets": 0.76529
+      }
+    },
+    {
+      "epoch": 13,
+      "train": 1.0546,
+      "dev": {
+        "loss": 1.64693,
+        "pitches": 0.66944,
+        "count": 0.74753,
+        "frets": 0.42779
+      },
+      "synth": {
+        "loss": 0.36901,
+        "pitches": 0.96942,
+        "count": 0.98163,
+        "frets": 0.78433
+      }
+    },
+    {
+      "epoch": 14,
+      "train": 1.03826,
+      "dev": {
+        "loss": 1.73776,
+        "pitches": 0.63656,
+        "count": 0.71025,
+        "frets": 0.41754
+      },
+      "synth": {
+        "loss": 0.38131,
+        "pitches": 0.95942,
+        "count": 0.97221,
+        "frets": 0.77341
+      }
+    },
+    {
+      "epoch": 15,
+      "train": 1.01799,
+      "dev": {
+        "loss": 1.66974,
+        "pitches": 0.65785,
+        "count": 0.74921,
+        "frets": 0.43685
+      },
+      "synth": {
+        "loss": 0.36439,
+        "pitches": 0.97288,
+        "count": 0.97635,
+        "frets": 0.77779
+      }
+    },
+    {
+      "epoch": 16,
+      "train": 1.01222,
+      "dev": {
+        "loss": 1.64352,
+        "pitches": 0.65508,
+        "count": 0.74167,
+        "frets": 0.42835
+      },
+      "synth": {
+        "loss": 0.37463,
+        "pitches": 0.97255,
+        "count": 0.97505,
+        "frets": 0.7737
+      },
+      "export_max_diff": 1.1444091796875e-05
+    },
+    {
+      "epoch": 17,
+      "train": 0.99593,
+      "dev": {
+        "loss": 1.64622,
+        "pitches": 0.67806,
+        "count": 0.74212,
+        "frets": 0.45603
+      },
+      "synth": {
+        "loss": 0.34309,
+        "pitches": 0.97909,
+        "count": 0.98067,
+        "frets": 0.81341
+      },
+      "export_max_diff": 6.198883056640625e-06
+    },
+    {
+      "epoch": 18,
+      "train": 0.98129,
+      "dev": {
+        "loss": 1.59712,
+        "pitches": 0.66454,
+        "count": 0.76684,
+        "frets": 0.44188
+      },
+      "synth": {
+        "loss": 0.35709,
+        "pitches": 0.97101,
+        "count": 0.97971,
+        "frets": 0.79995
+      },
+      "export_max_diff": 7.62939453125e-06
+    },
+    {
+      "epoch": 19,
+      "train": 0.97316,
+      "dev": {
+        "loss": 1.58869,
+        "pitches": 0.6646,
+        "count": 0.76543,
+        "frets": 0.40781
+      },
+      "synth": {
+        "loss": 0.34861,
+        "pitches": 0.96822,
+        "count": 0.98226,
+        "frets": 0.77875
+      },
+      "export_max_diff": 5.7220458984375e-06
+    },
+    {
+      "epoch": 20,
+      "train": 0.96037,
+      "dev": {
+        "loss": 1.58535,
+        "pitches": 0.67603,
+        "count": 0.76256,
+        "frets": 0.4588
+      },
+      "synth": {
+        "loss": 0.34146,
+        "pitches": 0.96822,
+        "count": 0.98409,
+        "frets": 0.82053
+      },
+      "export_max_diff": 6.67572021484375e-06
+    },
+    {
+      "epoch": 21,
+      "train": 0.95446,
+      "dev": {
+        "loss": 1.67193,
+        "pitches": 0.66049,
+        "count": 0.75817,
+        "frets": 0.42704
+      },
+      "synth": {
+        "loss": 0.33883,
+        "pitches": 0.98005,
+        "count": 0.98317,
+        "frets": 0.80779
+      }
+    },
+    {
+      "epoch": 22,
+      "train": 0.94376,
+      "dev": {
+        "loss": 1.57869,
+        "pitches": 0.67221,
+        "count": 0.76999,
+        "frets": 0.46283
+      },
+      "synth": {
+        "loss": 0.3511,
+        "pitches": 0.9626,
+        "count": 0.97942,
+        "frets": 0.82365
+      },
+      "export_max_diff": 7.62939453125e-06
+    },
+    {
+      "epoch": 23,
+      "train": 0.93454,
+      "dev": {
+        "loss": 1.66223,
+        "pitches": 0.68172,
+        "count": 0.76391,
+        "frets": 0.45891
+      },
+      "synth": {
+        "loss": 0.30846,
+        "pitches": 0.97817,
+        "count": 0.9888,
+        "frets": 0.83149
+      }
+    },
+    {
+      "epoch": 24,
+      "train": 0.9228,
+      "dev": {
+        "loss": 1.622,
+        "pitches": 0.67569,
+        "count": 0.75654,
+        "frets": 0.45613
+      },
+      "synth": {
+        "loss": 0.32603,
+        "pitches": 0.97784,
+        "count": 0.98409,
+        "frets": 0.80649
+      }
+    },
+    {
+      "epoch": 25,
+      "train": 0.91196,
+      "dev": {
+        "loss": 1.6558,
+        "pitches": 0.65992,
+        "count": 0.74634,
+        "frets": 0.44315
+      },
+      "synth": {
+        "loss": 0.31868,
+        "pitches": 0.96788,
+        "count": 0.98625,
+        "frets": 0.8149
+      }
+    },
+    {
+      "epoch": 26,
+      "train": 0.90961,
+      "dev": {
+        "loss": 1.66381,
+        "pitches": 0.66567,
+        "count": 0.74803,
+        "frets": 0.44592
+      },
+      "synth": {
+        "loss": 0.32624,
+        "pitches": 0.97255,
+        "count": 0.985,
+        "frets": 0.82644
+      }
+    },
+    {
+      "epoch": 27,
+      "train": 0.90533,
+      "dev": {
+        "loss": 1.64804,
+        "pitches": 0.66319,
+        "count": 0.73807,
+        "frets": 0.45321
+      },
+      "synth": {
+        "loss": 0.31688,
+        "pitches": 0.97567,
+        "count": 0.98534,
+        "frets": 0.8199
+      }
+    },
+    {
+      "epoch": 28,
+      "train": 0.89219,
+      "dev": {
+        "loss": 1.57184,
+        "pitches": 0.68161,
+        "count": 0.76155,
+        "frets": 0.46863
+      },
+      "synth": {
+        "loss": 0.31083,
+        "pitches": 0.9788,
+        "count": 0.98721,
+        "frets": 0.82428
+      },
+      "export_max_diff": 9.5367431640625e-06
+    },
+    {
+      "epoch": 29,
+      "train": 0.88942,
+      "dev": {
+        "loss": 1.68614,
+        "pitches": 0.678,
+        "count": 0.76025,
+        "frets": 0.47099
+      },
+      "synth": {
+        "loss": 0.30286,
+        "pitches": 0.98096,
+        "count": 0.99125,
+        "frets": 0.84615
+      }
+    },
+    {
+      "epoch": 30,
+      "train": 0.877,
+      "dev": {
+        "loss": 1.63477,
+        "pitches": 0.6704,
+        "count": 0.75817,
+        "frets": 0.4595
+      },
+      "synth": {
+        "loss": 0.30299,
+        "pitches": 0.97692,
+        "count": 0.98284,
+        "frets": 0.83019
+      }
+    },
+    {
+      "epoch": 31,
+      "train": 0.86624,
+      "dev": {
+        "loss": 1.6373,
+        "pitches": 0.66398,
+        "count": 0.75192,
+        "frets": 0.45551
+      },
+      "synth": {
+        "loss": 0.29681,
+        "pitches": 0.98005,
+        "count": 0.99125,
+        "frets": 0.83553
+      }
+    },
+    {
+      "epoch": 32,
+      "train": 0.86188,
+      "dev": {
+        "loss": 1.61404,
+        "pitches": 0.67181,
+        "count": 0.74921,
+        "frets": 0.47196
+      },
+      "synth": {
+        "loss": 0.30577,
+        "pitches": 0.97817,
+        "count": 0.98846,
+        "frets": 0.83053
+      }
+    },
+    {
+      "epoch": 33,
+      "train": 0.86012,
+      "dev": {
+        "loss": 1.63032,
+        "pitches": 0.67242,
+        "count": 0.75445,
+        "frets": 0.46697
+      },
+      "synth": {
+        "loss": 0.30298,
+        "pitches": 0.97817,
+        "count": 0.98813,
+        "frets": 0.84269
+      }
+    },
+    {
+      "epoch": 34,
+      "train": 0.85248,
+      "dev": {
+        "loss": 1.63347,
+        "pitches": 0.67648,
+        "count": 0.76155,
+        "frets": 0.47436
+      },
+      "synth": {
+        "loss": 0.29059,
+        "pitches": 0.9788,
+        "count": 0.99438,
+        "frets": 0.82995
+      }
+    },
+    {
+      "epoch": 35,
+      "train": 0.84008,
+      "dev": {
+        "loss": 1.59648,
+        "pitches": 0.67749,
+        "count": 0.75783,
+        "frets": 0.47118
+      },
+      "synth": {
+        "loss": 0.28797,
+        "pitches": 0.98034,
+        "count": 0.99063,
+        "frets": 0.84274
+      }
+    },
+    {
+      "epoch": 36,
+      "train": 0.83156,
+      "dev": {
+        "loss": 1.64549,
+        "pitches": 0.68003,
+        "count": 0.75665,
+        "frets": 0.46713
+      },
+      "synth": {
+        "loss": 0.29976,
+        "pitches": 0.97567,
+        "count": 0.99,
+        "frets": 0.83154
+      }
+    },
+    {
+      "epoch": 37,
+      "train": 0.83091,
+      "dev": {
+        "loss": 1.57651,
+        "pitches": 0.67293,
+        "count": 0.75732,
+        "frets": 0.47555
+      },
+      "synth": {
+        "loss": 0.29316,
+        "pitches": 0.97784,
+        "count": 0.98938,
+        "frets": 0.83678
+      }
+    },
+    {
+      "epoch": 38,
+      "train": 0.82179,
+      "dev": {
+        "loss": 1.61465,
+        "pitches": 0.67242,
+        "count": 0.75884,
+        "frets": 0.48285
+      },
+      "synth": {
+        "loss": 0.28589,
+        "pitches": 0.98067,
+        "count": 0.99188,
+        "frets": 0.84582
+      }
+    },
+    {
+      "epoch": 39,
+      "train": 0.81638,
+      "dev": {
+        "loss": 1.62208,
+        "pitches": 0.68329,
+        "count": 0.76628,
+        "frets": 0.48279
+      },
+      "synth": {
+        "loss": 0.28653,
+        "pitches": 0.98192,
+        "count": 0.99,
+        "frets": 0.85615
+      }
+    },
+    {
+      "epoch": 40,
+      "train": 0.81399,
+      "dev": {
+        "loss": 1.58976,
+        "pitches": 0.68036,
+        "count": 0.75783,
+        "frets": 0.48527
+      },
+      "synth": {
+        "loss": 0.28147,
+        "pitches": 0.98284,
+        "count": 0.98909,
+        "frets": 0.85082
+      }
+    },
+    {
+      "epoch": 41,
+      "train": 0.805,
+      "dev": {
+        "loss": 1.60151,
+        "pitches": 0.67327,
+        "count": 0.76425,
+        "frets": 0.48267
+      },
+      "synth": {
+        "loss": 0.28583,
+        "pitches": 0.97755,
+        "count": 0.99188,
+        "frets": 0.84707
+      }
+    },
+    {
+      "epoch": 42,
+      "train": 0.80412,
+      "dev": {
+        "loss": 1.64828,
+        "pitches": 0.68459,
+        "count": 0.76188,
+        "frets": 0.49057
+      },
+      "synth": {
+        "loss": 0.28252,
+        "pitches": 0.98409,
+        "count": 0.99096,
+        "frets": 0.84644
+      }
+    },
+    {
+      "epoch": 43,
+      "train": 0.79341,
+      "dev": {
+        "loss": 1.60744,
+        "pitches": 0.67513,
+        "count": 0.76205,
+        "frets": 0.48336
+      },
+      "synth": {
+        "loss": 0.28215,
+        "pitches": 0.97909,
+        "count": 0.99188,
+        "frets": 0.84923
+      }
+    },
+    {
+      "epoch": 44,
+      "train": 0.7929,
+      "dev": {
+        "loss": 1.58808,
+        "pitches": 0.68982,
+        "count": 0.77742,
+        "frets": 0.49057
+      },
+      "synth": {
+        "loss": 0.28139,
+        "pitches": 0.97909,
+        "count": 0.98909,
+        "frets": 0.84582
+      }
+    },
+    {
+      "epoch": 45,
+      "train": 0.78958,
+      "dev": {
+        "loss": 1.61162,
+        "pitches": 0.68746,
+        "count": 0.76644,
+        "frets": 0.48845
+      },
+      "synth": {
+        "loss": 0.27824,
+        "pitches": 0.98159,
+        "count": 0.99034,
+        "frets": 0.84457
+      }
+    },
+    {
+      "epoch": 46,
+      "train": 0.7869,
+      "dev": {
+        "loss": 1.61997,
+        "pitches": 0.6856,
+        "count": 0.77438,
+        "frets": 0.49175
+      },
+      "synth": {
+        "loss": 0.27914,
+        "pitches": 0.98346,
+        "count": 0.98971,
+        "frets": 0.85111
+      }
+    },
+    {
+      "epoch": 47,
+      "train": 0.77765,
+      "dev": {
+        "loss": 1.61199,
+        "pitches": 0.68526,
+        "count": 0.77202,
+        "frets": 0.49434
+      },
+      "synth": {
+        "loss": 0.27717,
+        "pitches": 0.98471,
+        "count": 0.99034,
+        "frets": 0.84428
+      }
+    },
+    {
+      "epoch": 48,
+      "train": 0.7775,
+      "dev": {
+        "loss": 1.60107,
+        "pitches": 0.68425,
+        "count": 0.76999,
+        "frets": 0.48691
+      },
+      "synth": {
+        "loss": 0.27797,
+        "pitches": 0.98159,
+        "count": 0.98909,
+        "frets": 0.85236
+      }
+    },
+    {
+      "epoch": 49,
+      "train": 0.77777,
+      "dev": {
+        "loss": 1.59979,
+        "pitches": 0.6856,
+        "count": 0.76898,
+        "frets": 0.49359
+      },
+      "synth": {
+        "loss": 0.27893,
+        "pitches": 0.97971,
+        "count": 0.98846,
+        "frets": 0.85298
+      }
+    },
+    {
+      "epoch": 50,
+      "train": 0.76556,
+      "dev": {
+        "loss": 1.6017,
+        "pitches": 0.68644,
+        "count": 0.77033,
+        "frets": 0.49344
+      },
+      "synth": {
+        "loss": 0.27796,
+        "pitches": 0.98159,
+        "count": 0.99125,
+        "frets": 0.84644
+      }
+    },
+    {
+      "epoch": 51,
+      "train": 0.76586,
+      "dev": {
+        "loss": 1.6045,
+        "pitches": 0.68543,
+        "count": 0.76543,
+        "frets": 0.49338
+      },
+      "synth": {
+        "loss": 0.27814,
+        "pitches": 0.98096,
+        "count": 0.99,
+        "frets": 0.85111
+      }
+    },
+    {
+      "epoch": 52,
+      "train": 0.76296,
+      "dev": {
+        "loss": 1.61991,
+        "pitches": 0.68391,
+        "count": 0.76543,
+        "frets": 0.49221
+      },
+      "synth": {
+        "loss": 0.27311,
+        "pitches": 0.98284,
+        "count": 0.9925,
+        "frets": 0.85236
+      }
+    },
+    {
+      "epoch": 53,
+      "train": 0.76117,
+      "dev": {
+        "loss": 1.60754,
+        "pitches": 0.68391,
+        "count": 0.77016,
+        "frets": 0.49305
+      },
+      "synth": {
+        "loss": 0.27386,
+        "pitches": 0.98096,
+        "count": 0.99125,
+        "frets": 0.85298
+      }
+    },
+    {
+      "epoch": 54,
+      "train": 0.76348,
+      "dev": {
+        "loss": 1.61046,
+        "pitches": 0.68678,
+        "count": 0.76965,
+        "frets": 0.49592
+      },
+      "synth": {
+        "loss": 0.2733,
+        "pitches": 0.98284,
+        "count": 0.99063,
+        "frets": 0.85361
+      }
+    },
+    {
+      "epoch": 55,
+      "train": 0.76068,
+      "dev": {
+        "loss": 1.60733,
+        "pitches": 0.68594,
+        "count": 0.76965,
+        "frets": 0.49412
+      },
+      "synth": {
+        "loss": 0.27398,
+        "pitches": 0.98159,
+        "count": 0.99,
+        "frets": 0.85298
+      }
+    },
+    {
+      "epoch": 56,
+      "train": 0.76047,
+      "dev": {
+        "loss": 1.60946,
+        "pitches": 0.68594,
+        "count": 0.76932,
+        "frets": 0.49531
+      },
+      "synth": {
+        "loss": 0.27413,
+        "pitches": 0.98159,
+        "count": 0.99,
+        "frets": 0.85236
+      }
+    },
+    {
+      "epoch": 57,
+      "train": 0.76178,
+      "dev": {
+        "loss": 1.60829,
+        "pitches": 0.68611,
+        "count": 0.76864,
+        "frets": 0.49564
+      },
+      "synth": {
+        "loss": 0.27415,
+        "pitches": 0.98159,
+        "count": 0.99063,
+        "frets": 0.85423
+      }
+    },
+    {
+      "epoch": 58,
+      "train": 0.76037,
+      "dev": {
+        "loss": 1.60828,
+        "pitches": 0.68644,
+        "count": 0.7683,
+        "frets": 0.49531
+      },
+      "synth": {
+        "loss": 0.27418,
+        "pitches": 0.98159,
+        "count": 0.99,
+        "frets": 0.85423
+      }
+    }
+  ]
+}

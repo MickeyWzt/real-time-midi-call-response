@@ -1,0 +1,2072 @@
+{
+ "BluesDriver": {
+  "total": 24,
+  "first_ok": 23,
+  "single_attack": 23,
+  "extras": 0,
+  "notes": [
+   {
+    "file": "BluesDriver_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.002,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.022,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_1_12.wav",
+    "pitch": 76,
+    "detected": [
+     [
+      0.002,
+      [
+       76
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.022,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.022,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.022,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.022,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.002,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.022,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.002,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.012,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.012,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.012,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.012,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.002,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.022,
+      [
+       58,
+       70
+      ]
+     ]
+    ],
+    "first_ok": false,
+    "once": false
+   },
+   {
+    "file": "BluesDriver_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.012,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.012,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.022,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.022,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.012,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.002,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.002,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "BluesDriver_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.012,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ },
+ "Chorus": {
+  "total": 24,
+  "first_ok": 24,
+  "single_attack": 24,
+  "extras": 0,
+  "notes": [
+   {
+    "file": "Chorus_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.0,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.0,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_1_12.wav",
+    "pitch": 76,
+    "detected": [
+     [
+      0.0,
+      [
+       76
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.003,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.002,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.0,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.0,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.003,
+      [
+       58
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.003,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.003,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.0,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Chorus_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.0,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ },
+ "Digital Delay": {
+  "total": 24,
+  "first_ok": 24,
+  "single_attack": 23,
+  "extras": 1,
+  "notes": [
+   {
+    "file": "Digital Delay_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.0,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.0,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_1_12.wav",
+    "pitch": 76,
+    "detected": [
+     [
+      0.0,
+      [
+       76
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.0,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.0,
+      [
+       64
+      ]
+     ],
+     [
+      0.992,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": false
+   },
+   {
+    "file": "Digital Delay_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.0,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.0,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.0,
+      [
+       58
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.0,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.003,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.0,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Digital Delay_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.0,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ },
+ "Hall Reverb": {
+  "total": 24,
+  "first_ok": 24,
+  "single_attack": 24,
+  "extras": 0,
+  "notes": [
+   {
+    "file": "Hall Reverb_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.0,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.0,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_1_12.wav",
+    "pitch": 76,
+    "detected": [
+     [
+      0.0,
+      [
+       76
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.003,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.002,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.0,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.0,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.0,
+      [
+       58
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.0,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.003,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.0,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "Hall Reverb_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.0,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ },
+ "RAT": {
+  "total": 24,
+  "first_ok": 23,
+  "single_attack": 22,
+  "extras": 1,
+  "notes": [
+   {
+    "file": "RAT_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.022,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.022,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_1_12.wav",
+    "pitch": 76,
+    "detected": [],
+    "first_ok": false,
+    "once": false
+   },
+   {
+    "file": "RAT_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.032,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.022,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.022,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.022,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.035,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.012,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.022,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.022,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.022,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.012,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.028,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.012,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.002,
+      [
+       58
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.022,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.03,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.002,
+      [
+       50
+      ]
+     ],
+     [
+      0.117,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": false
+   },
+   {
+    "file": "RAT_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.012,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.002,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.022,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.002,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "RAT_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.033,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ },
+ "TubeScreamer": {
+  "total": 24,
+  "first_ok": 24,
+  "single_attack": 24,
+  "extras": 0,
+  "notes": [
+   {
+    "file": "TubeScreamer_1_0.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.0,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_1_10.wav",
+    "pitch": 74,
+    "detected": [
+     [
+      0.022,
+      [
+       74
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_1_12.wav",
+    "pitch": 76,
+    "detected": [
+     [
+      0.0,
+      [
+       76
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_1_3.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_1_5.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_1_7.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.0,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_0.wav",
+    "pitch": 59,
+    "detected": [
+     [
+      0.003,
+      [
+       59
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_10.wav",
+    "pitch": 69,
+    "detected": [
+     [
+      0.0,
+      [
+       69
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_12.wav",
+    "pitch": 71,
+    "detected": [
+     [
+      0.022,
+      [
+       71
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_3.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_5.wav",
+    "pitch": 64,
+    "detected": [
+     [
+      0.002,
+      [
+       64
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_2_7.wav",
+    "pitch": 66,
+    "detected": [
+     [
+      0.0,
+      [
+       66
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_0.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_10.wav",
+    "pitch": 65,
+    "detected": [
+     [
+      0.0,
+      [
+       65
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_12.wav",
+    "pitch": 67,
+    "detected": [
+     [
+      0.0,
+      [
+       67
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_3.wav",
+    "pitch": 58,
+    "detected": [
+     [
+      0.003,
+      [
+       58
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_5.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_3_7.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_0.wav",
+    "pitch": 50,
+    "detected": [
+     [
+      0.022,
+      [
+       50
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_10.wav",
+    "pitch": 60,
+    "detected": [
+     [
+      0.0,
+      [
+       60
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_12.wav",
+    "pitch": 62,
+    "detected": [
+     [
+      0.0,
+      [
+       62
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_3.wav",
+    "pitch": 53,
+    "detected": [
+     [
+      0.0,
+      [
+       53
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_5.wav",
+    "pitch": 55,
+    "detected": [
+     [
+      0.0,
+      [
+       55
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   },
+   {
+    "file": "TubeScreamer_4_7.wav",
+    "pitch": 57,
+    "detected": [
+     [
+      0.0,
+      [
+       57
+      ]
+     ]
+    ],
+    "first_ok": true,
+    "once": true
+   }
+  ]
+ }
+}

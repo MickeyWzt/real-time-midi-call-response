@@ -1,0 +1,2746 @@
+{
+ "name": "连续扫 G · C · D",
+ "sample_rate": 44100,
+ "channels": 1,
+ "input_seconds": 7.26,
+ "reply_seconds": 7.52,
+ "reply_at": 7.6,
+ "estimated_bpm": 100.0,
+ "estimated_key": "G",
+ "mode": "answer",
+ "seed": 0,
+ "instrument": "current recording",
+ "model_lookahead_ms": 100,
+ "full_scale_fraction": 0.0,
+ "warning": "",
+ "live_preview_lookahead_ms": 50,
+ "analysis_stage": "completed take",
+ "stop_reason": "file",
+ "prepared_during_rest": false,
+ "analysis_seconds": 7.26,
+ "call": [
+  {
+   "start": 0.085,
+   "duration": 0.317,
+   "gain": 1.067,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 43.6,
+   "confidence": 0.913,
+   "direction_confidence": 0.997,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": 0.2,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 8.7
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 17.5
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 26.2
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 34.9
+    },
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 43.6
+    }
+   ]
+  },
+  {
+   "start": 0.402,
+   "duration": 0.12,
+   "gain": 0.86,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 26.9,
+   "confidence": 0.66,
+   "direction_confidence": 0.988,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": 0.52,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 9.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.9
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 26.9
+    }
+   ]
+  },
+  {
+   "start": 0.522,
+   "duration": 0.303,
+   "gain": 0.83,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 36.6,
+   "confidence": 0.729,
+   "direction_confidence": 0.998,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": 0.64,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 36.6
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 24.4
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.2
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.825,
+   "duration": 0.1825,
+   "gain": 0.742,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 25.2,
+   "confidence": 0.741,
+   "direction_confidence": 0.999,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": 0.94,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 25.2
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.6
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.022,
+   "duration": 0.3345,
+   "gain": 0.988,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 23.9,
+   "confidence": 0.696,
+   "direction_confidence": 1.0,
+   "source": 4,
+   "linked": false,
+   "earliest_peak_decision_s": 1.14,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.0
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 23.9
+    }
+   ]
+  },
+  {
+   "start": 1.342,
+   "duration": 0.1255,
+   "gain": 1.028,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 32.8,
+   "confidence": 0.71,
+   "direction_confidence": 1.0,
+   "source": 5,
+   "linked": false,
+   "earliest_peak_decision_s": 1.46,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 16.4
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 32.8
+    }
+   ]
+  },
+  {
+   "start": 1.472,
+   "duration": 0.28,
+   "gain": 0.928,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 37.0,
+   "confidence": 0.761,
+   "direction_confidence": 1.0,
+   "source": 6,
+   "linked": false,
+   "earliest_peak_decision_s": 1.59,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 37.0
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 24.7
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 12.3
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.752,
+   "duration": 0.15,
+   "gain": 0.965,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 28.9,
+   "confidence": 0.784,
+   "direction_confidence": 0.999,
+   "source": 7,
+   "linked": false,
+   "earliest_peak_decision_s": 1.87,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 28.9
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 14.5
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.902,
+   "duration": 0.285,
+   "gain": 1.301,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 35.9,
+   "confidence": 0.779,
+   "direction_confidence": 1.0,
+   "source": 8,
+   "linked": false,
+   "earliest_peak_decision_s": 2.02,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 12.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 23.9
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 35.9
+    }
+   ]
+  },
+  {
+   "start": 2.1825,
+   "duration": 0.1095,
+   "gain": 1.297,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 26.4,
+   "confidence": 0.657,
+   "direction_confidence": 0.952,
+   "source": 9,
+   "linked": false,
+   "earliest_peak_decision_s": 2.29,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 13.2
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 26.4
+    }
+   ]
+  },
+  {
+   "start": 2.292,
+   "duration": 0.188,
+   "gain": 1.0,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 35.8,
+   "confidence": 0.736,
+   "direction_confidence": 0.999,
+   "source": 10,
+   "linked": false,
+   "earliest_peak_decision_s": 2.41,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 35.8
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.9
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 2.482,
+   "duration": 0.292,
+   "gain": 1.246,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.3,
+   "confidence": 0.743,
+   "direction_confidence": 1.0,
+   "source": 11,
+   "linked": false,
+   "earliest_peak_decision_s": 2.6,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.6
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.7
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.3
+    }
+   ]
+  },
+  {
+   "start": 2.772,
+   "duration": 0.113,
+   "gain": 1.185,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 34.1,
+   "confidence": 0.702,
+   "direction_confidence": 0.973,
+   "source": 12,
+   "linked": false,
+   "earliest_peak_decision_s": 2.89,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 8.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.0
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 25.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 34.1
+    }
+   ]
+  },
+  {
+   "start": 2.902,
+   "duration": 0.315,
+   "gain": 0.99,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 42.7,
+   "confidence": 0.71,
+   "direction_confidence": 0.999,
+   "source": 13,
+   "linked": false,
+   "earliest_peak_decision_s": 3.02,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 42.7
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 32.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 21.4
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 10.7
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 3.2,
+   "duration": 0.14,
+   "gain": 0.845,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 34.5,
+   "confidence": 0.734,
+   "direction_confidence": 0.947,
+   "source": 14,
+   "linked": false,
+   "earliest_peak_decision_s": 3.31,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 34.5
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 25.9
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 8.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 3.372,
+   "duration": 0.32,
+   "gain": 1.071,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 34.2,
+   "confidence": 0.726,
+   "direction_confidence": 1.0,
+   "source": 15,
+   "linked": false,
+   "earliest_peak_decision_s": 3.49,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 8.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 25.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 34.2
+    }
+   ]
+  },
+  {
+   "start": 3.672,
+   "duration": 0.162,
+   "gain": 1.023,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.5,
+   "confidence": 0.643,
+   "direction_confidence": 0.941,
+   "source": 16,
+   "linked": false,
+   "earliest_peak_decision_s": 3.79,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.6
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.9
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.5
+    }
+   ]
+  },
+  {
+   "start": 3.822,
+   "duration": 0.278,
+   "gain": 0.949,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 35.3,
+   "confidence": 0.792,
+   "direction_confidence": 1.0,
+   "source": 17,
+   "linked": false,
+   "earliest_peak_decision_s": 3.94,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 35.3
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 23.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 11.8
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.112,
+   "duration": 0.1775,
+   "gain": 0.765,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 30.9,
+   "confidence": 0.766,
+   "direction_confidence": 0.999,
+   "source": 18,
+   "linked": false,
+   "earliest_peak_decision_s": 4.23,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 30.9
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 23.1
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.4
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 7.7
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.292,
+   "duration": 0.2425,
+   "gain": 1.169,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.1,
+   "confidence": 0.699,
+   "direction_confidence": 0.993,
+   "source": 19,
+   "linked": false,
+   "earliest_peak_decision_s": 4.41,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.1
+    }
+   ]
+  },
+  {
+   "start": 4.572,
+   "duration": 0.182,
+   "gain": 1.126,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 32.7,
+   "confidence": 0.705,
+   "direction_confidence": 0.999,
+   "source": 20,
+   "linked": false,
+   "earliest_peak_decision_s": 4.69,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 8.2
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 16.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 24.5
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 32.7
+    }
+   ]
+  },
+  {
+   "start": 4.702,
+   "duration": 0.1605,
+   "gain": 0.816,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 29.9,
+   "confidence": 0.729,
+   "direction_confidence": 1.0,
+   "source": 21,
+   "linked": false,
+   "earliest_peak_decision_s": 4.82,
+   "strings": [
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 29.9
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 15.0
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.882,
+   "duration": 0.25,
+   "gain": 0.935,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 21.9,
+   "confidence": 0.764,
+   "direction_confidence": 1.0,
+   "source": 22,
+   "linked": false,
+   "earliest_peak_decision_s": 5.0,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 11.0
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 21.9
+    }
+   ]
+  },
+  {
+   "start": 5.162,
+   "duration": 0.1695,
+   "gain": 0.985,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 31.6,
+   "confidence": 0.682,
+   "direction_confidence": 0.996,
+   "source": 23,
+   "linked": false,
+   "earliest_peak_decision_s": 5.28,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 7.9
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 15.8
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 23.7
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 31.6
+    }
+   ]
+  },
+  {
+   "start": 5.282,
+   "duration": 0.3005,
+   "gain": 1.007,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 36.2,
+   "confidence": 0.711,
+   "direction_confidence": 0.997,
+   "source": 24,
+   "linked": false,
+   "earliest_peak_decision_s": 5.4,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 36.2
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 27.2
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 18.1
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 9.1
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 5.602,
+   "duration": 0.195,
+   "gain": 0.831,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 27.9,
+   "confidence": 0.748,
+   "direction_confidence": 0.999,
+   "source": 25,
+   "linked": false,
+   "earliest_peak_decision_s": 5.72,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 27.9
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 14.0
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 5.782,
+   "duration": 0.3275,
+   "gain": 1.153,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 28.8,
+   "confidence": 0.746,
+   "direction_confidence": 0.987,
+   "source": 26,
+   "linked": false,
+   "earliest_peak_decision_s": 5.9,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 9.6
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 19.2
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 28.8
+    }
+   ]
+  },
+  {
+   "start": 6.105,
+   "duration": 0.127,
+   "gain": 1.191,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 25.9,
+   "confidence": 0.697,
+   "direction_confidence": 1.0,
+   "source": 27,
+   "linked": false,
+   "earliest_peak_decision_s": 6.22,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 8.6
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 17.3
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 25.9
+    }
+   ]
+  },
+  {
+   "start": 6.232,
+   "duration": 0.2955,
+   "gain": 1.015,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 32.5,
+   "confidence": 0.727,
+   "direction_confidence": 0.997,
+   "source": 28,
+   "linked": false,
+   "earliest_peak_decision_s": 6.35,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 32.5
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 21.7
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 10.8
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 6.5275,
+   "duration": 0.1475,
+   "gain": 0.877,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 29.1,
+   "confidence": 0.737,
+   "direction_confidence": 0.998,
+   "source": 29,
+   "linked": false,
+   "earliest_peak_decision_s": 6.64,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 29.1
+    },
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 19.4
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 9.7
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 6.682,
+   "duration": 0.295,
+   "gain": 1.174,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 32.0,
+   "confidence": 0.687,
+   "direction_confidence": 1.0,
+   "source": 30,
+   "linked": false,
+   "earliest_peak_decision_s": 6.8,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 10.7
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 21.3
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 32.0
+    }
+   ]
+  },
+  {
+   "start": 6.97,
+   "duration": 0.142,
+   "gain": 1.215,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 27.0,
+   "confidence": 0.692,
+   "direction_confidence": 0.897,
+   "source": 31,
+   "linked": false,
+   "earliest_peak_decision_s": 7.08,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 9.0
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 18.0
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 27.0
+    }
+   ]
+  },
+  {
+   "start": 7.112,
+   "duration": 0.148,
+   "gain": 0.856,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 26.7,
+   "confidence": 0.648,
+   "direction_confidence": 0.996,
+   "source": 32,
+   "linked": false,
+   "earliest_peak_decision_s": 7.23,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 45,
+     "fret": 5,
+     "offset_ms": 26.7
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 13.3
+    },
+    {
+     "string": 4,
+     "pitch": 54,
+     "fret": 4,
+     "offset_ms": 0.0
+    }
+   ]
+  }
+ ],
+ "answer": [
+  {
+   "start": 0.0,
+   "duration": 0.127,
+   "gain": 0.923,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 25.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 27,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 8.6
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 17.3
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 25.9
+    }
+   ]
+  },
+  {
+   "start": 0.127,
+   "duration": 0.2955,
+   "gain": 0.787,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 32.5,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 28,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 32.5
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 21.7
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 10.8
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.4225,
+   "duration": 0.1475,
+   "gain": 0.68,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 29.1,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 29,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 29.1
+    },
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 19.4
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 9.7
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.57,
+   "duration": 0.295,
+   "gain": 0.91,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 32.0,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 30,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 10.7
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 21.3
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 32.0
+    }
+   ]
+  },
+  {
+   "start": 0.865,
+   "duration": 0.1761,
+   "gain": 0.942,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 27.0,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 31,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 9.0
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 18.0
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 27.0
+    }
+   ]
+  },
+  {
+   "start": 1.0411,
+   "duration": 0.25,
+   "gain": 0.893,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 21.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 22,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 11.0
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 21.9
+    }
+   ]
+  },
+  {
+   "start": 1.2911,
+   "duration": 0.1695,
+   "gain": 0.941,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 31.6,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 23,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 7.9
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 15.8
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 23.7
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 31.6
+    }
+   ]
+  },
+  {
+   "start": 1.4606,
+   "duration": 0.3005,
+   "gain": 0.962,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 36.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 24,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 36.2
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 27.2
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 18.1
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 9.1
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.7611,
+   "duration": 0.1897,
+   "gain": 0.794,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 27.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 25,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 57,
+     "fret": 7,
+     "offset_ms": 27.9
+    },
+    {
+     "string": 3,
+     "pitch": 62,
+     "fret": 7,
+     "offset_ms": 14.0
+    },
+    {
+     "string": 2,
+     "pitch": 66,
+     "fret": 7,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.9508,
+   "duration": 0.1695,
+   "gain": 0.818,
+   "name": "D",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 31.6,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 23,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 7.9
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 15.8
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 23.7
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 31.6
+    }
+   ]
+  },
+  {
+   "start": 2.1203,
+   "duration": 0.2947,
+   "gain": 0.836,
+   "name": "D",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 36.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 24,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 45,
+     "fret": 0,
+     "offset_ms": 36.2
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 27.2
+    },
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 18.1
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 9.1
+    },
+    {
+     "string": 1,
+     "pitch": 66,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 2.415,
+   "duration": 0.32,
+   "gain": 0.896,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 34.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 15,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 8.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 25.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 34.2
+    }
+   ]
+  },
+  {
+   "start": 2.735,
+   "duration": 0.162,
+   "gain": 0.856,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.5,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 16,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.6
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.9
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.5
+    }
+   ]
+  },
+  {
+   "start": 2.897,
+   "duration": 0.278,
+   "gain": 0.794,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 35.3,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 17,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 35.3
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 23.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 11.8
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 3.175,
+   "duration": 0.1775,
+   "gain": 0.64,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 30.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 18,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 30.9
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 23.1
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.4
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 7.7
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 3.3525,
+   "duration": 0.3913,
+   "gain": 0.978,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.1,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 19,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.1
+    }
+   ]
+  },
+  {
+   "start": 3.7438,
+   "duration": 0.315,
+   "gain": 0.778,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 42.7,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 13,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 42.7
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 32.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 21.4
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 10.7
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.0588,
+   "duration": 0.14,
+   "gain": 0.664,
+   "name": "C",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 34.5,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 14,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 34.5
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 25.9
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 8.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.1988,
+   "duration": 0.32,
+   "gain": 0.842,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 34.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 15,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 8.5
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.1
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 25.6
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 34.2
+    }
+   ]
+  },
+  {
+   "start": 4.5188,
+   "duration": 0.2809,
+   "gain": 0.804,
+   "name": "C",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 30.5,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 16,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 48,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 7.6
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 15.3
+    },
+    {
+     "string": 2,
+     "pitch": 60,
+     "fret": 1,
+     "offset_ms": 22.9
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 30.5
+    }
+   ]
+  },
+  {
+   "start": 4.7997,
+   "duration": 0.1825,
+   "gain": 0.697,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 25.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 25.2
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.6
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 4.9822,
+   "duration": 0.3345,
+   "gain": 0.928,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 23.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 4,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.0
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 23.9
+    }
+   ]
+  },
+  {
+   "start": 5.3167,
+   "duration": 0.1255,
+   "gain": 0.966,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 32.8,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 5,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 16.4
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 32.8
+    }
+   ]
+  },
+  {
+   "start": 5.4422,
+   "duration": 0.2592,
+   "gain": 0.872,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 37.0,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 6,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 37.0
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 24.7
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 12.3
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 5.7014,
+   "duration": 0.317,
+   "gain": 1.034,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 43.6,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 8.7
+    },
+    {
+     "string": 4,
+     "pitch": 55,
+     "fret": 5,
+     "offset_ms": 17.5
+    },
+    {
+     "string": 3,
+     "pitch": 59,
+     "fret": 4,
+     "offset_ms": 26.2
+    },
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 34.9
+    },
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 43.6
+    }
+   ]
+  },
+  {
+   "start": 6.0184,
+   "duration": 0.12,
+   "gain": 0.834,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 26.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 1,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 9.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 17.9
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 26.9
+    }
+   ]
+  },
+  {
+   "start": 6.1384,
+   "duration": 0.303,
+   "gain": 0.804,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 36.6,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 2,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 43,
+     "fret": 3,
+     "offset_ms": 36.6
+    },
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 24.4
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.2
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 6.4414,
+   "duration": 0.1586,
+   "gain": 0.72,
+   "name": "G",
+   "action": "strum",
+   "direction": "up",
+   "spread_ms": 25.2,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 3,
+   "linked": true,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 50,
+     "fret": 0,
+     "offset_ms": 25.2
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.6
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 6.6,
+   "duration": 0.78,
+   "gain": 1.011,
+   "name": "G",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 23.9,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 4,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 50,
+     "fret": 5,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 12.0
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 23.9
+    }
+   ]
+  }
+ ],
+ "audio_routes": [
+  {
+   "source": 27,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 0
+  },
+  {
+   "source": 28,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 0
+  },
+  {
+   "source": 29,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 0
+  },
+  {
+   "source": 30,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 0
+  },
+  {
+   "source": 31,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 0
+  },
+  {
+   "source": 22,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 5
+  },
+  {
+   "source": 23,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 5
+  },
+  {
+   "source": 24,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 5
+  },
+  {
+   "source": 25,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 5
+  },
+  {
+   "source": 23,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 9
+  },
+  {
+   "source": 24,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 9
+  },
+  {
+   "source": 15,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 11
+  },
+  {
+   "source": 16,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 11
+  },
+  {
+   "source": 17,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 11
+  },
+  {
+   "source": 18,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 11
+  },
+  {
+   "source": 19,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 11
+  },
+  {
+   "source": 13,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 16
+  },
+  {
+   "source": 14,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 16
+  },
+  {
+   "source": 15,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 16
+  },
+  {
+   "source": 16,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 16
+  },
+  {
+   "source": 3,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 20
+  },
+  {
+   "source": 4,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 20
+  },
+  {
+   "source": 5,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 20
+  },
+  {
+   "source": 6,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 20
+  },
+  {
+   "source": 0,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 24
+  },
+  {
+   "source": 1,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 24
+  },
+  {
+   "source": 2,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 24
+  },
+  {
+   "source": 3,
+   "route": "continuous",
+   "semitones": 0,
+   "group_start": 24
+  },
+  {
+   "source": 4,
+   "route": "intact",
+   "semitones": 0
+  }
+ ],
+ "ms": {
+  "listen": 261.23,
+  "compose": 43.53,
+  "render": 32.06,
+  "total": 336.82
+ }
+}

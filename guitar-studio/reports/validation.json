@@ -1,0 +1,28 @@
+{
+  "scope": "Local verification. No microphone, listening study, or physical round-trip test.",
+  "preserved_original_sha256_count": 121,
+  "changed_original_count": 0,
+  "frozen_model_count": 6,
+  "total_parameters": 659966,
+  "reserved_recording_counts_identical": 114,
+  "examples": 11,
+  "source_routes_checked": 95,
+  "pedal_own_closest": 6,
+  "auto": {
+    "blocks": 5611,
+    "minimum_ms": 261.4,
+    "median_ms": 263.45,
+    "maximum_ms": 268.01
+  },
+  "manual": {
+    "blocks": 2161,
+    "after_gate_to_buffer_ms": [
+      79.85,
+      59.06,
+      167.99
+    ]
+  },
+  "rolling_equivalence": 22,
+  "tests": 25,
+  "ui": 9
+}

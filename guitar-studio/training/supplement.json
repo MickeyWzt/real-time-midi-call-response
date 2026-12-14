@@ -1,0 +1,1526 @@
+{
+ "egfx": [
+  "taohu/egfxset",
+  "6b50483af117fb0f6066e9a844beb0705123674c"
+ ],
+ "techs": [
+  "ryangowe/guitar-chord-mix",
+  "4448053ced18e67a9f66bfab47ac2de3cc0b4521"
+ ],
+ "acoustic": [
+  "rodriler/isolated-guitar-chords",
+  "07371b25b9cdd830638c4ffd5ed8b8a150d7f696"
+ ],
+ "files": [
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_1_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/1-0.wav",
+   "bytes": 722976,
+   "sha256": "84d809280d35b145ed90d19badc9ee1cb5f36b051024f4d5182b73c1995999d9",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_1_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/1-12.wav",
+   "bytes": 722976,
+   "sha256": "4a826bb474800be8cce39c681e8fcce509eb892443969b9e2447f0d5a0c18dda",
+   "note": 76,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_1_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/1-5.wav",
+   "bytes": 722976,
+   "sha256": "9a96311cdf51754b464a6399fe540b58ab9b3ed0bb3e68af06f803050ced49dc",
+   "note": 69,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_2_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/2-0.wav",
+   "bytes": 722976,
+   "sha256": "66557c449b051f210df0efc96d6af426116246dbece1f2cb9ad07ff0d2e2b4f0",
+   "note": 59,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_2_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/2-12.wav",
+   "bytes": 722976,
+   "sha256": "e3f0ca85110a46319b7c39d4c47006e0378e8941ccc2d0442a4c7963362a8113",
+   "note": 71,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_2_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/2-5.wav",
+   "bytes": 722976,
+   "sha256": "b842cd09eea2569ffdc2598b5a64a7e055fcd50cf8feba4b17a3a86b7829d1a4",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_3_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/3-0.wav",
+   "bytes": 722976,
+   "sha256": "b6343afee49d90b6bcf417f5a2d7b8507ee220769ffb9f2539231ab12b944541",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_3_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/3-12.wav",
+   "bytes": 722974,
+   "sha256": "e13a64e698af64b52f25af3a43d4df53edf9330262b7c46e26c141dc1fc0a21c",
+   "note": 67,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_3_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/3-5.wav",
+   "bytes": 722976,
+   "sha256": "323891911190613c98391ff137a6c08109c2ba706c970fe6e1db7d7088be31ae",
+   "note": 60,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_4_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/4-0.wav",
+   "bytes": 722976,
+   "sha256": "c32cecc55b44dfb3b2f47193d74551c792beaaab6aed1ca87e3cc453072eb6bd",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_4_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/4-12.wav",
+   "bytes": 722974,
+   "sha256": "382a579e10085ba6040ace6abdf9d0d6ba31f01bff57d9372868613b2130fe94",
+   "note": 62,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_4_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/4-5.wav",
+   "bytes": 722976,
+   "sha256": "60b2e8a11ed3424e63402a7c6b9d0d860902759c077e62c67de3a67b2cdb25dc",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_5_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/5-0.wav",
+   "bytes": 722976,
+   "sha256": "d466d58bebb362890e7d1af7442a413af182e184375d3b294380aa834e08d5cc",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_5_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/5-12.wav",
+   "bytes": 722974,
+   "sha256": "78fdb92478b25911d42fd58539162d286e9fc92bdb547a724440b1a4d98ba98b",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_5_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/5-5.wav",
+   "bytes": 722976,
+   "sha256": "52af0d2c85242ef869dc50eeceedb25158bad5a9c140b959670ded5a6d434896",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_6_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/6-0.wav",
+   "bytes": 722976,
+   "sha256": "0256fd3c55c577970a4c2a06d760cf5798591adecffaa5e790addc38d1f0378e",
+   "note": 40,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_6_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/6-12.wav",
+   "bytes": 722976,
+   "sha256": "22243191936d1549f37448d269444fc9855731f7bff3b01f6ef7e175ce9c5ad5",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Bridge_6_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge/6-5.wav",
+   "bytes": 722976,
+   "sha256": "016167c653c9785156ef701d31005bbf02da56ec4eb044d9677cd88e87f94216",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_1_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/1-0.wav",
+   "bytes": 723002,
+   "sha256": "e1ec67ea6be7598e55f05c9674aa6195260a0760745aef6be9816a4d6a8252ab",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_1_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/1-12.wav",
+   "bytes": 723906,
+   "sha256": "a0c9de1ba284da6cffa6b99240726ca4554ccf503ccc0e47dfcdca6642f838f7",
+   "note": 76,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_1_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/1-5.wav",
+   "bytes": 723778,
+   "sha256": "0b13457e0a96c6193d7bd75aedb239b6f3df0e56e7f30340c835c839e0c41714",
+   "note": 69,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_2_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/2-0.wav",
+   "bytes": 723100,
+   "sha256": "54045b40f016f2c75ab287bdbd5b160ac12f62454e9f4174695e11b04f0c9402",
+   "note": 59,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_2_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/2-12.wav",
+   "bytes": 723762,
+   "sha256": "16da80e67508c7ec57c11c3fa1b3dd312a1c4cfbdcba6845e92ed83f04f97515",
+   "note": 71,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_2_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/2-5.wav",
+   "bytes": 723760,
+   "sha256": "7513d17d308c1b1680115d3b2132221a1a4355bb4a996b9ae18ac0fcccf551e5",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_3_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/3-0.wav",
+   "bytes": 723256,
+   "sha256": "5b3570772317432eeb1dbcfbec89a7a86e3a5a2a21c1dd72bc19169265b4869e",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_3_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/3-12.wav",
+   "bytes": 724024,
+   "sha256": "0e825f222727d019b08e47b66733eb232f38277899e63c0608435469bf28e342",
+   "note": 67,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_3_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/3-5.wav",
+   "bytes": 723788,
+   "sha256": "80f9839c724aa8de2f7c5b868d918883cb24184ecad150a01f61479e46b80898",
+   "note": 60,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_4_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/4-0.wav",
+   "bytes": 724062,
+   "sha256": "2d7d7a6433de98b4a7ac51cda1f330894297b66f5385260f9b29153aae6bc9ad",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_4_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/4-12.wav",
+   "bytes": 723832,
+   "sha256": "74ed03306731d161b9d820daa31347f3d32af564eaca9859d97fdd1018e6ac1c",
+   "note": 62,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_4_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/4-5.wav",
+   "bytes": 723916,
+   "sha256": "46eb80237ee2885e1e74b8be7a8e4dccc65f2b6b7040455897c9be4de2ea895f",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_5_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/5-0.wav",
+   "bytes": 723012,
+   "sha256": "872f2d6edd585f44819f68a3774e83ac1f57fe5582d82983ad9c0252c5e14477",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_5_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/5-12.wav",
+   "bytes": 722974,
+   "sha256": "ba72a6fb83d294aae124953548c70f1eaf25a2e1616202fbd50692a15a953003",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_5_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/5-5.wav",
+   "bytes": 722976,
+   "sha256": "f2f37cafd4fa541036529478276b810c0491ecc84a27439e10a1b1d323648d43",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_6_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/6-0.wav",
+   "bytes": 723056,
+   "sha256": "dc7a741b502ef16788a07a56372950b5172fe8adae9812c3ba1189dcb39c1e17",
+   "note": 40,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_6_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/6-12.wav",
+   "bytes": 722974,
+   "sha256": "8c240648318db2975d87e5de5d59e1e0ede8fd1382d4d64993c75b96aeb1cfe2",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Middle_6_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle/6-5.wav",
+   "bytes": 722976,
+   "sha256": "ff99ae8ca93bf161d75197482f421d0f3652bc4a4184bc1a119bac2e2db36258",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_1_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/1-0.wav",
+   "bytes": 712352,
+   "sha256": "a335e27596c7734de4c9b20a694426a6d0777434b5af8156608cdc904f09882b",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_1_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/1-12.wav",
+   "bytes": 722976,
+   "sha256": "1844e06f685724e1f801d25f63497ef2f36910762c15384a3ae4cc4e28cb29cb",
+   "note": 76,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_1_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/1-5.wav",
+   "bytes": 722976,
+   "sha256": "38714ba8ad1f19c008e580e84edc591f7200ada42453166a1141b9ee18154f37",
+   "note": 69,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_2_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/2-0.wav",
+   "bytes": 722976,
+   "sha256": "7229319c64f07f00b12cad9f1ec13a791eb06b4d02d13313ceaf3f3dbbea799c",
+   "note": 59,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_2_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/2-12.wav",
+   "bytes": 722976,
+   "sha256": "bca9e635701e10c979ad1aa77edf5b2a73f44a603ea7c29969fd55b48c5532eb",
+   "note": 71,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_2_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/2-5.wav",
+   "bytes": 722976,
+   "sha256": "e8da16df275224a03eed410f513c355d2f87cfa77ba72ba1554d1efde94653cb",
+   "note": 64,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_3_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/3-0.wav",
+   "bytes": 722976,
+   "sha256": "f1b806a6ef493a7aa71b8abd7a849ebc4d9905b5d952d1cf8384fdc7757c02e0",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_3_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/3-12.wav",
+   "bytes": 722976,
+   "sha256": "f4cb07f01da13b956a0e76d225c5ba3cfb7a544a581d792d612274166b8d7878",
+   "note": 67,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_3_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/3-5.wav",
+   "bytes": 722976,
+   "sha256": "254cb6e62891680f9764856d4c7005d78612e53ea435ba954c35e3aeffb0a866",
+   "note": 60,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_4_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/4-0.wav",
+   "bytes": 722976,
+   "sha256": "a59bc347444afb6142070a74d17366c78165bae3640cd009dd0d9ba5e7af81c7",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_4_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/4-12.wav",
+   "bytes": 722976,
+   "sha256": "47a0338fa6a6ac39685c67b7f7e60f856d40750468a89a6cdb8a1baf128c4e95",
+   "note": 62,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_4_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/4-5.wav",
+   "bytes": 722976,
+   "sha256": "77f6d235662f235ba98fe878253ac1a6cdf7ec7a27f5983ae6be41f44a1a5ecc",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_5_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/5-0.wav",
+   "bytes": 722976,
+   "sha256": "3b9581b2ea4ed89fe179777e2c803addfef04875e2b732309c6bc7a54dd5b2ef",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_5_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/5-12.wav",
+   "bytes": 722976,
+   "sha256": "cc71cbf5afd4a9f9cdf29326e2db38ee02c586ec4c7523c20a795504bdb42ba8",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_5_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/5-5.wav",
+   "bytes": 722976,
+   "sha256": "4dd491e1f2aab84d0fb6f13e49a42dee5c6ceddffa1e117391d250500e3dfb01",
+   "note": 50,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_6_0.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/6-0.wav",
+   "bytes": 722976,
+   "sha256": "2095218bc4941b8e4a3ec5682876c4cefdd307402a3e5fabe41008a72e630810",
+   "note": 40,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_6_12.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/6-12.wav",
+   "bytes": 722976,
+   "sha256": "66202524fa3f5ac09be47b64bca3ef2a2d1be5c009bf5dedcf6509279f14f4b7",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-clean/Neck_6_5.wav",
+   "kind": "egfx",
+   "source": "Clean/Neck/6-5.wav",
+   "bytes": 722976,
+   "sha256": "f6872ce7a1462d02017e8cea47def83a00bbb645c0030421883b2f20a9fba482",
+   "note": 45,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_1_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/1-15.wav",
+   "bytes": 722976,
+   "sha256": "e2e0db816c97d576691c09834721b8abaed9d83492b98995f394607728eebd94",
+   "note": 79,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_1_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/1-2.wav",
+   "bytes": 722976,
+   "sha256": "ad3e946ec0482e6c6bceec260f0bed64ce052b3a89a349347e4b02d7a166b211",
+   "note": 66,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_1_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/1-7.wav",
+   "bytes": 722976,
+   "sha256": "8b4eb1e5e972e9ea320cf61d8a44faf5925bcca6534b0f28fd6cfd62482a150a",
+   "note": 71,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_2_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/2-15.wav",
+   "bytes": 722976,
+   "sha256": "6efe0a1bd07cc0ae3d2406c78749a13f4ca1b90892fd8a26bd08efb3e8bbb9c1",
+   "note": 74,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_2_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/2-2.wav",
+   "bytes": 722976,
+   "sha256": "1b747ca82d2c96ff8aac3ad10d220bd3774d6f5f7933bb912c63628601d5e2e7",
+   "note": 61,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_2_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/2-7.wav",
+   "bytes": 722976,
+   "sha256": "b2a0a028574c615e90210593238879cb461f32dff632f93fbf77c109c6917d2b",
+   "note": 66,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_3_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/3-15.wav",
+   "bytes": 722976,
+   "sha256": "d508c22adafdcaf13820ee4b09a7e100dd2d8948ae5c76f2ae14dc9fc1b85cc1",
+   "note": 70,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_3_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/3-2.wav",
+   "bytes": 722976,
+   "sha256": "88b4d82dcc5a070ff1df624d95c9d23044bd7a8f61fa50f78ae26ba2e7066502",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_3_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/3-7.wav",
+   "bytes": 722976,
+   "sha256": "a8de99e989a0b4ca6a3e2170aa79442e819a497801a8fa0e9b20dc3c7224fd5f",
+   "note": 62,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_4_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/4-15.wav",
+   "bytes": 722976,
+   "sha256": "8ecb13d6c9015aa927c01449e0ade8786132a11d7ee487748da3a366b1aec939",
+   "note": 65,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_4_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/4-2.wav",
+   "bytes": 722976,
+   "sha256": "8f2c90095790f7f54c66f427330f50b9aa1a5b29a7a0b7a61ff8754cc24ae370",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_4_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/4-7.wav",
+   "bytes": 722976,
+   "sha256": "8d1e70bf5ed1d8ffe52269685f8bd1c3f7ea4c61ee73b4aa0a5d282e3a40d626",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_5_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/5-15.wav",
+   "bytes": 722976,
+   "sha256": "7f3a303f726a75add85db86be5eac9f0526fe0e0bbf52f0acd458b5e03ac530c",
+   "note": 60,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_5_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/5-2.wav",
+   "bytes": 722976,
+   "sha256": "c00e871814fdf8bcda3c5844652c81ae3952788047908037e961a752b5b96a71",
+   "note": 47,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_5_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/5-7.wav",
+   "bytes": 722976,
+   "sha256": "0abe7fd6611cb0cd1a602bbd36b0de3f1800bff2181b89ab34a33c62ff829e01",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_6_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/6-15.wav",
+   "bytes": 722976,
+   "sha256": "020b9cdf4a483024c4bbca8df90d0dc5dcd7e1ac3038a185408de026da46301a",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_6_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/6-2.wav",
+   "bytes": 722976,
+   "sha256": "5ab89b7800e7641bc58f144b4ab97fe4655219a12b4e6c9b36f3981338ef515c",
+   "note": 42,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Bridge-Middle_6_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Bridge-Middle/6-7.wav",
+   "bytes": 722976,
+   "sha256": "6600c24bc093be78a0373fe065f29688e8d259733ba52a6a21ccd468b5206a53",
+   "note": 47,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_1_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/1-15.wav",
+   "bytes": 722976,
+   "sha256": "423034d64cb295415071d1d887bf4546af16e8c6f5b22cd163778c68bc6b94db",
+   "note": 79,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_1_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/1-2.wav",
+   "bytes": 722976,
+   "sha256": "ee3593f74c52e11058bb49b9b9d4bb174cd36e871924038e11d32e727f3975e7",
+   "note": 66,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_1_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/1-7.wav",
+   "bytes": 722976,
+   "sha256": "1df4edb733d484c8610d4cc57fcdb4c2e03ed438af7c99727104cdf05531ffbf",
+   "note": 71,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_2_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/2-15.wav",
+   "bytes": 722976,
+   "sha256": "f99fa0479025d865aaa63578d19d65f669f72df6e8be1697a602291785f735a7",
+   "note": 74,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_2_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/2-2.wav",
+   "bytes": 722976,
+   "sha256": "9af08ccaa148cf400d72d213f0a0e38f2ed8e168d38b6506aa645994246e23ac",
+   "note": 61,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_2_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/2-7.wav",
+   "bytes": 722976,
+   "sha256": "a5107f1bea79d4108128e120897df0564e15ef85560bbcd7dfae02e6107a4fdd",
+   "note": 66,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_3_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/3-15.wav",
+   "bytes": 722976,
+   "sha256": "493dfc54e6d68cae3c8f39e20821da1e061507289459642b56d03381f89c35b1",
+   "note": 70,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_3_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/3-2.wav",
+   "bytes": 722976,
+   "sha256": "6e01869851da6ed7ffc9cc140cc3d4cc784cc9af4045836635931fc659b20851",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_3_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/3-7.wav",
+   "bytes": 722976,
+   "sha256": "cd68e5cb2acce2ff258adb2528175a073b1a113181bbd0999d9425d444be0876",
+   "note": 62,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_4_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/4-15.wav",
+   "bytes": 722976,
+   "sha256": "36396706bc6f223ba981f4663a152f73a5a8c85f7895669836802c179e81ad2f",
+   "note": 65,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_4_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/4-2.wav",
+   "bytes": 722976,
+   "sha256": "e1f4a101c7a0a8b5f64a1dba2761bb1fd0245fd7606d27b4750ff7db99acc8aa",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_4_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/4-7.wav",
+   "bytes": 722976,
+   "sha256": "626d9d70f3595af25280aa64fb941754836bf669669522098db5853a9334c15b",
+   "note": 57,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_5_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/5-15.wav",
+   "bytes": 722976,
+   "sha256": "b324003ca9ee5c1a92c5fbbc9799e484814e3ac1cbdfb231a9083e9db6b24faf",
+   "note": 60,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_5_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/5-2.wav",
+   "bytes": 722976,
+   "sha256": "1c641d0e3fc80b6195a995c42db09a024fd5ec0ffb364e5b933dc49a7a13e193",
+   "note": 47,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_5_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/5-7.wav",
+   "bytes": 722976,
+   "sha256": "a1a3d38491f77db345a1692b82e7fe944e159cd0ef5800b5e156f3ab46746bbc",
+   "note": 52,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_6_15.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/6-15.wav",
+   "bytes": 722976,
+   "sha256": "0fa15d6af97eecacbf159d42ebcf890591d26cd9132d45df209cc1af00219515",
+   "note": 55,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_6_2.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/6-2.wav",
+   "bytes": 722976,
+   "sha256": "8e0f89cd2fc40fb2bca9ac1dd6af1442ab6a4b338c539c637b2a8340b59c6d3c",
+   "note": 42,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/egfx-check/Middle-Neck_6_7.wav",
+   "kind": "egfx",
+   "source": "Clean/Middle-Neck/6-7.wav",
+   "bytes": 722976,
+   "sha256": "92150ffb97c95ac8fdf2b94f4d7b64278a77fe4223314aeeb0df9ffcb142d771",
+   "note": 47,
+   "rate": 48000
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_A.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_A.jams",
+   "bytes": 48196,
+   "sha256": "1d106080f7eaa7e53f3b5303c1ea82bdc680479d57cc15a0674551f2a197f426"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_A.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_A.wav",
+   "bytes": 7056044,
+   "sha256": "4b18bb3e8999aa1153ee8a9993f66a27ccea93a94375c2cad7cd9da8f952dae6"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Ab.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Ab.jams",
+   "bytes": 48077,
+   "sha256": "4647420dc987275f6f0da5ab6f4044815ea213bc29dd062e1576a2d70be664bc"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Ab.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Ab.wav",
+   "bytes": 7056044,
+   "sha256": "41e64c562746476e67522f18de2df7bc0d2d3bad59f573cd0e6c6e8a7ca7b699"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_B.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_B.jams",
+   "bytes": 47557,
+   "sha256": "84135e3491af8bce4d41a9d770822508aad2dca11dbc812522c58c42e7c87191"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_B.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_B.wav",
+   "bytes": 7056044,
+   "sha256": "8d085d4cff1eb1e68484019be5375f6de850667c488e04c4a82d9c82d5d3ffc5"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Bb.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Bb.jams",
+   "bytes": 48786,
+   "sha256": "95fa532ab317b0788e94345163f9d827724ea32058efca32b0d98a44c7e36394"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Bb.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Bb.wav",
+   "bytes": 7056044,
+   "sha256": "f34fd7ae9323963c5cb9910bbfef3e9c2ec86c9e1055c32be91cfb61228e14f6"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_C.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_C.jams",
+   "bytes": 48846,
+   "sha256": "0b0896cbeecb58217f2703ced3111dbf934512c5ff2d9638920a01d786242103"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_C.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_C.wav",
+   "bytes": 7056044,
+   "sha256": "f62f265d0aaacd1ff8145034cd02ed2318bc0afff56e451e8940006ddc3e233e"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_D.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_D.jams",
+   "bytes": 50050,
+   "sha256": "a42475fa48947424e5a50e4ed8c07f71b5ece2a3d1ff793f5c98fa3a98474cb2"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_D.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_D.wav",
+   "bytes": 7056044,
+   "sha256": "ca507990f3fc63a730e15007308a200b5c60cb8f7d1edf7a1f6e9c22704bf349"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Db.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Db.jams",
+   "bytes": 48214,
+   "sha256": "e6e86a2767feffb79edf9881c872d936b8deeb4f38fe607f8749ff501c96b97f"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Db.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Db.wav",
+   "bytes": 7056044,
+   "sha256": "f8af577203a0ddf3f7c16f86eacd20f26e011055b877b015a1dc3561c0b6550d"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_E.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_E.jams",
+   "bytes": 49524,
+   "sha256": "76d8ec91ec509191a1418d0c17bae2d4475a45176d846a71b088b63f271b2dca"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_E.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_E.wav",
+   "bytes": 7056044,
+   "sha256": "17f29b5f67d81f4a4486bb894f5f3e2b103de425408aa92a0b1dbe306fc911f2"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Eb.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Eb.jams",
+   "bytes": 49666,
+   "sha256": "f0f4e4bcc7fe309800fc7b513004161128016ae9643886dfb597e554047822bb"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Eb.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Eb.wav",
+   "bytes": 7056044,
+   "sha256": "7df7a9858a6bee55ec929329c00e1a4fd08f623d5673b5bb1249c9637aa46793"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_F.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_F.jams",
+   "bytes": 48427,
+   "sha256": "3a29448a8b307d2343908833ff93b77d71076a19862cc91707c587fb60451e64"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_F.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_F.wav",
+   "bytes": 7056044,
+   "sha256": "3278ccead904d02ed29bf8515f15801a36789ae084e07bcc75f4f1d64b58ba36"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_G.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_G.jams",
+   "bytes": 48298,
+   "sha256": "9f3ec4470f21cacae36e0f2e99ac252d0fdf4c6cd2dade6adca67874e7edb24f"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_G.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_G.wav",
+   "bytes": 7056044,
+   "sha256": "983cc03a616e382fb9e1b72943bcae75e15f00b782494875fb6b641b21866ac0"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Gb.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Gb.jams",
+   "bytes": 49498,
+   "sha256": "89344d5fa6531977c6a81f989f9911cbc6155eba2d3175b54a6d5e8cbf55a9cf"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_scales_Gb.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_scales_Gb.wav",
+   "bytes": 7056044,
+   "sha256": "7688e8468e13cc417f14fd5c2120377e64e6e586a2b92c5263d1cd7d56a11b07"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_singlenotes_allsinglenotes.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_singlenotes_allsinglenotes.jams",
+   "bytes": 24333,
+   "sha256": "a0cf9a580cdf38dc23336037a28373fc4d628f5224c7c77df42ef685b0032c61"
+  },
+  {
+   "path": "guitar-validation/guitar-techs/P1_singlenotes_allsinglenotes.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_singlenotes_allsinglenotes.wav",
+   "bytes": 24343244,
+   "sha256": "539c0e7faabc8ac93c2f00cbe18a8e6b1a6edf00c5521b641feff2ee974236d2"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set1_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set1_maj.jams",
+   "bytes": 22749,
+   "sha256": "335e701a321e175b51b3a7dfa4716d359bb9135726d1e32c7109bcf7b467bed9"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set1_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set1_maj.wav",
+   "bytes": 6703244,
+   "sha256": "97675de66f1a5e18140f59ccec35abedc517769764e2a0140254ec57bcb346a8"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set2_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set2_min.jams",
+   "bytes": 21845,
+   "sha256": "97958ffacaf82952c33ba1ab49b269b5bbf98e469d4c99b4722e94ab91ba2a04"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set2_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set2_min.wav",
+   "bytes": 6703244,
+   "sha256": "1c5192f3ac9c9c15eaaefe7dd5e2d0a3d18ad513922e22a1e5b70da6a798ba22"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set3_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set3_min.jams",
+   "bytes": 22443,
+   "sha256": "f7f98b3573137513ee1151fd003986e0bee1ca087d657d065fc74eaab85f32f8"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set3_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set3_min.wav",
+   "bytes": 6703244,
+   "sha256": "2b0e7b60a27f6e2a36ad206370e72e09547128bed7aeccc32c63c1859c0af79d"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set4_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set4_maj.jams",
+   "bytes": 23528,
+   "sha256": "cb0792211eb32a5579eeb403048307efbdd39e4f21a26f561e6832c00b6fc19d"
+  },
+  {
+   "path": "guitar-strum/P1_chords_Set4_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set4_maj.wav",
+   "bytes": 6703244,
+   "sha256": "8d6fcb52a37479d334207852b08a4e8301e9bdc89c6058a7aad99a68b57f49a5"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set1_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set1_maj.jams",
+   "bytes": 20611,
+   "sha256": "7d5449268841d4e6016d39e5548c497cc5c602a16deb4fa3f3d6c35efd53d59b"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set1_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set1_maj.wav",
+   "bytes": 6835544,
+   "sha256": "1686dd83f0e3880a60192895f342ec92b257feb5216709bae53c4edb443327f6"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set2_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set2_min.jams",
+   "bytes": 20509,
+   "sha256": "f8b03f8d34530a7bff578ceda7e23aa6b4f4c41b32ef6e376f1417bb4d871128"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set2_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set2_min.wav",
+   "bytes": 6835544,
+   "sha256": "74f0b5acb06dc0ffd59603cd383d264cc5c77608bcd7a69367d56205295e790f"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set3_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set3_min.jams",
+   "bytes": 20826,
+   "sha256": "0aba025aef76ab88c1a362e9ec7d05badee651a27cd3183fe19bb83d1b668e98"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set3_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set3_min.wav",
+   "bytes": 6835544,
+   "sha256": "a3871977536481953679f6706eda7097eae7678fef0310869ac5eaa7757565a4"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set4_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set4_maj.jams",
+   "bytes": 20711,
+   "sha256": "b09ce2947653f01fcd45be000f76b6ce97bdb1a925edacb5af8845a57bfc0a6f"
+  },
+  {
+   "path": "guitar-strum/P2_chords_Set4_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set4_maj.wav",
+   "bytes": 6835544,
+   "sha256": "8ec82f974209575457bc4b8f88fe84257f2378cda7899c398b93bb27de3f3ea2"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set1_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set1_min.jams",
+   "bytes": 23351,
+   "sha256": "1285c3e1788fd6a3f831acdcfd284260cbbc092d44a18a684dbf344a11cc3ace"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set1_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set1_min.wav",
+   "bytes": 6703244,
+   "sha256": "e53fe731a7752f3a326a0a8655b06b075db740b372e405e311d19b0bcab250f3"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set2_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set2_maj.jams",
+   "bytes": 23863,
+   "sha256": "5d34eea451a34b4a115bb449fed1c48076807188cbb4fc26acea647e9782ed7b"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set2_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set2_maj.wav",
+   "bytes": 6703244,
+   "sha256": "923539d64a8b8a38222fe77b7f111ba7accee44584c8d4c6be06a2469aca1bfb"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set3_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set3_maj.jams",
+   "bytes": 22861,
+   "sha256": "4efb20eb5be40a5f08ebf009dcba76d2913a230a15d8e465c622f40e6cb89d48"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set3_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set3_maj.wav",
+   "bytes": 6703244,
+   "sha256": "04e60f72914fe59cab4a7d83c5954088bddd24813425eef63229a939a57eff09"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set4_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set4_min.jams",
+   "bytes": 21880,
+   "sha256": "8cc89f68540d4e7e9942c7b9454789702bc787edad98c9a0ca0f7c59e5fd7e26"
+  },
+  {
+   "path": "guitar-strum/holdout/P1_chords_Set4_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P1_chords_Set4_min.wav",
+   "bytes": 6703244,
+   "sha256": "48e7d3e4165e0e21975f0eba81afe5d9d58ad069bb21f861d30d408256694e22"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set1_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set1_min.jams",
+   "bytes": 20648,
+   "sha256": "f79ac2f8d555f516e3802989549099eade9f646706d6397af828e31186a55398"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set1_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set1_min.wav",
+   "bytes": 6835544,
+   "sha256": "ba62f0f0d928385497525d37b98c1dd15a381ccb94b1f6799379920db495661a"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set2_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set2_maj.jams",
+   "bytes": 20515,
+   "sha256": "31fc9084f601777021e1adf434f107977867faf972457e328f6a9b06a5ae6a2f"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set2_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set2_maj.wav",
+   "bytes": 6835544,
+   "sha256": "649752e86780d62eaac5309d26546ec79604a799f27893a170904ef67115dcc7"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set3_maj.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set3_maj.jams",
+   "bytes": 21222,
+   "sha256": "e1e9d35c7da3cea270db898d5ac5d47b21a8edf6081df2543b86d8caa8087144"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set3_maj.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set3_maj.wav",
+   "bytes": 6835544,
+   "sha256": "c6986c11f37100225a3b923f87f23e68d4091900c616c63e5459b11042c0b32e"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set4_min.jams",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set4_min.jams",
+   "bytes": 20565,
+   "sha256": "017ccc4bea218c519ee06edbe53899eb3da391a60736888123bfd598fc382c6a"
+  },
+  {
+   "path": "guitar-strum/holdout/P2_chords_Set4_min.wav",
+   "kind": "techs",
+   "source": "clips/guitar-techs/P2_chords_Set4_min.wav",
+   "bytes": 6835544,
+   "sha256": "2a4c8bbb09f72a8afc098a16132d2c84236892bda23afb1bd207bee34c7f6bc5"
+  },
+  {
+   "path": "guitar-strum/A#_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/A#/A#_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 500356,
+   "sha256": "54333d7a4b1d31dc631bd392ab1ae716ffb93671b5c2cf4b9a7bb22e06fa8d6f"
+  },
+  {
+   "path": "guitar-strum/A#m_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/A#m/A#m_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 512676,
+   "sha256": "5e710b9a9a5a2ee418763cb78b9dd3d219e408ac0caa8b3eda51df321e2da4e8"
+  },
+  {
+   "path": "guitar-strum/A_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/A/A_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 496836,
+   "sha256": "0d0e2f30a44ba72f3ec912aee3cbb1c48299ea57aae9a73c96cf94fa0ae87bc3"
+  },
+  {
+   "path": "guitar-strum/A_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/A/A_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 551396,
+   "sha256": "cef6d06c53efbcd2c291578684fd09a82c56338f3dc0f29dec6edb57e7ef4779"
+  },
+  {
+   "path": "guitar-strum/A_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/A/A_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 514436,
+   "sha256": "c9db1a3b7fe40370044b9ecf338a9948e159473dfd0f2cf3a4cb1b9d9a4a2c3e"
+  },
+  {
+   "path": "guitar-strum/Am_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 523236,
+   "sha256": "fc98327e06363f8bbea338dc5d22bf7a3a5353326742f7610a60f65a0bdadb06"
+  },
+  {
+   "path": "guitar-strum/Am_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 503876,
+   "sha256": "cf192a51bb47f66379fdffb8f1c34940449df9dad3846e4f220c9b95b9426c09"
+  },
+  {
+   "path": "guitar-strum/Am_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Am/Am_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 509156,
+   "sha256": "cf23217c76a6e3ffd8ad5b80f0ffa1335592409ee49cf28e248b9ac580bcdf05"
+  },
+  {
+   "path": "guitar-strum/B_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/B/B_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 510916,
+   "sha256": "9234f19a3642f08a19259c3b946dc8be8659011a241f3220b62b175059be729f"
+  },
+  {
+   "path": "guitar-strum/Bm_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Bm/Bm_acoustic_guitar_fender_fa_series_1.wav",
+   "bytes": 489796,
+   "sha256": "586dd07f9719f1797276ed4f5246e30fa89c674e750582aed7af0f6406286528"
+  },
+  {
+   "path": "guitar-strum/C#_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/C#/C#_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 486276,
+   "sha256": "d7326c263764173f4e863bb332f84685883690cd5c6c72ad3ad1d985a55fa176"
+  },
+  {
+   "path": "guitar-strum/C#m_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/C#m/C#m_acoustic_guitar_fende r_fa_series_test_1.wav",
+   "bytes": 496836,
+   "sha256": "dd80c8fd28a689f14c2a2c1f233b02ee02f80cd1247431b42a89550e521b2dc8"
+  },
+  {
+   "path": "guitar-strum/C_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/C/C_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 540836,
+   "sha256": "83f5e9c2c840bcda06353c8dfeb1bf2a5a61c038461668daaea48a1bab65e3b5"
+  },
+  {
+   "path": "guitar-strum/C_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/C/C_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 561956,
+   "sha256": "fa1b4fefd2b72ff99794a0d26eb520d6b81fe72be382dcec6c06da0ceae17ae8"
+  },
+  {
+   "path": "guitar-strum/C_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/C/C_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 547876,
+   "sha256": "2c3b6ac13131775e2eb5f5af61dbef26f3b7cb3de82c3ed2c6adb0788e0f48a4"
+  },
+  {
+   "path": "guitar-strum/Cm_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_1.wav",
+   "bytes": 503876,
+   "sha256": "082097a08628ef3a4398e27e616631e5b132635a3758dbda6b6ef1a4d329e931"
+  },
+  {
+   "path": "guitar-strum/D#_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/D#/D#_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 510916,
+   "sha256": "37213e5914386353986edbf35e19738181bbc6b42cd69f5e16f3f5d3afd01703"
+  },
+  {
+   "path": "guitar-strum/D#m_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 530276,
+   "sha256": "658ef6be642d5504b42f9f63cd88c30c766199b39b0ed15ffcf68a39dade9359"
+  },
+  {
+   "path": "guitar-strum/D_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/D/D_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 502116,
+   "sha256": "ede24bb843d4772d8344d9d6367083716fe78a1e805fbdaa6489654f7ddcfb10"
+  },
+  {
+   "path": "guitar-strum/D_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/D/D_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 507396,
+   "sha256": "bc1cfdc4c6a8e2efffffd03709f83f12b3ebfa170eb7e96e10f51d61e8180561"
+  },
+  {
+   "path": "guitar-strum/D_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/D/D_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 514436,
+   "sha256": "f3d3d757b51cd3089d5367afeb13c29c3b49474c95426b17e6b2609065015541"
+  },
+  {
+   "path": "guitar-strum/Dm_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Dm/Dm_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 503876,
+   "sha256": "44864b7bdb71cc8db28924f90607770228e5bf83c8cb87710e09c52e044faecc"
+  },
+  {
+   "path": "guitar-strum/Dm_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Dm/Dm_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 537316,
+   "sha256": "048c05e1dd0e62a7fdb4537483bb01c389f89cca4d26d555fd61db4b7ff7d77c"
+  },
+  {
+   "path": "guitar-strum/Dm_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Dm/Dm_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 540836,
+   "sha256": "e032e7c29752c5e96dc98ace4e24018aaaf425911b395611cf5d8ce6baa3ffea"
+  },
+  {
+   "path": "guitar-strum/E_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/E/E_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 527044,
+   "sha256": "efe44f47ce172561f750fe420d63c4cbdf6b77cf699cb3209568b75a642a7a54"
+  },
+  {
+   "path": "guitar-strum/E_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/E/E_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 482756,
+   "sha256": "eab45ab3da8fd93c093a83f320551e507551c72f54ab8e3e0848d23a7659d15f"
+  },
+  {
+   "path": "guitar-strum/E_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/E/E_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 512676,
+   "sha256": "0d73fdd2948016de5a728894a17f2357dc44f33e0046e53ea871ded909d2ec8d"
+  },
+  {
+   "path": "guitar-strum/Em_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 523236,
+   "sha256": "da7ce8ed45d49f3b48a64394a4f49a87d8c34115599046aa4e94ebf02ca6efe2"
+  },
+  {
+   "path": "guitar-strum/Em_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_2.wav",
+   "bytes": 558436,
+   "sha256": "3a3f78571debfe563033e4fae39664acdfaf7849ab11b3236b4a0375742f7e20"
+  },
+  {
+   "path": "guitar-strum/Em_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Em/Em_acoustic_guitar_fender_fa_series_test_5.wav",
+   "bytes": 553156,
+   "sha256": "b62324a28a7fdd3e579f656c107a1638ee404e2af84225e2c007d0ff8843725b"
+  },
+  {
+   "path": "guitar-strum/F#_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/F#/F#_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 512676,
+   "sha256": "30bce00dc8f6f962e2bfd7bcb99dd85f84631511c5692665d8f4e73718625d9e"
+  },
+  {
+   "path": "guitar-strum/F#m_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/F#m/F#m_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 486276,
+   "sha256": "325bc109151ed947af8c4fe727ca1efe214c2439750374a64e1194ea9a0b9fe7"
+  },
+  {
+   "path": "guitar-strum/F_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/F/F_acoustic_guitar_fender_ fa_series_test_1.wav",
+   "bytes": 510916,
+   "sha256": "31bab57209e8e40dc123ece01e9fd01a3232db5823be9c3730c3294d7ed0e38e"
+  },
+  {
+   "path": "guitar-strum/F_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/F/F_acoustic_guitar_fender_ fa_series_test_2.wav",
+   "bytes": 560196,
+   "sha256": "6c6e2c358601040e63a598f762e9084c1fabd5d387f3400e2e86f22419d7da6a"
+  },
+  {
+   "path": "guitar-strum/F_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/F/F_acoustic_guitar_fender_ fa_series_test_5.wav",
+   "bytes": 524996,
+   "sha256": "ece9d31b2530c071cfda45bfaeb2515101707c7b1c212bf558b483148da32c20"
+  },
+  {
+   "path": "guitar-strum/Fm_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Fm/Fm_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 498596,
+   "sha256": "be4d123ebf92bf622fbb4808830d2d5234b72f5b0f0645bcf79bc5b41665ab99"
+  },
+  {
+   "path": "guitar-strum/G#_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/G#/G#_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 535556,
+   "sha256": "e1f457d495d3d4b92bd07bef3eec4be2c4dd4b03a5ad34e7bb7740b5c35fd63b"
+  },
+  {
+   "path": "guitar-strum/G#m_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/G#m/G#m_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 507396,
+   "sha256": "9d3766120e70fe4df5e3b4a37026d3ca11ae5ea9036ac940e3a93420a888cfd4"
+  },
+  {
+   "path": "guitar-strum/G_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/G/G_acoustic_guitar_fender_ fa_series_test_1.wav",
+   "bytes": 493316,
+   "sha256": "f7cd72529f8b43013fa61c3b02022b2701bc93624b42145638f01fe921b00441"
+  },
+  {
+   "path": "guitar-strum/G_Test2.wav",
+   "kind": "acoustic",
+   "source": "data/Test/G/G_acoustic_guitar_fender_ fa_series_test_2.wav",
+   "bytes": 510916,
+   "sha256": "df51fe29694738767140125af17e86ea5a5007a4c07b7724dcd5823877cb173c"
+  },
+  {
+   "path": "guitar-strum/G_Test5.wav",
+   "kind": "acoustic",
+   "source": "data/Test/G/G_acoustic_guitar_fender_ fa_series_test_5.wav",
+   "bytes": 526756,
+   "sha256": "b7c92ab9db849df7c6be83df77bcbd82831a3f1337d7cabd12a3264a2248fe16"
+  },
+  {
+   "path": "guitar-strum/Gm_Test1.wav",
+   "kind": "acoustic",
+   "source": "data/Test/Gm/Gm_acoustic_guitar_fender_fa_series_test_1.wav",
+   "bytes": 500356,
+   "sha256": "80c6017ff29c681292e3155df854f8481d4a059ce3cb920b5aecf6c9ea43f28a"
+  }
+ ]
+}

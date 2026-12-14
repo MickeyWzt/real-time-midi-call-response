@@ -1,0 +1,209 @@
+{
+  "archive": {
+    "url": "https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v1/guitar-studio-assets.zip",
+    "size": 29167336,
+    "sha256": "0c4e8d3c86d6c4243e985da3aac0d40efe399970f26bd4d0982ece9da59164d5"
+  },
+  "files": {
+    "examples/acoustic/compare.wav": {
+      "size": 1661102,
+      "sha256": "c621d25eaeb5375b399bf4086731729efe06343e20759e276d2095ff53f53e1e"
+    },
+    "examples/acoustic/dialogue.wav": {
+      "size": 1118672,
+      "sha256": "1b711290f1070f588c4f048b2a7b1e75aef8f39868bd079ca6a5ae75b9641960"
+    },
+    "examples/acoustic/input.wav": {
+      "size": 519984,
+      "sha256": "8c0e3541a74549c5b5c33ad12cda6909c31ae4fe91cbe0c900fa6728b4ce91f9"
+    },
+    "examples/acoustic/legacy.wav": {
+      "size": 476324,
+      "sha256": "a50f391d936ac64d079329c4ece11576fb533ec30597c3f67b73015f4eb58fbb"
+    },
+    "examples/acoustic/reply.wav": {
+      "size": 553752,
+      "sha256": "959af15ed5ed0c1f6bdf366727e4e71e140450d82a6da9efd5f48807b0f7932c"
+    },
+    "examples/bend/compare.wav": {
+      "size": 818888,
+      "sha256": "820a6b9fb56022a27a92011e3873b5ab09b773cee05e9956eae292ed22700f36"
+    },
+    "examples/bend/dialogue.wav": {
+      "size": 578102,
+      "sha256": "f885fa1c6de2524e02931ae443110453413ee196ae5c3970304c9d7d54223b95"
+    },
+    "examples/bend/input.wav": {
+      "size": 174680,
+      "sha256": "1cfbf125ff250df67e83619753ba9564a3ad9fb6ba15b89ae6cd496ecd3b154e"
+    },
+    "examples/bend/legacy.wav": {
+      "size": 174680,
+      "sha256": "0737295bcd8b2dcd95aee53f1b2d6c0cfb156f9fcaef7144f927e3ed6c92c14d"
+    },
+    "examples/bend/reply.wav": {
+      "size": 358484,
+      "sha256": "216c52b7dcf8b1c66335015fd35d09660f41fc7c531ce8eebdaa72beab9413ee"
+    },
+    "examples/double/dialogue.wav": {
+      "size": 141630,
+      "sha256": "d3121dafc46c7a3ff27e9892b909254bf9a501a5be478ef4ed54317677b54773"
+    },
+    "examples/double/input.wav": {
+      "size": 45044,
+      "sha256": "4c2db50536a93e57dc94adcbc7dffa09eb27fcc7d612b89cdd3a623a3e4f22bd"
+    },
+    "examples/double/reply.wav": {
+      "size": 84390,
+      "sha256": "160a1c5455246183ec6a25240c5cb775c03d6693c5b5fc16fb1a334b7e2cc7b0"
+    },
+    "examples/drive/dialogue.wav": {
+      "size": 995804,
+      "sha256": "e76e709081f84cd2711b0e5b2c59fa3d1a220a6027bb3b6c00b538b9d2b563bf"
+    },
+    "examples/drive/input.wav": {
+      "size": 499724,
+      "sha256": "37951e105476ac6ee6a3992cd94266ac41a6c4976a125b97b149e5a92b791ecf"
+    },
+    "examples/drive/reply.wav": {
+      "size": 447164,
+      "sha256": "5a911c224772a8eb26e29746e64dd895789ee013aba333dc799e5d02c9ab4672"
+    },
+    "examples/eight-strokes/compare.wav": {
+      "size": 1719968,
+      "sha256": "bbc1d598a433aa989848bb24dc35e9cd1bd8bbe135135867a6688f9534a28022"
+    },
+    "examples/eight-strokes/dialogue.wav": {
+      "size": 1126688,
+      "sha256": "186c6f938db7f4b926874cabeecd856d4b37bbb4d3d5b4cc1cbe2870e5ccdda0"
+    },
+    "examples/eight-strokes/input.wav": {
+      "size": 529964,
+      "sha256": "6d0343b26e85ef16eaedb69c27c57b73e7156e4e39c06c82a48d28d8d2a013e0"
+    },
+    "examples/eight-strokes/legacy.wav": {
+      "size": 521324,
+      "sha256": "c193372bea5aec83a6e43f8e24f53e4fd71762a98df43ef9b1b9eba760913bc7"
+    },
+    "examples/eight-strokes/reply.wav": {
+      "size": 547808,
+      "sha256": "b88635f21bb1dd74b897ba2c62a753b296f547cafb398263ac0bb678618f7e9e"
+    },
+    "examples/electric/compare.wav": {
+      "size": 371358,
+      "sha256": "0f060a8a73944bb4c4c9b3d9391caf0292baa2ebc8ba9c101decb855bb55844b"
+    },
+    "examples/electric/dialogue.wav": {
+      "size": 266840,
+      "sha256": "3f729a711d501981f6e4407b830439b499ff75ebe11781c61c709e4940468dd5"
+    },
+    "examples/electric/input.wav": {
+      "size": 68178,
+      "sha256": "eab61e66e47950975a1a26a918f71585dadf4ab018274e7b2bc2a02318d7351c"
+    },
+    "examples/electric/legacy.wav": {
+      "size": 71486,
+      "sha256": "209339f1b717eaf1f1251b5a93ce8b8ac1b277eabf1b98f32fc76f0accf27ddf"
+    },
+    "examples/electric/reply.wav": {
+      "size": 176216,
+      "sha256": "87f127326749cfe5ac530a481fa9fec9c3050a6fb132ff645e52770c91a0f65c"
+    },
+    "examples/fingerstyle/dialogue.wav": {
+      "size": 1944014,
+      "sha256": "e22ac04f80517bdb1b5adf92d15e620e378add85ad764a8befbe324b43bd8b96"
+    },
+    "examples/fingerstyle/input.wav": {
+      "size": 939374,
+      "sha256": "8fe414a39b767c52fad49f47252bc96e15bf227edfabf3d647b674809271af4e"
+    },
+    "examples/fingerstyle/reply.wav": {
+      "size": 959702,
+      "sha256": "87220a691b31196ef494d15ac12d135cc46410d8595e58f2937cc74bbc853013"
+    },
+    "examples/groove/dialogue.wav": {
+      "size": 2000420,
+      "sha256": "8417c299e65845e1fa3fc70dec0058dff495fb85705aeb9df3759a05dfa18765"
+    },
+    "examples/groove/input.wav": {
+      "size": 960542,
+      "sha256": "01f2aa034cf7d7497f377a1d4cdaf10f8a73f1fdd33c634737fd3f15a40f250e"
+    },
+    "examples/groove/reply.wav": {
+      "size": 994940,
+      "sha256": "c3fb41fb568465879ed205f3d9b833b8198347d8772844753e228c708a24b5c2"
+    },
+    "examples/pedals.wav": {
+      "size": 6613100,
+      "sha256": "7b651df644264c7c7a70635a595a4f61cee6ffd586d2249081d88d4c777037b7"
+    },
+    "examples/rapid/dialogue.wav": {
+      "size": 537992,
+      "sha256": "9e50840824858a04a4ec909e7dcfb09a6b59788fdd2353a91fac1aac84d03b89"
+    },
+    "examples/rapid/input.wav": {
+      "size": 190124,
+      "sha256": "e8e1aee119f0419d53c2ef4d705f435f00689635469956edad3cebc792e9c146"
+    },
+    "examples/rapid/reply.wav": {
+      "size": 298952,
+      "sha256": "e650bf249c3b0195334976d8905a54bf3e0453d513a3c5ddb657ef6aefd5952c"
+    },
+    "examples/string-skips/compare.wav": {
+      "size": 1262418,
+      "sha256": "b24d1b977175b5352dffeda741ddba17231291d403ab9653610c973010dde300"
+    },
+    "examples/string-skips/dialogue.wav": {
+      "size": 839058,
+      "sha256": "4e306e93974be54de4eb2919816334845254631a65a1791a8eb889ac9b4ab6ef"
+    },
+    "examples/string-skips/input.wav": {
+      "size": 402812,
+      "sha256": "d46223497ece8f3e0beef62411a64abef85cceb0f0671c3faa6fac4e4318bd95"
+    },
+    "examples/string-skips/legacy.wav": {
+      "size": 351404,
+      "sha256": "ef4d97db5d9ca3c5ca3fb26b56c1c12a3b16e0006876e424c602e7bf7727746e"
+    },
+    "examples/string-skips/reply.wav": {
+      "size": 387330,
+      "sha256": "f8cc26031936bc986b5c22752144776ffa2fc522361d9abf0b85ce6fa840dd57"
+    },
+    "examples/triple/dialogue.wav": {
+      "size": 155880,
+      "sha256": "858c61f8709b89149e1c01ab4735529eee79a1dc72979b1a69be8ae45e8dbcea"
+    },
+    "examples/triple/input.wav": {
+      "size": 48644,
+      "sha256": "922a6921fc062cd1cd14951031ebdc7bef283be93d6a6e0fbb3405e3135b7138"
+    },
+    "examples/triple/reply.wav": {
+      "size": 95040,
+      "sha256": "b7dfa131e22f2be2019b4c4c7e00c29b57d0f49b20c071d98920dbfa95ec0d70"
+    },
+    "models/brush.npz": {
+      "size": 428090,
+      "sha256": "e6b433953ec481aaaa8814b579dae18da7484be8ee995b5b06feb2589324da6d"
+    },
+    "models/contact.npz": {
+      "size": 470024,
+      "sha256": "38cd4a8ad001bdef9471d5283239e479ecc59092cf9d5e8d425cc136c1eb0157"
+    },
+    "models/ear.npz": {
+      "size": 809612,
+      "sha256": "6c9f71c2be33d63764d0a827c201329e146815464da75c9274def47defe63468"
+    },
+    "models/hand.npz": {
+      "size": 377794,
+      "sha256": "80676290a4e771c0d80564266a51f4feaa22c2585f3cb8b0f607075369ccc510"
+    },
+    "models/phrasing.npz": {
+      "size": 279456,
+      "sha256": "7be16ca7d56abc1a1f297a7e889ab978adc37d6ff0c9d593148d283a257f9cab"
+    },
+    "models/strings.npz": {
+      "size": 288882,
+      "sha256": "7dbda72f2382d0b73a3e8f053417d060775f650653e469d4e8110972861a0280"
+    }
+  }
+}

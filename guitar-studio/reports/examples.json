@@ -1,0 +1,445 @@
+{
+  "acoustic": {
+    "sr": 44100,
+    "source": {
+      "level_db": -31.403,
+      "band_distance": 0.0,
+      "peak": 0.16,
+      "sha256_pcm": "583732057cd0df1156b047d21d1b554e0786a7eac496210eecd41a7f5f607d15"
+    },
+    "new": {
+      "level_db": -31.758,
+      "band_distance": 0.05667,
+      "peak": 0.14918,
+      "sha256_pcm": "fe8d979b26925f98671205b3034442a86924d3a50c145efb7e606a059f649cc7"
+    },
+    "answer_at": 4.27,
+    "call": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "response": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "Asus4",
+      "A",
+      "A",
+      "A"
+    ],
+    "legacy": {
+      "level_db": -31.556,
+      "band_distance": 0.11327,
+      "peak": 0.10691,
+      "sha256_pcm": "c0fdbe9fe3530221314da154c16eefcb08f44a2ce78b08b90671baf400990104"
+    },
+    "compare_old_at": 4.27,
+    "compare_new_at": 8.37,
+    "compare_old_gain": 0.9770833971315894
+  },
+  "groove": {
+    "sr": 44100,
+    "source": {
+      "level_db": -14.588,
+      "band_distance": 0.0,
+      "peak": 0.86,
+      "sha256_pcm": "66f493423333992afd572ad43d465bec6d417eab459ac9c5baf773402f8e0290"
+    },
+    "new": {
+      "level_db": -14.943,
+      "band_distance": 0.01242,
+      "peak": 0.93459,
+      "sha256_pcm": "b2f4cb619f5d47bf16ed65c4e30ad856585490a6960425a2cd5760380bcac15c"
+    },
+    "answer_at": 7.6,
+    "call": [
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    "response": [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "C",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G",
+      "G"
+    ]
+  },
+  "eight-strokes": {
+    "sr": 48000,
+    "source": {
+      "level_db": -22.911,
+      "band_distance": 0.0,
+      "peak": 0.42406,
+      "sha256_pcm": "c15027010fd477082eee87dd4c10863bbfd69977c54746184ed4ce3e06463b9b"
+    },
+    "new": {
+      "level_db": -23.266,
+      "band_distance": 0.0081,
+      "peak": 0.42835,
+      "sha256_pcm": "60a63f9c8983c00ae895204bcdeb576f91e3dc1d277efbfe6e264fe7a122b768"
+    },
+    "answer_at": 4.02,
+    "call": [
+      "C",
+      "C",
+      "G",
+      "G",
+      "Am",
+      "Am",
+      "F",
+      "F"
+    ],
+    "response": [
+      "F",
+      "F",
+      "Am",
+      "Am",
+      "G",
+      "G",
+      "C"
+    ],
+    "legacy": {
+      "level_db": -25.532,
+      "band_distance": 0.04261,
+      "peak": 0.25856,
+      "sha256_pcm": "bb3a5019f25166117db78a2f346f49ea611ca0ea8e692b2f231517ff51d6f8ce"
+    },
+    "compare_old_at": 4.02,
+    "compare_new_at": 8.14,
+    "compare_old_gain": 1.298102577104907
+  },
+  "bend": {
+    "sr": 44100,
+    "source": {
+      "level_db": -29.338,
+      "band_distance": 0.0,
+      "peak": 0.1447,
+      "sha256_pcm": "a8d97b7be9ea6c84d2de2871184ce6b68bc7c1b2d4a8b8ff484ca5e3d769b013"
+    },
+    "new": {
+      "level_db": -29.692,
+      "band_distance": 0.01752,
+      "peak": 0.13823,
+      "sha256_pcm": "21616c1df7836b7bec708d31a059621662bcc889b121997e024e3e1a360d28ac"
+    },
+    "answer_at": 1.66,
+    "call": [
+      "E5"
+    ],
+    "response": [
+      "Eb5",
+      "C#5",
+      "E5"
+    ],
+    "legacy": {
+      "level_db": -29.558,
+      "band_distance": 0.0,
+      "peak": 0.14108,
+      "sha256_pcm": "8dd5c1a426da8cc863c3ee06e28539d827eef663bcb9613d55d7fc8da5a08a65"
+    },
+    "compare_old_at": 1.66,
+    "compare_new_at": 3.48,
+    "compare_old_gain": 0.9846260505387429
+  },
+  "string-skips": {
+    "sr": 48000,
+    "source": {
+      "level_db": -23.678,
+      "band_distance": 0.0,
+      "peak": 0.34531,
+      "sha256_pcm": "0ffd3b6889464937a80c8d4221231364d8dd7e5b1a0c3556a8f776e6d2570527"
+    },
+    "new": {
+      "level_db": -24.032,
+      "band_distance": 0.02167,
+      "peak": 0.35261,
+      "sha256_pcm": "f92e9fc9919467b6138832eafc7f2d78159955a09d8122f6ce10e63013f4e6b0"
+    },
+    "answer_at": 3.137,
+    "call": [
+      "E2",
+      "E4",
+      "B2",
+      "B3",
+      "E3",
+      "Em"
+    ],
+    "response": [
+      "B2",
+      "B3",
+      "E2",
+      "D4",
+      "A3",
+      "B3",
+      "B2",
+      "Em"
+    ],
+    "legacy": {
+      "level_db": -24.165,
+      "band_distance": 0.04853,
+      "peak": 0.33643,
+      "sha256_pcm": "3b8240a222b50073d240baf4e0198b4e3382e2c08c4b0e1e87f780772a007a56"
+    },
+    "compare_old_at": 3.137,
+    "compare_new_at": 6.077,
+    "compare_old_gain": 1.015457908989933
+  },
+  "electric": {
+    "sr": 22050,
+    "source": {
+      "level_db": -19.132,
+      "band_distance": 0.0,
+      "peak": 0.74249,
+      "sha256_pcm": "646ffcd19a2cd199dfdebb25689f0b231306a16b85180ef444df691c2161af31"
+    },
+    "new": {
+      "level_db": -19.487,
+      "band_distance": 0.014,
+      "peak": 0.63721,
+      "sha256_pcm": "bd25111b30a37c198385de6dd6b6b536e2880670b8398b9ad2bff339dfd6bf4a"
+    },
+    "answer_at": 1.36998,
+    "call": [
+      "Ab"
+    ],
+    "response": [
+      "Ab",
+      "Absus4",
+      "Ab",
+      "Ab"
+    ],
+    "legacy": {
+      "level_db": -20.178,
+      "band_distance": 0.20273,
+      "peak": 0.44066,
+      "sha256_pcm": "aa475410ee85d3dd6fae841f09987eacd6e8c0cff49e72370a5088bf40693b5a"
+    },
+    "compare_old_at": 1.36998,
+    "compare_new_at": 2.94998,
+    "compare_old_gain": 1.082905191775252
+  },
+  "fingerstyle": {
+    "sr": 44100,
+    "source": {
+      "level_db": -23.2,
+      "band_distance": 0.0,
+      "peak": 0.61603,
+      "sha256_pcm": "46a860d21ad1c377e72b73518b859a9cb852bc5c145c20147a84151a5e953c00"
+    },
+    "new": {
+      "level_db": -23.554,
+      "band_distance": 0.09835,
+      "peak": 0.57983,
+      "sha256_pcm": "0741b9571142e71af9d050921b18eb2559051bd5f1bc2b54594c7e6b81070a4b"
+    },
+    "answer_at": 7.44,
+    "call": [
+      "A4",
+      "Bb4",
+      "Bb4",
+      "A4",
+      "A4",
+      "G4",
+      "F4",
+      "F4",
+      "Eb4",
+      "D4",
+      "D4"
+    ],
+    "response": [
+      "E4",
+      "D4",
+      "C4",
+      "D4",
+      "Eb4",
+      "F4",
+      "G4",
+      "Bb4",
+      "C5",
+      "A4",
+      "G4",
+      "A4",
+      "D4"
+    ]
+  },
+  "double": {
+    "sr": 12000,
+    "source": {
+      "level_db": -26.65,
+      "band_distance": 0.0,
+      "peak": 0.23406,
+      "sha256_pcm": "a897d71fb3b1023b2afd0daf85bba15101d203f052db5a83362c78909d32fd10"
+    },
+    "new": {
+      "level_db": -27.005,
+      "band_distance": 0.11741,
+      "peak": 0.20646,
+      "sha256_pcm": "54d3dec0a5567e3030159887ab47d54d6abcdee5a327b7e6c1a1a6e407e0c033"
+    },
+    "answer_at": 1.59,
+    "call": [
+      "B3+Eb4"
+    ],
+    "response": [
+      "A3+C#4",
+      "G3+B3",
+      "B3+Eb4"
+    ]
+  },
+  "triple": {
+    "sr": 12000,
+    "source": {
+      "level_db": -28.123,
+      "band_distance": 0.0,
+      "peak": 0.21449,
+      "sha256_pcm": "26935c0f71ba93d28c3ee82b7cea80376d52a3ed05222c39c14d1785e8c4f621"
+    },
+    "new": {
+      "level_db": -28.478,
+      "band_distance": 0.01876,
+      "peak": 0.20599,
+      "sha256_pcm": "3c491a4169e036cf91d53e23c89d62b78d000d6b3b9440dfc971d1f604723745"
+    },
+    "answer_at": 1.69,
+    "call": [
+      "F"
+    ],
+    "response": [
+      "F",
+      "Eb",
+      "F"
+    ]
+  },
+  "rapid": {
+    "sr": 48000,
+    "source": {
+      "level_db": -22.512,
+      "band_distance": 0.0,
+      "peak": 0.33071,
+      "sha256_pcm": "19db8bb1805439570819cf78c996e2a90d23091078308436713a109d62d707bc"
+    },
+    "new": {
+      "level_db": -22.867,
+      "band_distance": 0.0077,
+      "peak": 0.35174,
+      "sha256_pcm": "622b474061e20bc4765b883a620a0b5f51f0871ca7a4c21a98ccf6940c70f986"
+    },
+    "answer_at": 1.66,
+    "call": [
+      "C",
+      "C",
+      "G",
+      "G",
+      "Am",
+      "Am",
+      "F",
+      "F"
+    ],
+    "response": [
+      "F",
+      "F",
+      "Am",
+      "Am",
+      "G",
+      "G",
+      "G",
+      "C",
+      "C"
+    ]
+  },
+  "drive": {
+    "sr": 48000,
+    "source": {
+      "level_db": -24.827,
+      "band_distance": 0.0,
+      "peak": 0.19976,
+      "sha256_pcm": "2e7b2595c2fdcf0a4a4e3bb97863cea5e948acedcf76f738ff5408757dbe873c"
+    },
+    "new": {
+      "level_db": -25.181,
+      "band_distance": 0.03831,
+      "peak": 0.20454,
+      "sha256_pcm": "093af21a6f097d06793f73c638d7718995466adeeae1226319033ba7bf36029b"
+    },
+    "answer_at": 3.81,
+    "call": [
+      "E4",
+      "G4",
+      "A4",
+      "B4",
+      "A4",
+      "G4",
+      "E4"
+    ],
+    "response": [
+      "G4",
+      "E4",
+      "G4",
+      "A4",
+      "B4",
+      "G4",
+      "A4",
+      "E4"
+    ]
+  }
+}

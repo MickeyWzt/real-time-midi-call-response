@@ -1,0 +1,1363 @@
+{
+  "bend": {
+    "total": {
+      "files": 3,
+      "events": 9,
+      "detected": 9,
+      "one_correct": 9,
+      "right_description": 9,
+      "surplus": 0,
+      "outside": 0
+    },
+    "events": [
+      {
+        "file": "AR_G_V_bending.wav",
+        "t": 1.3932,
+        "end": 4.8565,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.425,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_bending.wav",
+        "t": 8.1908,
+        "end": 13.5046,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            8.22,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_bending.wav",
+        "t": 16.2714,
+        "end": 20.4281,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            16.3025,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_bending.wav",
+        "t": 1.7299,
+        "end": 4.2111,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.775,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_bending.wav",
+        "t": 6.8267,
+        "end": 10.1601,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            6.8725,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_bending.wav",
+        "t": 13.4269,
+        "end": 17.0089,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            13.4525,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_bending.wav",
+        "t": 1.7415,
+        "end": 4.1995,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.7675,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_bending.wav",
+        "t": 6.699,
+        "end": 12.0882,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            6.725,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_bending.wav",
+        "t": 15.0175,
+        "end": 19.9696,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            15.0525,
+            [
+              60
+            ],
+            "bend-like"
+          ]
+        ]
+      }
+    ]
+  },
+  "vibrato": {
+    "total": {
+      "files": 3,
+      "events": 36,
+      "detected": 36,
+      "one_correct": 36,
+      "right_description": 36,
+      "surplus": 0,
+      "outside": 0
+    },
+    "events": [
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 1.3758,
+        "end": 5.8638,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.4125,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 6.3652,
+        "end": 11.5242,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            6.405,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 12.2688,
+        "end": 17.1839,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            12.2925,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 17.5804,
+        "end": 23.6196,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            17.6175,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 24.9556,
+        "end": 29.8339,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            24.995,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 30.511,
+        "end": 35.8705,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            30.5425,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 36.6846,
+        "end": 41.5387,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            36.7125,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 42.388,
+        "end": 47.7185,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            42.4325,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 48.6313,
+        "end": 53.8426,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            48.6575,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 54.3869,
+        "end": 60.9174,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            54.415,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 62.2846,
+        "end": 67.2324,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            62.31,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_V_vibrato_slow-fast.wav",
+        "t": 68.0664,
+        "end": 73.9406,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            68.105,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 1.341,
+        "end": 4.4869,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.3525,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 5.0329,
+        "end": 9.6256,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            5.055,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 10.5273,
+        "end": 14.0418,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            10.545,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 14.7679,
+        "end": 18.5936,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            14.785,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 19.3916,
+        "end": 22.2959,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            19.415,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 23.5363,
+        "end": 27.6322,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            23.5625,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 29.1962,
+        "end": 32.554,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            29.2175,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 33.698,
+        "end": 37.1936,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            33.7175,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 38.0865,
+        "end": 41.4519,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            38.105,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 42.7363,
+        "end": 47.0115,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            42.7575,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 48.6226,
+        "end": 52.4957,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            48.665,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_V_vibrato_slow-fast.wav",
+        "t": 53.0808,
+        "end": 56.3443,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            53.1,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 1.9331,
+        "end": 5.0355,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.9625,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 5.6076,
+        "end": 10.7657,
+        "pitch": 45,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            5.6125,
+            [
+              45
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 11.7986,
+        "end": 16.8355,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            11.8275,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 17.3976,
+        "end": 23.3882,
+        "pitch": 50,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            17.42,
+            [
+              50
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 24.3722,
+        "end": 29.7201,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            24.4025,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 30.7287,
+        "end": 36.5587,
+        "pitch": 55,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            30.775,
+            [
+              55
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 37.1897,
+        "end": 42.3655,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            37.2225,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 43.0498,
+        "end": 48.6289,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            43.0575,
+            [
+              60
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 49.6065,
+        "end": 54.7807,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            49.6475,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 55.545,
+        "end": 61.3962,
+        "pitch": 64,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            55.5775,
+            [
+              64
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 62.3891,
+        "end": 66.6713,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            62.42,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_V_vibrato_slow-fast.wav",
+        "t": 67.4743,
+        "end": 73.8445,
+        "pitch": 69,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            67.5,
+            [
+              69
+            ],
+            "vibrato-like"
+          ]
+        ]
+      }
+    ]
+  },
+  "slide": {
+    "total": {
+      "files": 3,
+      "events": 21,
+      "detected": 21,
+      "one_correct": 21,
+      "right_description": 21,
+      "surplus": 0,
+      "outside": 0
+    },
+    "events": [
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 1.8678,
+        "end": 3.6378,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.89,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 3.9967,
+        "end": 5.6791,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            4.0175,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 6.1159,
+        "end": 7.9692,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            6.1425,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 8.5127,
+        "end": 10.1843,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            8.5175,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 10.6612,
+        "end": 12.3789,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            10.69,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 12.898,
+        "end": 14.7041,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            12.93,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "AR_G_V_slide.wav",
+        "t": 15.1543,
+        "end": 17.6065,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            15.185,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 1.8188,
+        "end": 3.5237,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.8575,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 3.8727,
+        "end": 6.0343,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            3.9025,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 6.338,
+        "end": 8.4458,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            6.3775,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 8.9078,
+        "end": 11.2009,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            8.945,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 11.5951,
+        "end": 13.9084,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            11.6325,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 14.302,
+        "end": 16.5125,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            14.3425,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "FS_G_V_slide.wav",
+        "t": 16.9502,
+        "end": 21.0024,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            16.9875,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 1.7567,
+        "end": 3.2429,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            1.79,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 3.5233,
+        "end": 5.3747,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            3.5475,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 5.6784,
+        "end": 7.5937,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            5.7075,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 8.049,
+        "end": 9.9207,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            8.08,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 10.3771,
+        "end": 12.3408,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            10.405,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 12.8392,
+        "end": 14.9647,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            12.875,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      },
+      {
+        "file": "LP_G_V_slide.wav",
+        "t": 15.458,
+        "end": 20.3827,
+        "pitch": 60,
+        "once": true,
+        "described": true,
+        "detected": [
+          [
+            15.485,
+            [
+              60
+            ],
+            "slide-like"
+          ]
+        ]
+      }
+    ]
+  },
+  "negative": {
+    "total": {
+      "cases": 32,
+      "unwanted_replies": 0
+    },
+    "cases": [
+      {
+        "name": "quiet",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "quiet",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "mains50",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "mains50",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "mains60",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "mains60",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "clicks",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "clicks",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.0",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.0",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.65",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.65",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.92",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.92",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.985",
+        "mode": "direct",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "noise_0.985",
+        "mode": "gate",
+        "sr": 44100,
+        "detected": []
+      },
+      {
+        "name": "quiet",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "quiet",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "mains50",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "mains50",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "mains60",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "mains60",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "clicks",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "clicks",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.0",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.0",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.65",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.65",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.92",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.92",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.985",
+        "mode": "direct",
+        "sr": 48000,
+        "detected": []
+      },
+      {
+        "name": "noise_0.985",
+        "mode": "gate",
+        "sr": 48000,
+        "detected": []
+      }
+    ]
+  }
+}

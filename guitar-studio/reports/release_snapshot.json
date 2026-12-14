@@ -1,0 +1,42 @@
+{
+ "purpose": "Final runtime. Original evaluation, all weights, and per-file replay are retained separately.",
+ "changed_from_evaluation": [
+  "studio/__main__.py",
+  "studio/engine.py",
+  "studio/listen.py",
+  "studio/live.py"
+ ],
+ "changes": "Overload flag and conservative no-attack fallback, live within-turn caching, CLI warning. Original complete-take scoring replayed without changes on every held-out file.",
+ "sha256": {
+  "models/brush.npz": "e6b433953ec481aaaa8814b579dae18da7484be8ee995b5b06feb2589324da6d",
+  "models/contact.npz": "38cd4a8ad001bdef9471d5283239e479ecc59092cf9d5e8d425cc136c1eb0157",
+  "models/ear.npz": "6c9f71c2be33d63764d0a827c201329e146815464da75c9274def47defe63468",
+  "models/hand.npz": "80676290a4e771c0d80564266a51f4feaa22c2585f3cb8b0f607075369ccc510",
+  "models/phrasing.npz": "7be16ca7d56abc1a1f297a7e889ab978adc37d6ff0c9d593148d283a257f9cab",
+  "models/strings.npz": "7dbda72f2382d0b73a3e8f053417d060775f650653e469d4e8110972861a0280",
+  "studio/__init__.py": "0120338793a1df32f20c64cd6139e804174f7846acbbe25b785d13b67ca45a60",
+  "studio/__main__.py": "7846f2964e20cf68f26c8e9846c1897a7def35e553da5a0166666579a90cff8b",
+  "studio/brush.py": "750fb272773b3153b884575b6801e2c560922a9445a11e1d58fe530144f491b9",
+  "studio/compose.py": "dec36fcd6a3f2a448f2fa4c185f8bcfd5b072a76d6ea440706b3afe11b77ba45",
+  "studio/detect.py": "60e9c8c66455eb31d6483891479355b9c67428957aad6e7faa44ec4848c20135",
+  "studio/engine.py": "0e27a95830de2dd5ae315644d845db2c0df13856b6edb53948772cc5b79c1b3a",
+  "studio/events.py": "9deacbab3cae8500c4a9b2b317d067a209274083639bc016f8bd3d43e4b87c69",
+  "studio/features.py": "959e3df468a78ca42002311877b7c3ea61c2b7cf7c240769402d985cd78644e7",
+  "studio/hand.py": "8aaef3173c5eb67c1cb1db7b528f8218c7f725fbd48d9694c52ab4df4c0cee3b",
+  "studio/library.py": "587a01067fd383a0b3253254e31b0f375729c29abbde1bf2a9088ca01726bb15",
+  "studio/listen.py": "6ebc380fb83eeccd46758083e97b63f6ef065a259e2f39f123b71241da78e44f",
+  "studio/live.py": "c8efc95cb6f2de861c4ac25a4c4cc1a73759f4054355ff979ce907f88b79fe38",
+  "studio/phrase_net.py": "aac630d61d87c07855a2043f272d0b29388b9b9ba9fee65ace30da07bdf2954b",
+  "studio/pitch.py": "014f815cd47101d7f85e2aa8a1bc006ca5f8f8bc5c576a6e4e836a8f09784cf5",
+  "studio/recovery.py": "c7a109d1a9821bbbd7d6292203298dc41b745ac66294777155af8526a13188cc",
+  "studio/rolling.py": "4339613edadab2cda65ff346454ab4a476fd8c1056710a15d6709a5513c0fd14",
+  "studio/strings.py": "506d77636fc094d07d08b05057b93f8e36a205ad7fa4b6fb90ccadf2dfdc1a1d",
+  "studio/strumming.py": "17782476cfae58c2fc8271ac560302ac8676825148c542d2675a5d204f90622f",
+  "studio/texture.py": "e9f99a1443700e441d6c9e4a87e74e5f6136c4fc6895d4f1a2918ee723b72a3e",
+  "studio/voice.py": "806f20d4e12cd4b71935b3eec87ba5074c4cc3d6a5bd5d82d557df3e730e4a8e",
+  "studio/web.py": "36d6bf9894a31232c1f8d648409a66394fc758985875cdc93f95badcf09c331e",
+  "ui/index.html": "e561090fc035de3b560679764a320e2f4c305775ff43aed8d476803cab4d41b4",
+  "ui/studio.css": "64ab54f935c992b783eff1e9329725568c2a7e97f231a4cc481eab002c6535bd",
+  "ui/studio.js": "5b4bf59a37c3e70386c637114487d3a0372f8edc0c81deabc9f0b976eb616204"
+ }
+}

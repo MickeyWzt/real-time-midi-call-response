@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="guitar-session" content="__SESSION_KEY__">
+  <meta name="theme-color" content="#171b1a">
+  <title>浮音 · 吉他工作室</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script defer src="/studio.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sym-play" viewBox="0 0 24 24"><path d="M6 4.8Q6 3.1 7.6 4L20 11.2Q21.3 12 20 12.8L7.6 20Q6 20.9 6 19.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="sym-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="sym-restart" viewBox="0 0 24 24"><path d="M5 5v14M19 5L8 12l11 7Z"/></symbol>
+    <symbol id="sym-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="sym-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="sym-repeat" viewBox="0 0 24 24"><path d="M20 7H7a4 4 0 0 0-4 4v1m14-8 3 3-3 3M4 17h13a4 4 0 0 0 4-4v-1m-14 8-3-3 3-3"/></symbol>
+    <symbol id="sym-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.4-2 2.7m0 3h.01"/></symbol>
+    <symbol id="sym-again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8m-2-8V4m0 6h6"/></symbol>
+    <symbol id="sym-cable" viewBox="0 0 24 24"><path d="M3 21l5-5m7-9 5-5m-9 16 7-7-5-5-7 7zM9 11l4 4"/></symbol>
+    <symbol id="sym-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="sym-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="top wrap">
+    <div class="brand">
+      <svg width="39" height="39" viewBox="0 0 44 44" aria-hidden="true"><path fill="#f0ae69" d="M3 12C3-1 41-1 41 12c0 9-12 29-19 29S3 21 3 12Z"/><g stroke="#201e18" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 13c11 0 8 13 17 13m-12-15c10 0 7 11 15 11m-8-12c8 0 6 7 12 7"/></g></svg>
+      浮音 <span>吉他工作室</span>
+    </div>
+    <div class="top-right"><span class="local" id="local">本机运行</span><button id="help" class="small"><svg class="ico"><use href="#sym-help"/></svg>使用说明</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="work">
+    <section class="stage" aria-label="吉他试听">
+      <div class="track-title">
+        <div>
+          <div class="overline" id="source">示例录音</div>
+          <h1 id="name">准备吉他音频…</h1>
+        </div>
+        <div class="stats"><span id="tempo"></span><span id="shape"></span></div>
+      </div>
+      <div id="wavebox">
+        <div id="waveLegend"><span class="call"><i></i>原句 <b id="aCount"></b></span><span class="reply"><i></i>回应 <b id="bCount"></b></span></div>
+        <canvas id="wave" role="slider" aria-label="播放位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></canvas>
+        <div class="livebox" id="livebox" hidden><div id="livecaption">等待拨弦</div><div id="meter"><div></div></div><div id="level">−∞ dB</div><div id="marks"></div></div>
+      </div>
+      <div class="transport">
+        <div class="playing">
+          <button id="restart" aria-label="回到开头" class="icon"><svg class="ico"><use href="#sym-restart"/></svg></button>
+          <button class="play" id="play" aria-label="播放" disabled><svg class="ico"><use id="playIcon" href="#sym-play"/></svg></button>
+          <button id="loop" class="icon" aria-label="循环播放" aria-pressed="false"><svg class="ico"><use href="#sym-repeat"/></svg></button>
+          <div class="time"><span id="elapsed">0:00</span> / <span id="total">0:00</span></div>
+        </div>
+        <select id="track" aria-label="选择试听音轨">
+          <option value="dialogue">原句 ＋ 回应</option>
+          <option value="input">只听原句</option>
+          <option value="reply">只听新回应</option>
+          <option value="legacy" id="legacy" hidden>只听上版回应</option>
+        </select>
+      </div>
+      <div class="map" id="map">
+        <div class="map-top">
+          <h2>六弦指法</h2>
+          <div class="segments compact" id="which"><button data-side="call">原句</button><button data-side="answer" class="active">回应</button></div>
+        </div>
+        <div class="tabbody" id="tabbody">
+          <div class="tuning" aria-hidden="true"><span>E</span><span>B</span><span>G</span><span>D</span><span>A</span><span>E</span></div>
+          <div class="fret-wrap" id="fretWrap"><div id="fret"></div></div>
+        </div>
+        <div class="map-foot"><span id="gesture"></span><small>估计品位 · 标准调弦</small></div>
+      </div>
+    </section>
+    <aside>
+      <div class="segments" id="method">
+        <button class="active" data-pane="file"><svg class="ico"><use href="#sym-wave"/></svg>录音</button>
+        <button data-pane="live"><svg class="ico"><use href="#sym-cable"/></svg>现场</button>
+      </div>
+      <div id="filePane">
+        <input type="file" id="file" accept=".wav,.flac,.aiff,.aif,.mp3,.ogg,audio/*" hidden>
+        <button id="drop">
+          <svg class="ico"><use href="#sym-upload"/></svg><strong>拖入吉他录音</strong>
+          <span>或点击选取音频 · 最长 45 秒</span>
+        </button>
+      </div>
+      <div id="livePane" hidden>
+        <div class="devicebar"><span>声卡设置</span><button id="refresh" class="small"><svg class="ico"><use href="#sym-again"/></svg>刷新</button></div>
+        <label for="input">吉他输入</label><select id="input"></select>
+        <div class="row">
+          <label for="channel">通道</label><select id="channel"><option value="0">左 · 1</option><option value="1">右 · 2</option></select>
+        </div>
+        <label for="output">耳机输出</label><select id="output"></select>
+        <div class="row"><label for="pause">停顿</label><select id="pause"><option value="200">短 · 200 ms</option><option value="260" selected>自然 · 260 ms</option><option value="480">长 · 480 ms</option><option value="800">留白 · 800 ms</option></select></div>
+        <div class="row"><label for="gate">启动电平</label><input id="gate" type="range" min="-68" max="-25" value="-48"><span id="gateValue">−48 dB</span></div>
+        <div class="row"><label for="gain">回应音量</label><input id="gain" type="range" min="0" max="100" value="48"><span id="gainValue">48%</span></div>
+        <p class="hint" id="deviceInfo">请选择同一音频接口的输入和输出。</p>
+        <button id="start" class="primary">开始听琴</button>
+        <button id="endPhrase" class="secondary" hidden>现在接句</button>
+      </div>
+      <h2 class="mode-title">接句方式</h2>
+      <div id="modes">
+        <button data-mode="answer" class="selected"><i></i><span><strong>呼应</strong><small>顺着原句，换个落点</small></span><span class="glyph" aria-hidden="true">♪</span></button>
+        <button data-mode="space"><i></i><span><strong>留白</strong><small>放慢起音，让和弦多响一会儿</small></span><span class="glyph" aria-hidden="true">𝄽</span></button>
+        <button data-mode="develop"><i></i><span><strong>展开</strong><small>增加切分，延展旋律</small></span><span class="glyph" aria-hidden="true">♫</span></button>
+      </div>
+      <div id="fileActions">
+        <button id="vary" class="primary"><svg class="ico"><use href="#sym-again"/></svg>换一句</button>
+      </div>
+      <button id="save" class="secondary"><svg class="ico"><use href="#sym-save"/></svg>保存这一轮</button>
+    </aside>
+  </div>
+  <div class="caption" id="caption" aria-live="polite">所有声音在本机处理。回应使用这一次录音的琴声。</div>
+  <div class="more"><h2>试听片段</h2><span>点选后按空格播放</span></div>
+  <section id="examples" aria-label="试听片段"></section>
+</main>
+<dialog id="guide">
+  <div class="map-top"><h2>使用说明</h2><button id="close" class="icon" aria-label="关闭"><svg class="ico"><use href="#sym-close"/></svg></button></div>
+  <h3>录音与对照</h3>
+  <p>拖入独奏短句，选「呼应」「留白」或「展开」。按空格播放或暂停，点击波形跳转。带「上版」的示例可在播放区切换新旧回应。保存会在本机新建文件夹，保留原句、回应、连听版和逐弦记录。</p>
+  <h3>连接真琴</h3>
+  <p>使用耳机，先调低音量。电吉他用声卡的乐器输入，木吉他可用麦克风。要保留失真、混响等效果，将效果器处理后的声音送进输入。先选输入、通道和耳机，再按「开始听琴」。</p>
+  <p>播放回应期间暂时停止听琴，减少回授。如果底噪也触发接句，提高启动电平。若换和弦时抢答，延长停顿时间。一次最多听 18 秒，也可按「现在接句」。播放时可调回应音量。按 Esc 停止听琴。</p>
+  <h3>如何读六弦图</h3>
+  <p>上面是细弦，下面是粗弦，数字表示品位。竖排代表同一次动作。上下箭头为推测的扫弦方向。品位旁的小曲线表示弦的相对音高变化，原句显示估计轨迹，回应显示计划转用的轨迹。同一列的曲线共用纵轴。单路混音无法唯一确定弦位、上下扫和推弦手法，标记用于查看判断过程。</p>
+  <p>关闭页面后现场监听会自动停止。该版本独立运行，无需打开钢琴或虚拟 MIDI 端口。</p>
+</dialog>
+</body>
+</html>

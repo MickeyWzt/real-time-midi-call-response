@@ -16,3 +16,5 @@
 *.yml text eol=lf
 *.bin binary
 *.jsonl text eol=lf
+启动浮音吉他.cmd text eol=crlf
+拖入吉他录音.cmd text eol=crlf

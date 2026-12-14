@@ -1,0 +1,6 @@
+# Preserve byte hashes of the measured runtime, reports and baseline on checkout.
+studio/*.py -text diff=python whitespace=cr-at-eol
+ui/* -text whitespace=cr-at-eol
+reports/*.json -text whitespace=cr-at-eol
+training/reference/*.py -text diff=python whitespace=cr-at-eol
+*.cmd text eol=crlf

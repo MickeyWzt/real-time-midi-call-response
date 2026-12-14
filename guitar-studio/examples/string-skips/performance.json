@@ -1,0 +1,728 @@
+{
+ "name": "跨弦接 Em",
+ "sample_rate": 48000,
+ "channels": 1,
+ "input_seconds": 2.797,
+ "reply_seconds": 2.68948,
+ "reply_at": 3.137,
+ "estimated_bpm": 118.2,
+ "estimated_key": "Em",
+ "mode": "answer",
+ "seed": 0,
+ "instrument": "current recording",
+ "model_lookahead_ms": 100,
+ "full_scale_fraction": 0.0,
+ "warning": "",
+ "live_preview_lookahead_ms": 50,
+ "analysis_stage": "completed take",
+ "stop_reason": "file",
+ "prepared_during_rest": false,
+ "analysis_seconds": 2.797,
+ "call": [
+  {
+   "start": 0.0975,
+   "duration": 0.35,
+   "gain": 1.007,
+   "name": "E2",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.988,
+   "direction_confidence": null,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": 0.21,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 40,
+     "fret": 0,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.036,
+       0.119
+      ],
+      [
+       0.051,
+       0.119
+      ],
+      [
+       0.066,
+       0.123
+      ],
+      [
+       0.081,
+       0.123
+      ],
+      [
+       0.096,
+       0.114
+      ],
+      [
+       0.111,
+       0.114
+      ],
+      [
+       0.126,
+       0.114
+      ],
+      [
+       0.141,
+       0.106
+      ],
+      [
+       0.156,
+       0.103
+      ],
+      [
+       0.171,
+       0.103
+      ],
+      [
+       0.186,
+       0.103
+      ],
+      [
+       0.201,
+       0.096
+      ],
+      [
+       0.216,
+       0.096
+      ],
+      [
+       0.231,
+       0.096
+      ],
+      [
+       0.246,
+       0.094
+      ],
+      [
+       0.261,
+       0.094
+      ],
+      [
+       0.276,
+       0.093
+      ],
+      [
+       0.291,
+       0.09
+      ],
+      [
+       0.306,
+       0.09
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 0.4775,
+   "duration": 0.2,
+   "gain": 1.04,
+   "name": "E4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.992,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": 0.59,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.064
+      ],
+      [
+       0.041,
+       0.052
+      ],
+      [
+       0.056,
+       0.049
+      ],
+      [
+       0.071,
+       0.047
+      ],
+      [
+       0.086,
+       0.045
+      ],
+      [
+       0.101,
+       0.043
+      ],
+      [
+       0.116,
+       0.042
+      ],
+      [
+       0.131,
+       0.04
+      ],
+      [
+       0.146,
+       0.038
+      ],
+      [
+       0.161,
+       0.037
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 0.71,
+   "duration": 0.2,
+   "gain": 0.99,
+   "name": "B2",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.987,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": 0.82,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 47,
+     "fret": 2,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.036,
+       0.222
+      ],
+      [
+       0.051,
+       0.184
+      ],
+      [
+       0.066,
+       0.176
+      ],
+      [
+       0.081,
+       0.171
+      ],
+      [
+       0.096,
+       0.166
+      ],
+      [
+       0.111,
+       0.163
+      ],
+      [
+       0.126,
+       0.16
+      ],
+      [
+       0.141,
+       0.158
+      ],
+      [
+       0.156,
+       0.157
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 0.9425,
+   "duration": 0.35,
+   "gain": 1.018,
+   "name": "B3",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.985,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": 1.05,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.06
+      ],
+      [
+       0.041,
+       0.06
+      ],
+      [
+       0.056,
+       0.058
+      ],
+      [
+       0.071,
+       0.057
+      ],
+      [
+       0.086,
+       0.051
+      ],
+      [
+       0.101,
+       0.05
+      ],
+      [
+       0.116,
+       0.045
+      ],
+      [
+       0.131,
+       0.044
+      ],
+      [
+       0.146,
+       0.044
+      ],
+      [
+       0.161,
+       0.042
+      ],
+      [
+       0.176,
+       0.041
+      ],
+      [
+       0.191,
+       0.04
+      ],
+      [
+       0.206,
+       0.04
+      ],
+      [
+       0.221,
+       0.04
+      ],
+      [
+       0.236,
+       0.041
+      ],
+      [
+       0.251,
+       0.039
+      ],
+      [
+       0.266,
+       0.038
+      ],
+      [
+       0.281,
+       0.038
+      ],
+      [
+       0.296,
+       0.038
+      ],
+      [
+       0.311,
+       0.034
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.3225,
+   "duration": 0.2,
+   "gain": 0.985,
+   "name": "E3",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.985,
+   "direction_confidence": null,
+   "source": 4,
+   "linked": false,
+   "earliest_peak_decision_s": 1.43,
+   "strings": [
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.036,
+       0.116
+      ],
+      [
+       0.051,
+       0.116
+      ],
+      [
+       0.066,
+       0.115
+      ],
+      [
+       0.081,
+       0.111
+      ],
+      [
+       0.096,
+       0.111
+      ],
+      [
+       0.111,
+       0.11
+      ],
+      [
+       0.126,
+       0.11
+      ],
+      [
+       0.141,
+       0.11
+      ],
+      [
+       0.156,
+       0.111
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.595,
+   "duration": 0.93,
+   "gain": 0.993,
+   "name": "Em",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 45.6,
+   "confidence": 0.969,
+   "direction_confidence": 1.0,
+   "source": 5,
+   "linked": false,
+   "earliest_peak_decision_s": 1.71,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 40,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 5,
+     "pitch": 47,
+     "fret": 2,
+     "offset_ms": 9.1
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 18.3
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 27.4
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 36.5
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 45.6
+    }
+   ]
+  }
+ ],
+ "answer": [
+  {
+   "start": 0.0,
+   "duration": 0.2867,
+   "gain": 0.988,
+   "name": "B2",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 47,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.2625,
+   "duration": 0.2537,
+   "gain": 0.79,
+   "name": "B3",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.5108,
+   "duration": 0.2537,
+   "gain": 0.966,
+   "name": "E2",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 40,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.7612,
+   "duration": 0.2537,
+   "gain": 0.837,
+   "name": "D4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 62,
+     "fret": 3,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.0211,
+   "duration": 0.1599,
+   "gain": 1.047,
+   "name": "A3",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 3,
+     "pitch": 57,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.1472,
+   "duration": 0.2537,
+   "gain": 0.807,
+   "name": "B3",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.3893,
+   "duration": 0.2725,
+   "gain": 0.796,
+   "name": "B2",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 5,
+     "pitch": 47,
+     "fret": 2,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.6747,
+   "duration": 0.8747,
+   "gain": 0.936,
+   "name": "Em",
+   "action": "strum",
+   "direction": "down",
+   "spread_ms": 45.6,
+   "confidence": 1.0,
+   "direction_confidence": 0.0,
+   "source": 5,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 6,
+     "pitch": 40,
+     "fret": 0,
+     "offset_ms": 0.0
+    },
+    {
+     "string": 5,
+     "pitch": 47,
+     "fret": 2,
+     "offset_ms": 9.1
+    },
+    {
+     "string": 4,
+     "pitch": 52,
+     "fret": 2,
+     "offset_ms": 18.3
+    },
+    {
+     "string": 3,
+     "pitch": 55,
+     "fret": 0,
+     "offset_ms": 27.4
+    },
+    {
+     "string": 2,
+     "pitch": 59,
+     "fret": 0,
+     "offset_ms": 36.5
+    },
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 45.6
+    }
+   ]
+  }
+ ],
+ "audio_routes": [
+  {
+   "source": 2,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false,
+   "ring_from_recording": true
+  },
+  {
+   "source": 3,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 0,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 1,
+   "route": "pluck",
+   "semitones": -2,
+   "flattened": false,
+   "ring_from_recording": true
+  },
+  {
+   "source": 3,
+   "route": "pluck",
+   "semitones": -2,
+   "flattened": false
+  },
+  {
+   "source": 3,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 2,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 5,
+   "route": "intact",
+   "semitones": 0
+  }
+ ],
+ "ms": {
+  "listen": 71.51,
+  "compose": 12.3,
+  "render": 19.2,
+  "total": 103.01
+ }
+}

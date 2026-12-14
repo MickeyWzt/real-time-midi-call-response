@@ -30,6 +30,12 @@ virtual MIDI input. The desktop paper demo requires separate piano software. The
 
 The three WAV files in `examples/guitar/` contain an excerpt of a Guitar-TECHS performance licensed under CC BY 4.0. The piano comparison adds an MFP-generated response. The sampled-guitar example also uses sounds from the excerpt to perform a new response. [Source, credits and modifications](docs/guitar-input.md)
 
+## Guitar Studio
+
+The [Guitar Studio release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v1) carries separate model and audio assets. The six models were trained for this application. The source checkout includes instructions to retrieve the files and check their SHA-256 hashes. Recording credits and licenses apply to each excerpt and adaptation, including the two three-mode listening files. No personal recordings or complete training corpora are bundled.
+
+[Audio sources and changes](guitar-studio/examples/SOURCES.md) · [Training and splits](guitar-studio/training/README.md) · [Windows runtime notices](guitar-studio/THIRD_PARTY.md)
+
 ## Apple AudioUnit SDK
 
 The optional Logic MIDI FX source references Apple's AudioUnit SDK as a pinned

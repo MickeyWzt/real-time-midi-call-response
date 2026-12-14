@@ -1,0 +1,11 @@
+[
+  "play/pause/legacy/loop",
+  "examples/tabs/modes/variation",
+  "three physical strings and pitch graphs",
+  "drag and drop",
+  "upload/save",
+  "clipping warning",
+  "error recovery/help/device inventory",
+  "mock driver start/manual turn/level/escape/restart",
+  "responsive layout"
+]

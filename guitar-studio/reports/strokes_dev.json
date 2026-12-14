@@ -1,0 +1,36 @@
+{
+  "line": {
+    "refs": 1691,
+    "detected": 1685,
+    "matched": 1649,
+    "type": 1649,
+    "chroma": 1588,
+    "direction": 1616,
+    "both": 1563,
+    "extras": 36,
+    "precision": 0.97864,
+    "recall": 0.97516,
+    "f1": 0.9769,
+    "type_recall": 0.97516,
+    "both_recall": 0.92431,
+    "chroma_recall": 0.93909,
+    "direction_recall": 0.95565
+  },
+  "phone": {
+    "refs": 1691,
+    "detected": 1611,
+    "matched": 1537,
+    "type": 1537,
+    "chroma": 1489,
+    "direction": 1453,
+    "both": 1409,
+    "extras": 74,
+    "precision": 0.95407,
+    "recall": 0.90893,
+    "f1": 0.93095,
+    "type_recall": 0.90893,
+    "both_recall": 0.83323,
+    "chroma_recall": 0.88054,
+    "direction_recall": 0.85925
+  }
+}

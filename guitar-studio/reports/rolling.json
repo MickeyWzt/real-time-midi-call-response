@@ -1,0 +1,280 @@
+[
+  {
+    "example": "acoustic",
+    "rate": 44100,
+    "original_ms": 104.799,
+    "remaining_ms": 75.253,
+    "reuse": {
+      "feature_frames": 364,
+      "voicings": 1,
+      "curves": 3
+    },
+    "samples": 184569,
+    "identical": true
+  },
+  {
+    "example": "groove",
+    "rate": 44100,
+    "original_ms": 239.762,
+    "remaining_ms": 129.052,
+    "reuse": {
+      "feature_frames": 704,
+      "voicings": 31,
+      "curves": 0
+    },
+    "samples": 331632,
+    "identical": true
+  },
+  {
+    "example": "eight-strokes",
+    "rate": 44100,
+    "original_ms": 83.186,
+    "remaining_ms": 60.029,
+    "reuse": {
+      "feature_frames": 296,
+      "voicings": 6,
+      "curves": 0
+    },
+    "samples": 167753,
+    "identical": true
+  },
+  {
+    "example": "bend",
+    "rate": 44100,
+    "original_ms": 40.531,
+    "remaining_ms": 36.367,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 119480,
+    "identical": true
+  },
+  {
+    "example": "string-skips",
+    "rate": 44100,
+    "original_ms": 88.764,
+    "remaining_ms": 59.327,
+    "reuse": {
+      "feature_frames": 228,
+      "voicings": 5,
+      "curves": 5
+    },
+    "samples": 118606,
+    "identical": true
+  },
+  {
+    "example": "electric",
+    "rate": 44100,
+    "original_ms": 41.221,
+    "remaining_ms": 42.659,
+    "reuse": null,
+    "samples": 116366,
+    "identical": true
+  },
+  {
+    "example": "fingerstyle",
+    "rate": 44100,
+    "original_ms": 198.44,
+    "remaining_ms": 117.529,
+    "reuse": {
+      "feature_frames": 636,
+      "voicings": 10,
+      "curves": 10
+    },
+    "samples": 319886,
+    "identical": true
+  },
+  {
+    "example": "double",
+    "rate": 44100,
+    "original_ms": 41.411,
+    "remaining_ms": 52.658,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 103322,
+    "identical": true
+  },
+  {
+    "example": "triple",
+    "rate": 44100,
+    "original_ms": 37.219,
+    "remaining_ms": 40.141,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 116366,
+    "identical": true
+  },
+  {
+    "example": "rapid",
+    "rate": 44100,
+    "original_ms": 55.746,
+    "remaining_ms": 37.975,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 6,
+      "curves": 0
+    },
+    "samples": 91541,
+    "identical": true
+  },
+  {
+    "example": "drive",
+    "rate": 44100,
+    "original_ms": 106.901,
+    "remaining_ms": 62.868,
+    "reuse": {
+      "feature_frames": 296,
+      "voicings": 6,
+      "curves": 6
+    },
+    "samples": 136931,
+    "identical": true
+  },
+  {
+    "example": "acoustic",
+    "rate": 48000,
+    "original_ms": 106.757,
+    "remaining_ms": 68.105,
+    "reuse": {
+      "feature_frames": 364,
+      "voicings": 1,
+      "curves": 3
+    },
+    "samples": 200891,
+    "identical": true
+  },
+  {
+    "example": "groove",
+    "rate": 48000,
+    "original_ms": 234.323,
+    "remaining_ms": 122.883,
+    "reuse": {
+      "feature_frames": 704,
+      "voicings": 31,
+      "curves": 0
+    },
+    "samples": 360960,
+    "identical": true
+  },
+  {
+    "example": "eight-strokes",
+    "rate": 48000,
+    "original_ms": 85.818,
+    "remaining_ms": 54.732,
+    "reuse": {
+      "feature_frames": 296,
+      "voicings": 6,
+      "curves": 0
+    },
+    "samples": 182588,
+    "identical": true
+  },
+  {
+    "example": "bend",
+    "rate": 48000,
+    "original_ms": 41.867,
+    "remaining_ms": 34.839,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 130046,
+    "identical": true
+  },
+  {
+    "example": "string-skips",
+    "rate": 48000,
+    "original_ms": 77.649,
+    "remaining_ms": 48.609,
+    "reuse": {
+      "feature_frames": 228,
+      "voicings": 5,
+      "curves": 5
+    },
+    "samples": 129095,
+    "identical": true
+  },
+  {
+    "example": "electric",
+    "rate": 48000,
+    "original_ms": 38.453,
+    "remaining_ms": 35.91,
+    "reuse": null,
+    "samples": 126657,
+    "identical": true
+  },
+  {
+    "example": "fingerstyle",
+    "rate": 48000,
+    "original_ms": 207.103,
+    "remaining_ms": 107.805,
+    "reuse": {
+      "feature_frames": 636,
+      "voicings": 10,
+      "curves": 10
+    },
+    "samples": 348175,
+    "identical": true
+  },
+  {
+    "example": "double",
+    "rate": 48000,
+    "original_ms": 33.81,
+    "remaining_ms": 28.891,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 112459,
+    "identical": true
+  },
+  {
+    "example": "triple",
+    "rate": 48000,
+    "original_ms": 32.478,
+    "remaining_ms": 28.399,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 0,
+      "curves": 0
+    },
+    "samples": 126657,
+    "identical": true
+  },
+  {
+    "example": "rapid",
+    "rate": 48000,
+    "original_ms": 55.397,
+    "remaining_ms": 37.879,
+    "reuse": {
+      "feature_frames": 92,
+      "voicings": 6,
+      "curves": 0
+    },
+    "samples": 99636,
+    "identical": true
+  },
+  {
+    "example": "drive",
+    "rate": 48000,
+    "original_ms": 97.165,
+    "remaining_ms": 60.409,
+    "reuse": {
+      "feature_frames": 296,
+      "voicings": 6,
+      "curves": 6
+    },
+    "samples": 149040,
+    "identical": true
+  }
+]

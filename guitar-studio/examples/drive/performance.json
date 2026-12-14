@@ -1,0 +1,1195 @@
+{
+ "name": "带效果电吉他",
+ "sample_rate": 48000,
+ "channels": 1,
+ "input_seconds": 3.47,
+ "reply_seconds": 3.105,
+ "reply_at": 3.81,
+ "estimated_bpm": 104.3,
+ "estimated_key": "Em",
+ "mode": "answer",
+ "seed": 0,
+ "instrument": "current recording",
+ "model_lookahead_ms": 100,
+ "full_scale_fraction": 0.0,
+ "warning": "",
+ "live_preview_lookahead_ms": 50,
+ "analysis_stage": "completed take",
+ "stop_reason": "file",
+ "prepared_during_rest": false,
+ "analysis_seconds": 3.47,
+ "call": [
+  {
+   "start": 0.012,
+   "duration": 0.293,
+   "gain": 0.996,
+   "name": "E4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.811,
+   "direction_confidence": null,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": 0.13,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 64,
+     "fret": 5,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.082
+      ],
+      [
+       0.041,
+       0.084
+      ],
+      [
+       0.056,
+       0.104
+      ],
+      [
+       0.071,
+       0.106
+      ],
+      [
+       0.086,
+       0.106
+      ],
+      [
+       0.101,
+       0.106
+      ],
+      [
+       0.116,
+       0.111
+      ],
+      [
+       0.131,
+       0.113
+      ],
+      [
+       0.146,
+       0.111
+      ],
+      [
+       0.161,
+       0.107
+      ],
+      [
+       0.176,
+       0.083
+      ],
+      [
+       0.191,
+       0.076
+      ],
+      [
+       0.206,
+       0.083
+      ],
+      [
+       0.221,
+       0.103
+      ],
+      [
+       0.236,
+       0.103
+      ],
+      [
+       0.251,
+       0.04
+      ],
+      [
+       0.266,
+       0.04
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 0.305,
+   "duration": 0.28,
+   "gain": 0.998,
+   "name": "G4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.989,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": 0.42,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.078
+      ],
+      [
+       0.041,
+       0.091
+      ],
+      [
+       0.056,
+       0.091
+      ],
+      [
+       0.071,
+       0.076
+      ],
+      [
+       0.086,
+       0.076
+      ],
+      [
+       0.101,
+       0.077
+      ],
+      [
+       0.116,
+       0.077
+      ],
+      [
+       0.131,
+       0.073
+      ],
+      [
+       0.146,
+       0.069
+      ],
+      [
+       0.161,
+       0.069
+      ],
+      [
+       0.176,
+       0.07
+      ],
+      [
+       0.191,
+       0.07
+      ],
+      [
+       0.206,
+       0.067
+      ],
+      [
+       0.221,
+       0.061
+      ],
+      [
+       0.236,
+       0.056
+      ],
+      [
+       0.251,
+       0.056
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 0.585,
+   "duration": 0.577,
+   "gain": 0.991,
+   "name": "A4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.982,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": 0.7,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 69,
+     "fret": 5,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.069
+      ],
+      [
+       0.041,
+       0.057
+      ],
+      [
+       0.056,
+       0.054
+      ],
+      [
+       0.071,
+       0.054
+      ],
+      [
+       0.086,
+       0.065
+      ],
+      [
+       0.101,
+       0.066
+      ],
+      [
+       0.116,
+       0.066
+      ],
+      [
+       0.131,
+       0.063
+      ],
+      [
+       0.146,
+       0.062
+      ],
+      [
+       0.161,
+       0.061
+      ],
+      [
+       0.176,
+       0.058
+      ],
+      [
+       0.191,
+       0.054
+      ],
+      [
+       0.206,
+       0.053
+      ],
+      [
+       0.221,
+       0.052
+      ],
+      [
+       0.236,
+       0.051
+      ],
+      [
+       0.251,
+       0.052
+      ],
+      [
+       0.266,
+       0.058
+      ],
+      [
+       0.281,
+       0.058
+      ],
+      [
+       0.296,
+       0.053
+      ],
+      [
+       0.311,
+       0.052
+      ],
+      [
+       0.326,
+       0.048
+      ],
+      [
+       0.341,
+       0.043
+      ],
+      [
+       0.356,
+       0.041
+      ],
+      [
+       0.371,
+       0.04
+      ],
+      [
+       0.386,
+       0.04
+      ],
+      [
+       0.401,
+       0.037
+      ],
+      [
+       0.416,
+       0.034
+      ],
+      [
+       0.431,
+       0.031
+      ],
+      [
+       0.446,
+       0.031
+      ],
+      [
+       0.461,
+       0.034
+      ],
+      [
+       0.476,
+       0.035
+      ],
+      [
+       0.491,
+       0.037
+      ],
+      [
+       0.506,
+       0.037
+      ],
+      [
+       0.521,
+       0.037
+      ],
+      [
+       0.536,
+       0.037
+      ],
+      [
+       0.551,
+       0.038
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.162,
+   "duration": 0.29,
+   "gain": 1.074,
+   "name": "B4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.974,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": 1.28,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 71,
+     "fret": 7,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.051
+      ],
+      [
+       0.041,
+       0.05
+      ],
+      [
+       0.056,
+       0.048
+      ],
+      [
+       0.071,
+       0.046
+      ],
+      [
+       0.086,
+       0.048
+      ],
+      [
+       0.101,
+       0.05
+      ],
+      [
+       0.116,
+       0.067
+      ],
+      [
+       0.131,
+       0.067
+      ],
+      [
+       0.146,
+       0.067
+      ],
+      [
+       0.161,
+       0.075
+      ],
+      [
+       0.176,
+       0.075
+      ],
+      [
+       0.191,
+       0.066
+      ],
+      [
+       0.206,
+       0.048
+      ],
+      [
+       0.221,
+       0.048
+      ],
+      [
+       0.236,
+       0.059
+      ],
+      [
+       0.251,
+       0.059
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.452,
+   "duration": 0.27,
+   "gain": 1.042,
+   "name": "A4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.984,
+   "direction_confidence": null,
+   "source": 4,
+   "linked": false,
+   "earliest_peak_decision_s": 1.57,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 69,
+     "fret": 5,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.041
+      ],
+      [
+       0.041,
+       0.05
+      ],
+      [
+       0.056,
+       0.05
+      ],
+      [
+       0.071,
+       0.058
+      ],
+      [
+       0.086,
+       0.058
+      ],
+      [
+       0.101,
+       0.067
+      ],
+      [
+       0.116,
+       0.067
+      ],
+      [
+       0.131,
+       0.062
+      ],
+      [
+       0.146,
+       0.062
+      ],
+      [
+       0.161,
+       0.062
+      ],
+      [
+       0.176,
+       0.059
+      ],
+      [
+       0.191,
+       0.055
+      ],
+      [
+       0.206,
+       0.053
+      ],
+      [
+       0.221,
+       0.051
+      ],
+      [
+       0.236,
+       0.051
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.722,
+   "duration": 0.273,
+   "gain": 1.069,
+   "name": "G4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.984,
+   "direction_confidence": null,
+   "source": 5,
+   "linked": false,
+   "earliest_peak_decision_s": 1.84,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 67,
+     "fret": 8,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.042
+      ],
+      [
+       0.041,
+       0.08
+      ],
+      [
+       0.056,
+       0.08
+      ],
+      [
+       0.071,
+       0.08
+      ],
+      [
+       0.086,
+       0.08
+      ],
+      [
+       0.101,
+       0.079
+      ],
+      [
+       0.116,
+       0.079
+      ],
+      [
+       0.131,
+       0.073
+      ],
+      [
+       0.146,
+       0.07
+      ],
+      [
+       0.161,
+       0.07
+      ],
+      [
+       0.176,
+       0.071
+      ],
+      [
+       0.191,
+       0.071
+      ],
+      [
+       0.206,
+       0.068
+      ],
+      [
+       0.221,
+       0.063
+      ],
+      [
+       0.236,
+       0.056
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "start": 1.995,
+   "duration": 1.2,
+   "gain": 1.0,
+   "name": "E4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 0.983,
+   "direction_confidence": null,
+   "source": 6,
+   "linked": false,
+   "earliest_peak_decision_s": 2.11,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 64,
+     "fret": 5,
+     "offset_ms": 0.0,
+     "path": [
+      [
+       0.026,
+       0.072
+      ],
+      [
+       0.041,
+       0.083
+      ],
+      [
+       0.056,
+       0.083
+      ],
+      [
+       0.071,
+       0.1
+      ],
+      [
+       0.086,
+       0.112
+      ],
+      [
+       0.101,
+       0.112
+      ],
+      [
+       0.116,
+       0.112
+      ],
+      [
+       0.131,
+       0.117
+      ],
+      [
+       0.146,
+       0.117
+      ],
+      [
+       0.161,
+       0.111
+      ],
+      [
+       0.176,
+       0.11
+      ],
+      [
+       0.191,
+       0.085
+      ],
+      [
+       0.206,
+       0.075
+      ],
+      [
+       0.221,
+       0.085
+      ],
+      [
+       0.236,
+       0.11
+      ],
+      [
+       0.251,
+       0.11
+      ],
+      [
+       0.266,
+       0.05
+      ],
+      [
+       0.281,
+       0.043
+      ],
+      [
+       0.296,
+       0.035
+      ],
+      [
+       0.311,
+       0.03
+      ],
+      [
+       0.326,
+       0.03
+      ],
+      [
+       0.341,
+       0.073
+      ],
+      [
+       0.356,
+       0.075
+      ],
+      [
+       0.371,
+       0.077
+      ],
+      [
+       0.386,
+       0.075
+      ],
+      [
+       0.401,
+       0.051
+      ],
+      [
+       0.416,
+       0.043
+      ],
+      [
+       0.431,
+       0.043
+      ],
+      [
+       0.446,
+       0.051
+      ],
+      [
+       0.461,
+       0.051
+      ],
+      [
+       0.476,
+       0.051
+      ],
+      [
+       0.491,
+       0.051
+      ],
+      [
+       0.506,
+       0.051
+      ],
+      [
+       0.521,
+       0.073
+      ],
+      [
+       0.536,
+       0.073
+      ],
+      [
+       0.551,
+       0.044
+      ],
+      [
+       0.566,
+       0.038
+      ],
+      [
+       0.581,
+       0.036
+      ],
+      [
+       0.596,
+       0.036
+      ],
+      [
+       0.611,
+       0.037
+      ],
+      [
+       0.626,
+       0.047
+      ],
+      [
+       0.641,
+       0.047
+      ],
+      [
+       0.656,
+       0.04
+      ],
+      [
+       0.671,
+       0.028
+      ],
+      [
+       0.686,
+       0.024
+      ],
+      [
+       0.701,
+       0.024
+      ],
+      [
+       0.716,
+       0.034
+      ],
+      [
+       0.731,
+       0.034
+      ],
+      [
+       0.746,
+       0.036
+      ],
+      [
+       0.761,
+       0.036
+      ],
+      [
+       0.776,
+       0.041
+      ],
+      [
+       0.791,
+       0.046
+      ],
+      [
+       0.806,
+       0.046
+      ],
+      [
+       0.821,
+       0.046
+      ],
+      [
+       0.836,
+       0.044
+      ],
+      [
+       0.851,
+       0.043
+      ],
+      [
+       0.866,
+       0.043
+      ],
+      [
+       0.881,
+       0.047
+      ],
+      [
+       0.896,
+       0.047
+      ],
+      [
+       0.911,
+       0.044
+      ],
+      [
+       0.926,
+       0.038
+      ],
+      [
+       0.941,
+       0.016
+      ],
+      [
+       0.956,
+       -0.005
+      ],
+      [
+       0.971,
+       -0.012
+      ],
+      [
+       0.986,
+       -0.012
+      ],
+      [
+       1.001,
+       0.032
+      ],
+      [
+       1.016,
+       0.037
+      ],
+      [
+       1.031,
+       0.037
+      ],
+      [
+       1.046,
+       0.006
+      ],
+      [
+       1.061,
+       0.006
+      ],
+      [
+       1.076,
+       0.034
+      ],
+      [
+       1.091,
+       0.042
+      ],
+      [
+       1.106,
+       0.042
+      ],
+      [
+       1.121,
+       0.042
+      ],
+      [
+       1.136,
+       0.041
+      ],
+      [
+       1.151,
+       0.042
+      ],
+      [
+       1.166,
+       0.043
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "answer": [
+  {
+   "start": 0.0,
+   "duration": 0.3939,
+   "gain": 1.12,
+   "name": "G4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.4342,
+   "duration": 0.2501,
+   "gain": 0.768,
+   "name": "E4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 64,
+     "fret": 0,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 0.7159,
+   "duration": 0.2875,
+   "gain": 0.776,
+   "name": "G4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.0071,
+   "duration": 0.3249,
+   "gain": 0.796,
+   "name": "A4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 69,
+     "fret": 5,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.3029,
+   "duration": 0.2875,
+   "gain": 0.788,
+   "name": "B4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 3,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 71,
+     "fret": 7,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.5936,
+   "duration": 0.2875,
+   "gain": 0.753,
+   "name": "G4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 1,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 67,
+     "fret": 3,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 1.8644,
+   "duration": 0.3835,
+   "gain": 0.771,
+   "name": "A4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 2,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 1,
+     "pitch": 69,
+     "fret": 5,
+     "offset_ms": 0.0
+    }
+   ]
+  },
+  {
+   "start": 2.185,
+   "duration": 0.78,
+   "gain": 0.884,
+   "name": "E4",
+   "action": "pick",
+   "direction": null,
+   "spread_ms": 0.0,
+   "confidence": 1.0,
+   "direction_confidence": null,
+   "source": 0,
+   "linked": false,
+   "earliest_peak_decision_s": null,
+   "strings": [
+    {
+     "string": 2,
+     "pitch": 64,
+     "fret": 5,
+     "offset_ms": 0.0
+    }
+   ]
+  }
+ ],
+ "audio_routes": [
+  {
+   "source": 1,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false,
+   "ring_from_recording": true
+  },
+  {
+   "source": 0,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 1,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 2,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 3,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 5,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  },
+  {
+   "source": 4,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false,
+   "ring_from_recording": true
+  },
+  {
+   "source": 6,
+   "route": "pluck",
+   "semitones": 0,
+   "flattened": false
+  }
+ ],
+ "ms": {
+  "listen": 94.78,
+  "compose": 7.94,
+  "render": 25.57,
+  "total": 128.3
+ }
+}

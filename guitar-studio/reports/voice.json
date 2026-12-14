@@ -1,0 +1,1300 @@
+{
+ "scope": "Exploratory acoustic checks, not a listener study. The 42 clips include earlier development recordings. Six different real pedal sample sets follow the same constructed seven-pluck sequence.",
+ "definition": "Hellinger distance of 8 octave energies on active frames. Lower = closer distribution only. This metric is sensitive to changes in musical material, and partly targeted by EQ.",
+ "effects": {
+  "order": [
+   "Chorus",
+   "RAT",
+   "Digital Delay",
+   "BluesDriver",
+   "Hall Reverb",
+   "TubeScreamer"
+  ],
+  "rows": {
+   "Chorus": {
+    "band_distance": 0.02837,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "B4",
+     "G4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4"
+    ],
+    "peak": 0.248,
+    "routes": {
+     "pitch-path": 1,
+     "pluck": 7
+    },
+    "call_at": 0.0,
+    "reply_at": 3.81,
+    "gain_for_listening": 1.48986
+   },
+   "RAT": {
+    "band_distance": 0.01839,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "A4",
+     "G4",
+     "E4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4",
+     "E4"
+    ],
+    "peak": 0.3399,
+    "routes": {
+     "pluck": 9
+    },
+    "call_at": 7.6255,
+    "reply_at": 11.4355,
+    "gain_for_listening": 0.84281
+   },
+   "Digital Delay": {
+    "band_distance": 0.01621,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "A4",
+     "G4",
+     "E4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4",
+     "E4"
+    ],
+    "peak": 0.2552,
+    "routes": {
+     "pluck": 9
+    },
+    "call_at": 15.505,
+    "reply_at": 19.315,
+    "gain_for_listening": 1.64246
+   },
+   "BluesDriver": {
+    "band_distance": 0.03831,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "A4",
+     "G4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4"
+    ],
+    "peak": 0.2045,
+    "routes": {
+     "pluck": 8
+    },
+    "call_at": 23.739,
+    "reply_at": 27.549,
+    "gain_for_listening": 1.19146
+   },
+   "Hall Reverb": {
+    "band_distance": 0.01686,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "A4",
+     "G4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4"
+    ],
+    "peak": 0.281,
+    "routes": {
+     "pluck": 8
+    },
+    "call_at": 31.374,
+    "reply_at": 35.184,
+    "gain_for_listening": 1.47875
+   },
+   "TubeScreamer": {
+    "band_distance": 0.02677,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "A4",
+     "G4",
+     "E4"
+    ],
+    "reply_events": [
+     "G4",
+     "E4",
+     "G4",
+     "A4",
+     "B4",
+     "G4",
+     "A4",
+     "E4"
+    ],
+    "peak": 0.2217,
+    "routes": {
+     "pluck": 8
+    },
+    "call_at": 39.028,
+    "reply_at": 42.838,
+    "gain_for_listening": 1.44563
+   }
+  },
+  "reply_x_call_band_distance": [
+   [
+    0.02837,
+    0.12757,
+    0.04392,
+    0.17299,
+    0.13249,
+    0.08679
+   ],
+   [
+    0.1224,
+    0.01839,
+    0.15665,
+    0.14919,
+    0.20175,
+    0.1574
+   ],
+   [
+    0.04224,
+    0.15172,
+    0.01621,
+    0.2024,
+    0.14087,
+    0.07294
+   ],
+   [
+    0.17409,
+    0.15818,
+    0.20022,
+    0.03831,
+    0.15784,
+    0.2309
+   ],
+   [
+    0.14143,
+    0.2023,
+    0.13954,
+    0.16816,
+    0.01686,
+    0.20983
+   ],
+   [
+    0.07623,
+    0.15399,
+    0.07542,
+    0.223,
+    0.1997,
+    0.02677
+   ]
+  ],
+  "closest": [
+   "Chorus",
+   "RAT",
+   "Digital Delay",
+   "BluesDriver",
+   "Hall Reverb",
+   "TubeScreamer"
+  ],
+  "own_mean": 0.02415,
+  "other_mean": 0.14907
+ },
+ "acoustic": {
+  "summary": {
+   "total": 42,
+   "rendered": 42,
+   "median_band_distance": 0.03284,
+   "p90_band_distance": 0.06948,
+   "max_peak": 0.948,
+   "max_abs_level_change_db": 8.79
+  },
+  "rows": {
+   "A#_Test1.wav": {
+    "band_distance": 0.2142,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "F3",
+     "Bb3",
+     "D4"
+    ],
+    "reply_events": [
+     "A3",
+     "D4",
+     "A3",
+     "D3",
+     "A3"
+    ],
+    "peak": 0.718,
+    "routes": {
+     "pluck": 5
+    }
+   },
+   "A#m_Test1.wav": {
+    "band_distance": 0.02255,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Bbm",
+     "Bbm",
+     "Bbm",
+     "Bbm",
+     "Bbm"
+    ],
+    "reply_events": [
+     "Bbm",
+     "Bbm",
+     "Bbm",
+     "Bbm",
+     "Bbsus2",
+     "Bbm",
+     "Bbm"
+    ],
+    "peak": 0.4587,
+    "routes": {
+     "intact": 5,
+     "brush": 2
+    }
+   },
+   "A_Test1.wav": {
+    "band_distance": 0.00829,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.5,
+    "input_events": [
+     "A"
+    ],
+    "reply_events": [
+     "A",
+     "Asus4",
+     "A"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "A_Test2.wav": {
+    "band_distance": 0.04383,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "reply_events": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "Asus4",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "peak": 0.6528,
+    "routes": {
+     "continuous": 7,
+     "brush": 1,
+     "intact": 2
+    }
+   },
+   "A_Test5.wav": {
+    "band_distance": 0.06968,
+    "full_scale_fraction": 4e-06,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    "reply_events": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "Asus4",
+     "A",
+     "A",
+     "A"
+    ],
+    "peak": 0.8489,
+    "routes": {
+     "continuous": 4,
+     "intact": 3,
+     "ornament": 1
+    }
+   },
+   "Am_Test1.wav": {
+    "band_distance": 0.06461,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "F3",
+     "Am",
+     "C4",
+     "Am"
+    ],
+    "reply_events": [
+     "F#4",
+     "E3",
+     "Am",
+     "E4",
+     "D4",
+     "D3",
+     "Am",
+     "Am"
+    ],
+    "peak": 0.8494,
+    "routes": {
+     "pluck": 5,
+     "intact": 3
+    }
+   },
+   "Am_Test2.wav": {
+    "band_distance": 0.04647,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E3+A3"
+    ],
+    "reply_events": [
+     "Eb3+Ab3",
+     "E3+A3",
+     "F#3+B3",
+     "E3+A3"
+    ],
+    "peak": 0.8629,
+    "routes": {
+     "intact": 4
+    }
+   },
+   "Am_Test5.wav": {
+    "band_distance": 0.09608,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "B2",
+     "Am"
+    ],
+    "reply_events": [
+     "E4",
+     "E3",
+     "C5",
+     "G4",
+     "Am"
+    ],
+    "peak": 0.6227,
+    "routes": {
+     "pluck": 4,
+     "brush": 1
+    }
+   },
+   "B_Test1.wav": {
+    "band_distance": 0.02029,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "B"
+    ],
+    "reply_events": [
+     "B",
+     "Bsus4",
+     "B"
+    ],
+    "peak": 0.6861,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "Bm_Test1.wav": {
+    "band_distance": 0.01225,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Bm"
+    ],
+    "reply_events": [
+     "Bm",
+     "Bsus2",
+     "Bm"
+    ],
+    "peak": 0.3914,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "C#_Test1.wav": {
+    "band_distance": 0.0621,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "C#",
+     "F3",
+     "Ab3+C#4"
+    ],
+    "reply_events": [
+     "C#",
+     "Ab3+C#4",
+     "Ab3+C#4"
+    ],
+    "peak": 0.6146,
+    "routes": {
+     "intact": 2,
+     "double-release": 1
+    }
+   },
+   "C#m_Test1.wav": {
+    "band_distance": 0.00969,
+    "full_scale_fraction": 1.3e-05,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Asus2",
+     "C#m"
+    ],
+    "reply_events": [
+     "C#m",
+     "Asus2",
+     "C#m"
+    ],
+    "peak": 0.7582,
+    "routes": {
+     "intact": 3
+    }
+   },
+   "C_Test1.wav": {
+    "band_distance": 0.03343,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Em7",
+     "C"
+    ],
+    "reply_events": [
+     "C",
+     "Em7",
+     "C"
+    ],
+    "peak": 0.622,
+    "routes": {
+     "intact": 3
+    }
+   },
+   "C_Test2.wav": {
+    "band_distance": 0.04054,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C",
+     "C",
+     "E3",
+     "C"
+    ],
+    "reply_events": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "Csus4",
+     "C",
+     "C",
+     "C"
+    ],
+    "peak": 0.899,
+    "routes": {
+     "continuous": 6,
+     "ornament": 1,
+     "intact": 1
+    }
+   },
+   "C_Test5.wav": {
+    "band_distance": 0.0231,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -1.39,
+    "input_events": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "G3",
+     "C"
+    ],
+    "reply_events": [
+     "C",
+     "C",
+     "C",
+     "C",
+     "C",
+     "Csus4",
+     "E3",
+     "E4",
+     "C"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 4,
+     "brush": 2,
+     "ornament": 1,
+     "pluck": 2
+    }
+   },
+   "Cm_Test1.wav": {
+    "band_distance": 0.04213,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Cm"
+    ],
+    "reply_events": [
+     "Cm",
+     "Cm",
+     "Cm",
+     "Cm"
+    ],
+    "peak": 0.9184,
+    "routes": {
+     "intact": 2,
+     "brush": 2
+    }
+   },
+   "D#_Test1.wav": {
+    "band_distance": 0.02764,
+    "full_scale_fraction": 4e-06,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -1.35,
+    "input_events": [
+     "Fm",
+     "Eb",
+     "Eb"
+    ],
+    "reply_events": [
+     "Eb",
+     "Eb",
+     "Fm",
+     "Eb",
+     "Eb",
+     "Eb"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 5,
+     "brush": 1
+    }
+   },
+   "D#m_Test1.wav": {
+    "band_distance": 0.014,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Bmaj7",
+     "Bmaj7",
+     "Bmaj7",
+     "Ebm"
+    ],
+    "reply_events": [
+     "Ebm",
+     "Ebm",
+     "Bmaj7",
+     "Bmaj7",
+     "Bmaj7",
+     "Bmaj7"
+    ],
+    "peak": 0.625,
+    "routes": {
+     "intact": 6
+    }
+   },
+   "D_Test1.wav": {
+    "band_distance": 0.01658,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "D"
+    ],
+    "reply_events": [
+     "D",
+     "D",
+     "D",
+     "D"
+    ],
+    "peak": 0.6423,
+    "routes": {
+     "intact": 2,
+     "brush": 2
+    }
+   },
+   "D_Test2.wav": {
+    "band_distance": 0.02972,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "D",
+     "D"
+    ],
+    "reply_events": [
+     "D",
+     "D",
+     "D",
+     "Dsus4",
+     "D",
+     "D",
+     "D"
+    ],
+    "peak": 0.5911,
+    "routes": {
+     "intact": 5,
+     "ornament": 1,
+     "brush": 1
+    }
+   },
+   "D_Test5.wav": {
+    "band_distance": 0.03526,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "A3",
+     "D3",
+     "F#4",
+     "A2+D3",
+     "D3",
+     "A4",
+     "D"
+    ],
+    "reply_events": [
+     "A4",
+     "A3",
+     "F#4",
+     "E3+A3",
+     "B3",
+     "D3",
+     "D"
+    ],
+    "peak": 0.6881,
+    "routes": {
+     "pluck": 5,
+     "intact": 2
+    }
+   },
+   "Dm_Test1.wav": {
+    "band_distance": 0.10531,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "D4+F4"
+    ],
+    "reply_events": [
+     "B3+D4",
+     "D4+F4",
+     "D4+F4"
+    ],
+    "peak": 0.4259,
+    "routes": {
+     "intact": 1,
+     "double-release": 2
+    }
+   },
+   "Dm_Test2.wav": {
+    "band_distance": 0.01411,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Dm",
+     "Dm",
+     "Dm",
+     "Dm",
+     "Dm",
+     "A3",
+     "Dm"
+    ],
+    "reply_events": [
+     "Dm",
+     "Dm",
+     "Dm",
+     "Dm",
+     "Dsus2",
+     "Dm",
+     "D4",
+     "Dm"
+    ],
+    "peak": 0.5069,
+    "routes": {
+     "continuous": 4,
+     "ornament": 1,
+     "intact": 2,
+     "pluck": 1
+    }
+   },
+   "Dm_Test5.wav": {
+    "band_distance": 0.05324,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "F#m",
+     "Dm",
+     "Dm",
+     "Dm",
+     "Dm"
+    ],
+    "reply_events": [
+     "Dm",
+     "Dm",
+     "F#m",
+     "F#m",
+     "Dm",
+     "Dm",
+     "Dm"
+    ],
+    "peak": 0.4752,
+    "routes": {
+     "intact": 6,
+     "chord-release": 1
+    }
+   },
+   "E_Test1.wav": {
+    "band_distance": 0.02771,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "E5",
+     "E"
+    ],
+    "reply_events": [
+     "E",
+     "E",
+     "E5",
+     "E5"
+    ],
+    "peak": 0.8338,
+    "routes": {
+     "intact": 3,
+     "brush": 1
+    }
+   },
+   "E_Test2.wav": {
+    "band_distance": 0.08222,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Abm",
+     "E5",
+     "B3",
+     "E",
+     "E",
+     "E",
+     "B3+E4",
+     "E"
+    ],
+    "reply_events": [
+     "E",
+     "E",
+     "E5",
+     "Abm",
+     "Abm",
+     "Bb3+Eb4",
+     "E5"
+    ],
+    "peak": 0.6063,
+    "routes": {
+     "continuous": 2,
+     "intact": 4,
+     "brush": 1
+    }
+   },
+   "E_Test5.wav": {
+    "band_distance": 0.03219,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -3.39,
+    "input_events": [
+     "E",
+     "E"
+    ],
+    "reply_events": [
+     "E",
+     "E",
+     "E",
+     "E"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 4
+    }
+   },
+   "Em_Test1.wav": {
+    "band_distance": 0.02618,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Em"
+    ],
+    "reply_events": [
+     "Em",
+     "Esus4",
+     "Em"
+    ],
+    "peak": 0.9317,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "Em_Test2.wav": {
+    "band_distance": 0.01314,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Em",
+     "Em",
+     "B3+E4",
+     "B3",
+     "Em",
+     "Em",
+     "Em",
+     "Em"
+    ],
+    "reply_events": [
+     "Em",
+     "Em",
+     "Em",
+     "B3+E4",
+     "B2",
+     "Em",
+     "Esus4",
+     "Em",
+     "Em",
+     "Em",
+     "Em"
+    ],
+    "peak": 0.6436,
+    "routes": {
+     "continuous": 4,
+     "intact": 5,
+     "pluck": 1,
+     "brush": 1
+    }
+   },
+   "Em_Test5.wav": {
+    "band_distance": 0.01554,
+    "full_scale_fraction": 0.052534,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -5.81,
+    "input_events": [
+     "Em",
+     "Em",
+     "Em"
+    ],
+    "reply_events": [
+     "Em",
+     "Em",
+     "Em",
+     "Esus2",
+     "Em",
+     "Em",
+     "Em"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 5,
+     "brush": 1,
+     "ornament": 1
+    }
+   },
+   "F#_Test1.wav": {
+    "band_distance": 0.05376,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "C#3",
+     "F#3",
+     "Bb3",
+     "Bb3+C#4"
+    ],
+    "reply_events": [
+     "F3",
+     "C#3",
+     "F3",
+     "Bb3+C#4",
+     "Bb3+C#4"
+    ],
+    "peak": 0.8622,
+    "routes": {
+     "pluck": 3,
+     "intact": 2
+    }
+   },
+   "F#m_Test1.wav": {
+    "band_distance": 0.03667,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "C#3+F#3",
+     "F#m"
+    ],
+    "reply_events": [
+     "C#3+F#3",
+     "C#3+F#3",
+     "F#m"
+    ],
+    "peak": 0.685,
+    "routes": {
+     "intact": 2,
+     "double-release": 1
+    }
+   },
+   "F_Test1.wav": {
+    "band_distance": 0.05472,
+    "full_scale_fraction": 0.071883,
+    "recovered_from_sustain": true,
+    "active_level_delta_db": -5.53,
+    "input_events": [
+     "F"
+    ],
+    "reply_events": [
+     "F",
+     "Fsus4",
+     "F"
+    ],
+    "peak": 0.8479,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "F_Test2.wav": {
+    "band_distance": 0.05605,
+    "full_scale_fraction": 0.246635,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -8.79,
+    "input_events": [
+     "F",
+     "F"
+    ],
+    "reply_events": [
+     "F",
+     "F",
+     "F",
+     "F",
+     "F",
+     "Fsus4",
+     "F",
+     "F",
+     "F",
+     "F",
+     "F"
+    ],
+    "peak": 0.7946,
+    "routes": {
+     "intact": 9,
+     "ornament": 1,
+     "brush": 1
+    }
+   },
+   "F_Test5.wav": {
+    "band_distance": 0.06767,
+    "full_scale_fraction": 0.256893,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -8.63,
+    "input_events": [
+     "F",
+     "F",
+     "F",
+     "F",
+     "F"
+    ],
+    "reply_events": [
+     "F",
+     "F",
+     "F",
+     "Fsus4",
+     "F",
+     "F",
+     "F"
+    ],
+    "peak": 0.7568,
+    "routes": {
+     "continuous": 5,
+     "ornament": 1,
+     "intact": 1
+    }
+   },
+   "Fm_Test1.wav": {
+    "band_distance": 0.0074,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Fm"
+    ],
+    "reply_events": [
+     "Fm",
+     "Fm",
+     "Fm",
+     "Fm"
+    ],
+    "peak": 0.4705,
+    "routes": {
+     "intact": 2,
+     "brush": 2
+    }
+   },
+   "G#_Test1.wav": {
+    "band_distance": 0.00554,
+    "full_scale_fraction": 4e-06,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Ab",
+     "Ab",
+     "Ab",
+     "Ab"
+    ],
+    "reply_events": [
+     "Ab",
+     "Ab",
+     "Ab",
+     "Ab",
+     "Ab",
+     "Absus4",
+     "Ab",
+     "Ab",
+     "Ab",
+     "Ab"
+    ],
+    "peak": 0.8579,
+    "routes": {
+     "intact": 6,
+     "brush": 3,
+     "ornament": 1
+    }
+   },
+   "G#m_Test1.wav": {
+    "band_distance": 0.00944,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -1.64,
+    "input_events": [
+     "Abm"
+    ],
+    "reply_events": [
+     "Abm",
+     "Absus4",
+     "Abm"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "G_Test1.wav": {
+    "band_distance": 0.03696,
+    "full_scale_fraction": 0.030568,
+    "recovered_from_sustain": true,
+    "active_level_delta_db": -5.14,
+    "input_events": [
+     "G"
+    ],
+    "reply_events": [
+     "G",
+     "Gsus4",
+     "G"
+    ],
+    "peak": 0.948,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   },
+   "G_Test2.wav": {
+    "band_distance": 0.03225,
+    "full_scale_fraction": 0.10539,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -6.23,
+    "input_events": [
+     "G",
+     "G"
+    ],
+    "reply_events": [
+     "G",
+     "G",
+     "G",
+     "G",
+     "Gsus4",
+     "G",
+     "G",
+     "G"
+    ],
+    "peak": 0.6741,
+    "routes": {
+     "intact": 7,
+     "ornament": 1
+    }
+   },
+   "G_Test5.wav": {
+    "band_distance": 0.05989,
+    "full_scale_fraction": 0.094574,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -6.71,
+    "input_events": [
+     "G",
+     "G",
+     "G",
+     "G",
+     "G"
+    ],
+    "reply_events": [
+     "G",
+     "G",
+     "G",
+     "Gsus4",
+     "G",
+     "G",
+     "G"
+    ],
+    "peak": 0.886,
+    "routes": {
+     "continuous": 5,
+     "brush": 1,
+     "intact": 1
+    }
+   },
+   "Gm_Test1.wav": {
+    "band_distance": 0.02699,
+    "full_scale_fraction": 0.0,
+    "recovered_from_sustain": false,
+    "active_level_delta_db": -0.35,
+    "input_events": [
+     "Gm"
+    ],
+    "reply_events": [
+     "Gm",
+     "Gsus2",
+     "Gm"
+    ],
+    "peak": 0.8748,
+    "routes": {
+     "intact": 2,
+     "brush": 1
+    }
+   }
+  }
+ }
+}

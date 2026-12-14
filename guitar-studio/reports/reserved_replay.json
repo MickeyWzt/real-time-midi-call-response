@@ -1,0 +1,11 @@
+{
+  "all_recording_counts_identical": true,
+  "total": 114,
+  "method": "Replayed all 54 line and phone recordings and 60 GuitarSet takes, same scoring as original. Count equality required independently per file. No file triggered the empty-event fallback.",
+  "minimum_detected": 29,
+  "sha256": {
+    "comparison_test.json": "761967fa2aec6faed3da0ff256f76350a8da92a03c1c726e1564ebaa3e273ae4",
+    "guitarset_test.json": "aab96a98fdce9f1f1c193c999bf5b74f30006187ba1917d388706e1b9b90f32f",
+    "evaluation_snapshot.json": "ce4e11d80b5a677c7d24c3f5d568690e61e9f890dc1b2c2401e525dfff3f6c10"
+  }
+}
