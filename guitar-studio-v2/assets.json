@@ -1,0 +1,545 @@
+{
+  "zip_sha256": "e9a7354ca58fdef4c80d78761bc80ce3b71abe2fb442b975c9e78bb789588643",
+  "files": {
+    "instruments/articulations.guitar": [
+      "7a04ab17c798c96f9c02dd26f28effbd0389477a09d8ee3e5d2ad503045f3c50",
+      12459313
+    ],
+    "instruments/contact.guitar": [
+      "84bab27ab6cb3effd5dc0e3610d282beade86ebfad39643a7281e756947ea762",
+      204915
+    ],
+    "instruments/electric.guitar": [
+      "6d92a592d11f9f39ecbd77d55963b220c65583f5d01e55f26f22409ac53d4f1a",
+      69099145
+    ],
+    "instruments/nylon.guitar": [
+      "2323ef5f18e5fc90be4dffb3a609d45fd71923382d55d2b3ebd20755d13f3e03",
+      36571731
+    ],
+    "instruments/soundboard.guitar": [
+      "ab08ab9361951efed0c90fce7402efcd2d2dc3ca7b0961f582d90a9dd1acf071",
+      53443422
+    ],
+    "instruments/steel.guitar": [
+      "e97f9f2bd2a2c380343431187adfc35b207e12348b5f7c6d441b5c8f97d649cb",
+      51472360
+    ],
+    "instruments/touch.guitar": [
+      "464c05d1c7757d570de91b117b226dc0334136540a8e27f1e20ad8239a086d13",
+      35068756
+    ],
+    "instruments/touch_bridge.guitar": [
+      "39fd93eb82fdab23caf2ac57826809ddc11fee2e1b06d7aa7f62b90bbe9a940c",
+      12946310
+    ],
+    "models/accent_1.npz": [
+      "7827d2f6dcf8f03ed8523156a294d8dc42cdfaa0c08660d8804d52d5caf60ad8",
+      42714
+    ],
+    "models/action_1.npz": [
+      "1b9c8a64ba9fd4e097a12ec7f8d332bea37a9f6ca55747cc8a252a2898d971c7",
+      361276
+    ],
+    "models/action_2.npz": [
+      "e9fd2ce12d0babb419bf6eaff70b1ffbf7c5639619d74c9ab3932079d554ac43",
+      361268
+    ],
+    "models/ambience_1.npz": [
+      "10392a3bc00c57c83117c3437ad5a18d1ea43f29fc1ebe11a9a42c32c71320a2",
+      325128
+    ],
+    "models/arc_1.npz": [
+      "423a3d533b4c937fe811c7dafddb08a15b14841fd25971a36bc2117280e9ca8c",
+      985447
+    ],
+    "models/arc_2.npz": [
+      "438d95b1c70ff027c8e4c66f92b0c8997f4247bd0a2ac5f947149b34d67d69bd",
+      985649
+    ],
+    "models/bass_1.npz": [
+      "91a54331745e06c1e648eba5d2167d9581feca02b889a9f077535f4016fc370c",
+      563587
+    ],
+    "models/body_1.npz": [
+      "b9dbbf742c92c9ee33aba6929ec2265d3e83d74a451ba0b4e488c755c70ad67f",
+      276131
+    ],
+    "models/body_2.npz": [
+      "1c6dedc275458e174e98e240cc62115204e18dc3a10980129ea1c249e2251380",
+      263384
+    ],
+    "models/breath.npz": [
+      "9b6863cba20eb2e70e3e5dbb85bda035ec0a7d5a8f12cd3d82aa77d1b34827bb",
+      124280
+    ],
+    "models/brush.npz": [
+      "e6b433953ec481aaaa8814b579dae18da7484be8ee995b5b06feb2589324da6d",
+      428090
+    ],
+    "models/cabinet_clean.npz": [
+      "599653d89e351247043812c54297a599f21ada209c9c97d136f76b1aa9b4cbc6",
+      16908
+    ],
+    "models/cabinet_vintage.npz": [
+      "6fd7ac93f03c027090d114f6436c41b9b6729f7a534f0b3bf24f5960b7507090",
+      16783
+    ],
+    "models/cantus_1.npz": [
+      "38148fb82ec9a8d96a54a03bd5a1bb7ab39e4558cbc5cdb47ccb09de090a847a",
+      212315
+    ],
+    "models/cantus_2.npz": [
+      "11ad8fe1bb5378d40adc94e592087c7844ae4e639263473817bcb4d2602eaaa1",
+      212811
+    ],
+    "models/changes_1.npz": [
+      "4c067623dee17a4508c3de4457d65c9e815819e862b30cd0ac4cec878a87f778",
+      692204
+    ],
+    "models/channel_1.npz": [
+      "bce802ef62e1c1acbbb2313ac58745d8c9e96948d56c5d74edcdb37b5d6d0dc7",
+      180865
+    ],
+    "models/colour_motion_1.npz": [
+      "540d31023cb8669e0f44bd85f631e6040e738034b60d61094c16f62e74075bfc",
+      16990
+    ],
+    "models/combo.npz": [
+      "f080083bb33544c4b8a2bd9271e754ea681d6f9cfc81ce85342e1b6005fa4272",
+      16857
+    ],
+    "models/contact.npz": [
+      "38cd4a8ad001bdef9471d5283239e479ecc59092cf9d5e8d425cc136c1eb0157",
+      470024
+    ],
+    "models/continuum_1.npz": [
+      "cd5f67b560f76b29e728ad850169a38acef1271b6ce6b8cebabd2958ee62b8b2",
+      3329829
+    ],
+    "models/course_1.npz": [
+      "f3e3d327bd86ee8ca2742b5b4dc9ede6d460fa703de7356e5ceedc1ad94de9b1",
+      392735
+    ],
+    "models/course_2.npz": [
+      "406f0566ca96663e27bc02422b5fe81115d8285c86aed1a1e657c3e48aa184a5",
+      271021
+    ],
+    "models/decay_1.npz": [
+      "1a3168be4029ac8a8df2ce3d832b1c1f861b046a8cbd1cbd1caffd8746be6f14",
+      160409
+    ],
+    "models/demix_1.npz": [
+      "e9a6a58c243c85dbc2777aba783091cdaf27a34663d6a2f454ed141fa8f96a1d",
+      371878
+    ],
+    "models/development_1.npz": [
+      "e8d92193672558f735d4f2b330faf176c8ca82c18fcbba4a08e9979a58713429",
+      754600
+    ],
+    "models/dialogue.npz": [
+      "4ed43a1b914d51d895f8d317e9befc36129079f81121f5c3c3beae590b48ae97",
+      2051921
+    ],
+    "models/distance_1.npz": [
+      "7ccd2f0d7d53c4b1364603cb27f4aac8b5a6e82886c176f43adf2ab1b838cc26",
+      215524
+    ],
+    "models/duo_a.npz": [
+      "7c6714f255f53df0350fd75030acf6fe6ecff80e9087ec92b84f6cad745be6d9",
+      3248894
+    ],
+    "models/ear.npz": [
+      "6c9f71c2be33d63764d0a827c201329e146815464da75c9274def47defe63468",
+      809612
+    ],
+    "models/ensemble.npz": [
+      "2437d893af843ff890ec6f9b2eb52158a35d4ff057399e384d135e54613fad9a",
+      2045660
+    ],
+    "models/filament_1.npz": [
+      "5d4fe3603e422a4bea24d36fc5dfab894a8dee67ae3490d873c3484bb66b3276",
+      338379
+    ],
+    "models/fret_pressure_1.npz": [
+      "d1ca6ef714c49c8c643c8db6cc40d91bd52ebe1a584b59908d7c573dfeefab60",
+      86988
+    ],
+    "models/fretting_1.npz": [
+      "3dba6cdcee9ab313998f410d97aa47d6fb3e47a70043d26d5c61a1e3950462cc",
+      32239
+    ],
+    "models/fretting_2.npz": [
+      "9bf40b47f2a3fb98a5d8d3d740b91f021cf97b8567f8795d562773a5646504d8",
+      55735
+    ],
+    "models/fretting_3.npz": [
+      "760a32a6ea30d8273ca511e3c69b88128134b1daded61a0979e6e4e67d2003f7",
+      55730
+    ],
+    "models/grip_1.npz": [
+      "0ee2f6d5edd5a73e3f8d899c32dece07358296321f6a38509fea3fbd9e360da0",
+      95881
+    ],
+    "models/grips.npz": [
+      "b321cbad644dfe195b645cb3cb67054cf97ce432f390e42c5d5421f7cbcf072a",
+      34625
+    ],
+    "models/hand.npz": [
+      "80676290a4e771c0d80564266a51f4feaa22c2585f3cb8b0f607075369ccc510",
+      377794
+    ],
+    "models/handprint_1.npz": [
+      "448951ca2ac0b84195b617e1038bd2677eac0464a7438fc836af4b1c84b632b9",
+      31631
+    ],
+    "models/harmony.npz": [
+      "7e34eec0a9285961be75187e2cacc94739d6ae554121d38a44d1dccf7724606c",
+      3660
+    ],
+    "models/instrument.npz": [
+      "70047a52f950b27d212988b0198cce61e46e4551be979119284568378b8529a1",
+      97850
+    ],
+    "models/interplay_1.npz": [
+      "bd21283a2e984e2c5d40b389cf23a01bf479e42a986d2d74bbee18498b2d3b2d",
+      126892
+    ],
+    "models/lift_1.npz": [
+      "553cc69e2cf72529375ac55e54c10235915fc2e6feff15a3e93031d0d819ce8b",
+      201544
+    ],
+    "models/motion_1.npz": [
+      "e193c73ab228d96347e1d4a103839d30e0f80b9377c7f6b0103165034df11f44",
+      83666
+    ],
+    "models/nail_1.npz": [
+      "6cccc17a7aad6fa603245415f42d9d5f584194388d185ea72e5afe1107938b68",
+      711326
+    ],
+    "models/nail_2.npz": [
+      "ec1ac2a3b0f1b77f323a883d8b3f48bfd8e162cacbe01ce9f95196f82b966760",
+      709986
+    ],
+    "models/next_contact_1.npz": [
+      "432ed3e79a82c4cbeb2de47e6dfbd0f3313797d94985d403671da97b247e33aa",
+      236805
+    ],
+    "models/next_total_1.npz": [
+      "8944f6c0043dfa129b6961ce257310af5b7524ae859ea4740f7a9b6761c7fd3f",
+      160636
+    ],
+    "models/nuance_1.npz": [
+      "70d570a543ccca182c9230e8d2656382caff1d516b077e161ed6b5700ec297b3",
+      244843
+    ],
+    "models/nylon_body.npz": [
+      "28033848826ba4fe33fd4fb020ffc5d2a484fcebe27784b8d807312fde794306",
+      479258
+    ],
+    "models/overdrive.npz": [
+      "11620c26e691f1d57f35e9108f9c2d323d66234e77149f52a1c06204b87c0ab9",
+      235749
+    ],
+    "models/paired_1.npz": [
+      "991974327c8cdf2fe640da98e9d4fa35b4f49fda2d20e1ad7be0f4b229366783",
+      2045708
+    ],
+    "models/palette.npz": [
+      "59acba2c2c1b0c3bcd79cd8a4a1b1c302c46a196589d191674c148efbb32a386",
+      319695
+    ],
+    "models/partial_1.npz": [
+      "449fe0260aeee41098a0bdf72dc744955465ff40144c893fd262d064c0d12095",
+      852372
+    ],
+    "models/partner_1.npz": [
+      "09c3b1e8e48f34f8709738c39761fca442b2f7dba0c57f80469970d3c86f2937",
+      2163065
+    ],
+    "models/passage_1.npz": [
+      "dd65ca364f87d42401ee50e97e42cc1eea007a0a6aa9830a80ab0d16fcf48373",
+      438719
+    ],
+    "models/patience.npz": [
+      "86be68cf5745fd3a65de87c45311a5033681f8e7cf851e01b98b495ff5e59600",
+      124469
+    ],
+    "models/pedals_1.npz": [
+      "fcda433d3a1e5534a632367086d457e575706bc928971f84a15dd889abfd3da0",
+      54433
+    ],
+    "models/phrase_gate_1.npz": [
+      "329ac71dd9940482a23f7202901888820c0100a6ee059f7d4abb119c75fa19c9",
+      1342
+    ],
+    "models/phrase_gate_spread_1.npz": [
+      "6e17b4a332e2bb00590e4f8d28675164eb384ac40f0985d16eb57eaea6449ff3",
+      2741
+    ],
+    "models/phrasing.npz": [
+      "7be16ca7d56abc1a1f297a7e889ab978adc37d6ff0c9d593148d283a257f9cab",
+      279456
+    ],
+    "models/pocket.npz": [
+      "29a05d7e18443518f5d367732cbea5edd7d1b03c14c605d94b6269c483f1f045",
+      13961
+    ],
+    "models/position_1.npz": [
+      "69350310290e1f529c71edfab42e3a6b3e71044c4111f70f85f1eb90f7446fb2",
+      43847
+    ],
+    "models/pressure_1.npz": [
+      "9edf8ef83a9698d47527420c6395e7884f274d9413d8032389242d27857951b4",
+      1274574
+    ],
+    "models/pulse_1.npz": [
+      "51915058d27a31fd2f6dde052496156243541f0a96c2db55ae3b7a2787683a33",
+      145231
+    ],
+    "models/radiation_1.npz": [
+      "c695f286bafa678aca2ba6a1e3e35f1c400b2a997cf290853b6b00793b765db8",
+      1059564
+    ],
+    "models/radiation_2.npz": [
+      "f8ea940e691b1f71dd7e348dc985df55f451f4b85f69427f580a0f58f3a25dfe",
+      1059463
+    ],
+    "models/rake_1.npz": [
+      "1f8ae6a15907fe894d84f4c26a99797cb65ef213bc963e29642e6cf4822a7285",
+      150834
+    ],
+    "models/recall_1.npz": [
+      "d0de7fdb495889e23b95272d97f47f32130cdae8e4abdf12a5981babf5006129",
+      42959
+    ],
+    "models/reflections.npz": [
+      "6b02b9190f3dbfd2c83fcc8e24703c2d525f47bb69021b0dd9628c40f541c271",
+      521569
+    ],
+    "models/registers_1.npz": [
+      "786b65f292c7acec69fa03940a195acaa7e48ef30427ed337f515ca6c7282049",
+      178599
+    ],
+    "models/registers_2.npz": [
+      "461836a75859db56b52fc92dde575977d66d1f05c595e565638061da203b603b",
+      178653
+    ],
+    "models/relation_1.npz": [
+      "fb7d0d669332ff0d313883fc76d9b00e190f580337be101e7f4661b234aaa262",
+      878528
+    ],
+    "models/release_1.npz": [
+      "0ebba3d56fab16a6e03af896b992ecbfe433c752ce7bf21ed925025f40dd3a02",
+      206288
+    ],
+    "models/release_field_1.npz": [
+      "9141c2bac8fd06f326149bc28fbf687e538520b07133be7b19018613033ee95a",
+      4214
+    ],
+    "models/residue_1.npz": [
+      "90146a7119cd6772037ade26c5c159cb2d9ea6b420fb8f6680e62eade7231205",
+      909299
+    ],
+    "models/rest_ear_1.npz": [
+      "d55b9789a6e0e12f5527ac1dffc501d64d01624f6b9dd0d7e0aa8ead779f6956",
+      212058
+    ],
+    "models/rhythm_1.npz": [
+      "5a44112daba5789cf66ac6c7bd1f2f3904954ef6da708942e51a567f19b7b539",
+      2048880
+    ],
+    "models/sound_1.npz": [
+      "db71fd425426552a244b88b4d6641f6646bd67bf5de197dde88333d724ae7896",
+      479080
+    ],
+    "models/sound_2.npz": [
+      "f111cb165877ecc3f8ec3eec73716163ce48a1ee3a2f1772509858ced1788a72",
+      479609
+    ],
+    "models/sound_3.npz": [
+      "6af7cb6f39d2d9f4e1a199be46b90781b953e61651b8ddff4afab88843d35e69",
+      479980
+    ],
+    "models/sound_4.npz": [
+      "8510e8bc416ebbc5df8976caf45c3c47d0b9d7feb52a359a84184b3acac3dcc1",
+      480011
+    ],
+    "models/steadiness_1.npz": [
+      "d8595a46a7ad98b1f12d3c676f0c325da63ebb5722256ae8c522307734efbec8",
+      8290
+    ],
+    "models/steadiness_2.npz": [
+      "a3a9d079423de0191336f3dc116075fba839791bf8191cb5898559e0dae53466",
+      13100
+    ],
+    "models/string_hold_1.npz": [
+      "7af3d0b4c9a03fcc8195c3c2616745f69f6a0a5e3ee2cf5fcd8b7f1b5ffdc625",
+      81685
+    ],
+    "models/strings.npz": [
+      "7dbda72f2382d0b73a3e8f053417d060775f650653e469d4e8110972861a0280",
+      288882
+    ],
+    "models/surface_1.npz": [
+      "2647869477487799cc6627ca2352d77f748c058ab13e4ed97cb11e7e04eeb261",
+      363649
+    ],
+    "models/toneprint_1.npz": [
+      "907c09b827cb5b4d8d7ac3e6aaf2199aa90998025b99959d6a28d0a50ec8b24c",
+      2457
+    ],
+    "models/touchmap_1.npz": [
+      "d622ab3dbdb8394cbd49ade32f39e07dc06f736de696ec5cb605aecc343ab743",
+      1387447
+    ],
+    "models/voiced_1.npz": [
+      "9c1cb422ab12ca3bf4d4dd63936bce4abccd5a1ab07e9622e638ade8157494d3",
+      693349
+    ],
+    "models/voices_1.npz": [
+      "71efaeaf9cea5da01eb38c6526d36a1d7264943a6e6abedecca479aea81a8cf4",
+      808762
+    ],
+    "models/waiting_1.npz": [
+      "a2495be79f20ba672bf041058740ce1750418e04e1fb4155f6924916ea969657",
+      243269
+    ],
+    "models/limits.json": [
+      "61cb16d0f04fea24d0f6a8b4a919dfe016c32b768b3d8384c7f3e265b05410b7",
+      578
+    ],
+    "models/repairs.json": [
+      "6dfc37fde611162f27d500dd0fcba1cee8f4e8592e7feda9fbe6cbc1f801b753",
+      16140
+    ],
+    "models/ringout.json": [
+      "2086c03332ac716f1e593efe9cbc92280725c5fb196f715aedde34ecc33d9dea",
+      1223
+    ],
+    "examples/groove/input.wav": [
+      "01f2aa034cf7d7497f377a1d4cdaf10f8a73f1fdd33c634737fd3f15a40f250e",
+      960542
+    ],
+    "examples/groove/performance.json": [
+      "ff413007b9d27dc28e2d894b17b5de4bd79d21f6903fe711ef871a755cd87448",
+      112
+    ],
+    "examples/groove/reply.wav": [
+      "c3fb41fb568465879ed205f3d9b833b8198347d8772844753e228c708a24b5c2",
+      994940
+    ],
+    "examples/dance/input.wav": [
+      "69844329f15e5915ca0dd33363bd665230abfcc61a638bd57207f716e845a66a",
+      1005524
+    ],
+    "examples/fingerstyle/input.wav": [
+      "8fe414a39b767c52fad49f47252bc96e15bf227edfabf3d647b674809271af4e",
+      939374
+    ],
+    "examples/fingerstyle/performance.json": [
+      "234b9cf450eb8bd1884ac0927688134d61cdff1fbd69b443659058787b892b8d",
+      115
+    ],
+    "examples/fingerstyle/reply.wav": [
+      "87220a691b31196ef494d15ac12d135cc46410d8595e58f2937cc74bbc853013",
+      959702
+    ],
+    "examples/bend/input.wav": [
+      "1cfbf125ff250df67e83619753ba9564a3ad9fb6ba15b89ae6cd496ecd3b154e",
+      174680
+    ],
+    "examples/bend/performance.json": [
+      "8c462b58a0cca54943e30662ded48a26548f364013817461ec9416e82a0a18d7",
+      115
+    ],
+    "examples/bend/reply.wav": [
+      "216c52b7dcf8b1c66335015fd35d09660f41fc7c531ce8eebdaa72beab9413ee",
+      358484
+    ],
+    "examples/electric/input.wav": [
+      "eab61e66e47950975a1a26a918f71585dadf4ab018274e7b2bc2a02318d7351c",
+      68178
+    ],
+    "examples/electric/performance.json": [
+      "1091c092eae19e2bf9328faceee5063302a22b61ee74d133eff1b6184857addf",
+      122
+    ],
+    "examples/electric/reply.wav": [
+      "87f127326749cfe5ac530a481fa9fec9c3050a6fb132ff645e52770c91a0f65c",
+      176216
+    ],
+    "examples/drive/input.wav": [
+      "37951e105476ac6ee6a3992cd94266ac41a6c4976a125b97b149e5a92b791ecf",
+      499724
+    ],
+    "examples/drive/performance.json": [
+      "fd86d291265b468a45bcf7f3f1d42a6f5fa9f60dd8dc9d7a5d33944b39344b97",
+      114
+    ],
+    "examples/drive/reply.wav": [
+      "5a911c224772a8eb26e29746e64dd895789ee013aba333dc799e5d02c9ab4672",
+      447164
+    ],
+    "examples/rapid/input.wav": [
+      "e8e1aee119f0419d53c2ef4d705f435f00689635469956edad3cebc792e9c146",
+      190124
+    ],
+    "examples/rapid/performance.json": [
+      "d34313af3de0408c7563140d3d86017d414603d2b8b3f73c6e34e6c851426094",
+      116
+    ],
+    "examples/rapid/reply.wav": [
+      "e650bf249c3b0195334976d8905a54bf3e0453d513a3c5ddb657ef6aefd5952c",
+      298952
+    ],
+    "examples/double/input.wav": [
+      "4c2db50536a93e57dc94adcbc7dffa09eb27fcc7d612b89cdd3a623a3e4f22bd",
+      45044
+    ],
+    "examples/double/performance.json": [
+      "23b3daa934d195e8af0526fa97bc71efaccbf388e73668f513deaedb7a61eea7",
+      116
+    ],
+    "examples/double/reply.wav": [
+      "160a1c5455246183ec6a25240c5cb775c03d6693c5b5fc16fb1a334b7e2cc7b0",
+      84390
+    ],
+    "examples/triple/input.wav": [
+      "922a6921fc062cd1cd14951031ebdc7bef283be93d6a6e0fbb3405e3135b7138",
+      48644
+    ],
+    "examples/triple/performance.json": [
+      "95780b3f1e6ab7a12795964ad9f084eb1b7b246408a9fe74cf41b44a2771f1c4",
+      116
+    ],
+    "examples/triple/reply.wav": [
+      "b7dfa131e22f2be2019b4c4c7e00c29b57d0f49b20c071d98920dbfa95ec0d70",
+      95040
+    ],
+    "examples/string-skips/input.wav": [
+      "d46223497ece8f3e0beef62411a64abef85cceb0f0671c3faa6fac4e4318bd95",
+      402812
+    ],
+    "examples/string-skips/performance.json": [
+      "d193e97a329ce7759b750dee954ad0b8a2970402545fcb8e2ba89399ba1665ce",
+      118
+    ],
+    "examples/string-skips/reply.wav": [
+      "f8cc26031936bc986b5c22752144776ffa2fc522361d9abf0b85ce6fa840dd57",
+      387330
+    ],
+    "examples/eight-strokes/input.wav": [
+      "6d0343b26e85ef16eaedb69c27c57b73e7156e4e39c06c82a48d28d8d2a013e0",
+      529964
+    ],
+    "examples/eight-strokes/performance.json": [
+      "ab752154a654021c010c2ddb6ae57743027089b375427e5cd0711e60a0df107b",
+      116
+    ],
+    "examples/eight-strokes/reply.wav": [
+      "b88635f21bb1dd74b897ba2c62a753b296f547cafb398263ac0bb678618f7e9e",
+      547808
+    ]
+  }
+}

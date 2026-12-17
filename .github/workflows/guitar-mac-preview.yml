@@ -1,0 +1,105 @@
+name: Guitar V2 • Mac package
+on:
+  push:
+    branches: [preview/guitar-studio-v2]
+    paths: ['guitar-studio-v2/**', '.github/workflows/guitar-mac-preview.yml']
+permissions: {}
+concurrency: guitar-studio-v2-preview-1
+jobs:
+  assemble:
+    if: github.repository == 'MickeyWzt/real-time-midi-call-response'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write # the verified instrument asset is on an unpublished draft
+    outputs:
+      sha: ${{ steps.bundle.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: guitar-studio-v2
+      - name: Fetch the fixed data asset from the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/485836922" --jq '.draft' | grep -x true
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/893979668" -H "Accept: application/octet-stream" > "$RUNNER_TEMP/data.zip"
+      - name: Check source digests and assemble universal offline ZIP
+        id: bundle
+        run: |
+          set -euo pipefail
+          bash -n guitar-studio-v2/启动浮音吉他.command
+          python3 guitar-studio-v2/build_mac.py "$RUNNER_TEMP/data.zip" "$RUNNER_TEMP/deps"
+          echo "sha=$(sha256sum Fuyin-Guitar-V2-Mac.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-zip
+          path: Fuyin-Guitar-V2-Mac.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  test:
+    needs: assemble
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            chip: arm64
+          - runner: macos-15-intel
+            chip: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 14
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-zip
+      - name: Extract with ditto, launch twice and check all eleven examples
+        env:
+          EXPECTED: ${{ needs.assemble.outputs.sha }}
+          CHIP: ${{ matrix.chip }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$CHIP"
+          echo "$EXPECTED  Fuyin-Guitar-V2-Mac.zip" | shasum -a 256 -c -
+          ditto -x -k Fuyin-Guitar-V2-Mac.zip "$RUNNER_TEMP/试琴 Mac"
+          cd "$RUNNER_TEMP/试琴 Mac/Fuyin-Guitar-V2-Mac"
+          test -x ./启动浮音吉他.command
+          ./启动浮音吉他.command --check
+          ./启动浮音吉他.command --no-browser > "$RUNNER_TEMP/boot.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for n in {1..80}; do
+            url=$(grep -Eo 'http://127\.0\.0\.1:[0-9]+/' "$RUNNER_TEMP/boot.log" | head -1 || true)
+            if [ -n "$url" ]; then break; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/boot.log"
+          test -n "$url"
+          curl --noproxy '*' --fail --silent --show-error "$url" -o "$RUNNER_TEMP/home.html"
+          grep -q '吉他工作室' "$RUNNER_TEMP/home.html"
+          echo "Mac $CHIP second launch OK"
+  attach:
+    needs: [assemble, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-zip
+      - name: Attach only the tested ZIP to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.assemble.outputs.sha }}
+        run: |
+          set -euo pipefail
+          echo "$EXPECTED  Fuyin-Guitar-V2-Mac.zip" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/releases/485836922" --jq '.draft' | grep -x true
+          gh release upload guitar-studio-v2-preview.1 Fuyin-Guitar-V2-Mac.zip --repo "$GITHUB_REPOSITORY"
+          gh api "repos/$GITHUB_REPOSITORY/releases/485836922" --jq '.assets[] | [.name,.size,.digest] | @tsv'

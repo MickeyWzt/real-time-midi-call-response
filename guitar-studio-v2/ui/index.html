@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="session" content="__SESSION_KEY__">
+<title>浮音 · 吉他工作室</title>
+<link rel="stylesheet" href="/studio.css">
+<script defer src="/graphics.js"></script>
+<script defer src="/studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="wordmark"><svg class="mark" width="44" height="38" viewBox="0 0 44 38" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-width="3.2"><path d="M3 24c7 0 7-14 14-14s7 14 13 14c4 0 6-4 10-4"/><path d="M7 30c7 0 7-14 14-14 6 0 7 14 13 14"/><path d="M11 18C18 18 18 4 25 4s7 14 15 14" opacity=".68"/></g></svg><strong>浮音</strong><span>吉他工作室</span><small>2</small></div>
+  <span class="spacer"></span>
+  <span class="secure"><i data-ico="lock"></i>仅本机</span>
+  <button id="help" class="plain" title="使用说明"><i data-ico="question"></i><span>使用说明</span></button>
+  <button id="setup" class="accent"><i data-ico="jack"></i>现场合奏</button>
+  <button id="stop" class="danger" hidden><i data-ico="stop"></i>停止合奏</button>
+</header>
+<main>
+  <aside class="library">
+    <div class="libTop">
+      <div class="libHeading"><h2>录音台</h2><button id="clear" class="square plain" aria-label="清空会话" title="清空会话"><i data-ico="trash"></i></button></div>
+      <button id="import" class="import"><i data-ico="plus"></i>导入录音</button>
+      <input id="file" type="file" accept="audio/*,.wav,.flac,.ogg,.mp3,.aiff,.aif" multiple hidden>
+      <div class="switch" id="tabs" aria-label="录音来源"><button aria-pressed="true" data-tab="library">素材</button><button data-tab="history" aria-pressed="false">本场 <span id="historyCount">0</span></button></div>
+    </div>
+    <div class="list" id="sampleList"></div>
+    <div class="list" id="historyList" hidden></div>
+    <p class="libNote">可拖入多段录音<br>每段最长 6 分钟</p>
+  </aside>
+  <section class="workspace">
+    <div class="liveBar" id="liveBar" hidden>
+      <div class="liveHead"><span class="onAir"></span><b id="stage" role="status">聆听中</b><span id="rounds"></span><span class="spacer"></span><button id="cue"><i data-ico="step"></i><span>请接句</span></button></div>
+      <div class="meters"><span>输入</span><div class="meter"><div id="signal"></div></div><output id="level">−96 dB</output><i data-ico="volume"></i><label for="liveGain">回应</label><input type="range" id="liveGain" min="0" max="100" value="48"></div>
+      <div id="health"></div>
+    </div>
+    <section id="monitorView" hidden>
+      <div class="timeline panel">
+        <div class="waveTop"><span class="tag call">你的输入</span><span class="tag answer">现场输出</span><span class="spacer"></span><time id="liveTime">0:00</time></div>
+        <canvas id="rolling" aria-label="最近八秒的输入和输出电平"></canvas>
+        <div class="fretInfo"><span id="tip">开始弹奏，等候接句</span><span>最近 8 秒</span></div>
+      </div>
+      <div class="performance">
+        <div class="fretTop"><h2>回应指板</h2><span class="spacer"></span><span id="playing"></span><b id="sounding"></b></div>
+        <div class="board panel"><canvas id="liveBoard" role="img" aria-label="现场回应指板"></canvas>
+          <div class="fretInfo"><span id="markLive">听到回应时显示指法</span><span id="pulseLive"></span></div>
+        </div>
+      </div>
+    </section>
+    <div class="summary">
+      <div><div class="meta" id="meta">本机工作室</div><h1 id="title">新演奏</h1></div>
+      <span class="spacer"></span>
+      <button id="save" disabled><i data-ico="save"></i><span>保存音轨</span></button>
+    </div>
+    <div class="timeline panel">
+      <div class="waveTop">
+        <span class="tag call">原句</span><span class="tag answer" id="answerLegend">回应</span><span class="spacer"></span>
+        <div class="selectCompact"><select id="track" aria-label="试听音轨" disabled>
+          <option value="dialogue">原句 + 回应</option><option value="input">仅原句</option><option value="reply">仅回应</option><option value="prior">原句 + 旧版</option><option value="legacy">仅旧版回应</option>
+        </select></div>
+      </div>
+      <div class="scope" id="scope">
+        <canvas id="wave" role="slider" aria-label="音轨时间位置" tabindex="0" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"></canvas>
+        <div id="cursor"></div><span id="hoverTime" hidden></span>
+        <div id="empty" class="empty">点选一段素材或拖入你的录音</div>
+      </div>
+      <div class="transport">
+        <button class="square plain" id="restart" aria-label="回到开头" title="回到开头" disabled><i data-ico="restart"></i></button>
+        <button id="play" aria-label="播放" class="play" title="播放或暂停（空格）" disabled><i data-ico="play"></i></button>
+        <button class="square plain" aria-pressed="false" id="loop" title="循环" aria-label="循环" disabled><i data-ico="loop"></i></button>
+        <time id="now">0:00.0</time><span class="duration" id="duration">/ 0:00.0</span>
+        <span class="spacer"></span>
+        <button class="square plain" id="mute" title="预听静音" aria-label="预听静音"><i data-ico="volume"></i></button>
+        <input id="volume" aria-label="预听音量" type="range" min="0" max="100" value="68">
+      </div>
+      <div class="progress" id="processing" hidden><span class="spinner"></span><span id="working" role="status"></span><button id="cancel" class="plain">取消</button></div>
+    </div>
+    <div class="flags" id="flags" aria-live="polite"></div>
+    <div class="performance" id="performance">
+      <div class="fretTop"><h2>指板</h2>
+        <div class="switch" id="side" aria-label="指板声部"><button data-side="call" aria-pressed="true">原句</button><button data-side="answer" aria-pressed="false">回应</button></div>
+        <span class="spacer"></span>
+        <span id="gesture"></span><b id="note">—</b>
+      </div>
+      <div class="board panel"><canvas id="fret" role="img" aria-label="吉他六弦指法示意"></canvas>
+        <div class="fretInfo"><span id="position">从上到下 1 至 6 弦</span><span id="timing"></span></div>
+      </div>
+      <div class="rail" id="rail">
+        <button class="plain square" id="back" aria-label="上一触弦"><i data-ico="left"></i></button>
+        <div id="hits"></div>
+        <button class="plain square" id="forward" aria-label="下一触弦"><i data-ico="right"></i></button>
+      </div>
+    </div>
+    <div class="empty panel old" id="old" hidden>当前为旧版录音对照，仅提供声音回放。</div>
+    <div id="exporter" hidden><span id="tape"></span><span class="spacer"></span><button id="export"><i data-ico="save"></i>保存整场</button></div>
+    <div class="saved" id="folder" hidden><span id="folderText"></span><button class="plain square" id="copy" aria-label="复制路径" title="复制路径"><i data-ico="copy"></i></button></div>
+  </section>
+  <aside class="controls">
+    <h2><i data-ico="tune"></i>演奏设置</h2>
+    <div class="form">
+      <label>回应方式</label>
+      <div class="switch" id="modes">
+        <button data-mode="answer" aria-pressed="true">对答</button><button data-mode="space" aria-pressed="false">留白</button><button data-mode="develop" aria-pressed="false">发展</button>
+      </div>
+      <p class="hint" id="modeHint">承接原句的重音和旋律走向。</p>
+    </div>
+    <div class="form">
+      <label for="tone">琴与音色</label>
+      <div class="toneRow"><select id="tone">
+        <option value="auto">听原句，自动跟随</option><option value="electric">电吉他 · 清音</option><option value="crunch">电吉他 · 过载</option><option value="drive">电吉他 · 失真</option>
+        <option value="steel">木吉他 · 钢弦</option><option value="nylon">古典吉他 · 尼龙弦</option><option value="delay">电吉他 · 延迟</option><option value="reverb">电吉他 · 混响</option><option value="chorus">电吉他 · 合唱</option>
+      </select><span id="referenceInfo" role="status" hidden></span><button id="pin" aria-pressed="false" aria-label="锁定当前音色" title="锁定当前音色" class="square" disabled><i data-ico="unlock"></i></button></div>
+      <button id="calibrate" class="wide" aria-haspopup="dialog">认识你的吉他</button>
+    </div>
+    <div class="form">
+      <label for="pacing">接句时机</label>
+      <select id="pacing"><option value="natural">跟随呼吸</option><option value="patient">耐心等候</option><option value="quick">紧凑</option><option value="manual">现场手动示意</option></select>
+      <p class="hint" id="pacingHint" hidden>文件接句使用跟随呼吸。</p>
+    </div>
+    <label class="check"><input type="checkbox" id="continue"><span class="toggle"></span>延续上一轮<span class="spacer"></span><span id="count" class="subtle">0 轮</span></label>
+    <button id="vary" class="wide" disabled><i data-ico="shuffle"></i>换一种回应</button>
+    <section class="reading" id="reading">
+      <div class="subHead"><h2>乐句观察</h2><span class="spacer"></span><span class="subtle">估计值</span></div>
+      <div id="stats"></div>
+      <p id="role"></p>
+    </section>
+  </aside>
+</main>
+<dialog id="toneDialog" aria-labelledby="toneHeading">
+  <div class="dialogHead"><h2 id="toneHeading">认识你的吉他</h2><span class="spacer"></span><button id="toneClose" class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
+  <p class="line">保持演奏时的拾音器和效果器设置。从最粗到最细分开拨六根空弦，每根响一秒。再轻、重各弹几个音，扫一个和弦，等尾音落下。</p>
+  <div class="openNotes" aria-label="标准调弦，从六弦到一弦"><span>E₂</span><span>A₂</span><span>D₃</span><span>G₃</span><span>B₃</span><span>E₄</span></div>
+  <div class="form"><label for="toneFamily">琴种<span class="subtle">效果从录音估计</span></label>
+    <select id="toneFamily"><option value="auto">自动辨认</option><option value="electric">电吉他</option><option value="steel">钢弦木吉他</option><option value="nylon">古典吉他</option></select>
+  </div>
+  <div class="toneInputs">
+    <div class="form"><label for="toneDevice">吉他输入</label><select id="toneDevice" disabled></select></div>
+    <div class="form"><label for="toneChannel">通道</label><select id="toneChannel" disabled></select></div>
+  </div>
+  <div class="toneButtons">
+    <button id="toneRecord" disabled>开始录音</button>
+    <button id="toneImport">导入参考录音</button>
+    <input id="toneFile" type="file" accept=".wav,.flac,.ogg,.mp3" hidden>
+  </div>
+  <progress id="toneMeter" max="1" value="0" aria-label="输入峰值" hidden></progress>
+  <p id="toneMessage" class="line" role="status">建议 12 至 18 秒，最长 24 秒。参考录音只在本机临时使用，不计入对话。</p>
+  <section id="audition" hidden>
+    <h3>听听像不像</h3>
+    <p class="line">两版试音都弹六根空弦和 Em。换琴或调整效果器后，可重新校准。</p>
+    <div class="toneButtons"><button data-audition="original">参考原声</button><button data-audition="old">校准前</button><button data-audition="new">校准后</button></div>
+    <audio id="toneAudio" controls preload="none"></audio>
+    <p class="line">两版都会锁定这把琴。自由演奏提取时，校准后有时会更偏。请按听感选择。</p>
+    <div class="toneButtons"><button id="toneBase">用校准前</button><button class="accent" id="toneApply">用校准后</button></div>
+  </section>
+  <button class="plain wide" id="toneCancel">暂不使用</button>
+</dialog>
+<dialog id="gear">
+  <form id="gearForm">
+    <div class="dialogHead"><h2>现场合奏</h2><span class="spacer"></span><button type="button" id="refresh" class="plain" title="刷新音频设备"><i data-ico="refresh"></i>刷新</button><button type="button" class="plain square" data-close aria-label="关闭"><i data-ico="close"></i></button></div>
+    <p class="line">建议接入耳机与声卡。输入和输出请选择同一类驱动。Mac 选择 Core Audio，Windows 优先选择 WASAPI。</p>
+    <div class="form"><label for="input">吉他输入</label><select id="input" required></select></div>
+    <div class="form"><label for="output">回应输出</label><select id="output" required></select></div>
+    <div class="grid2">
+      <div class="form"><label for="channel">输入通道</label><select id="channel" required></select></div>
+      <div class="form"><label for="monitor">监听方式</label><select id="monitor"><option value="headphones">耳机或直录</option><option value="speakers">外放 · 回声检测</option></select></div>
+      <div class="form"><label for="policy">合奏方式</label><select id="policy"><option value="dialogue">等我弹完再回应</option><option value="together">持续演奏时加入伴奏</option></select></div>
+      <div class="form"><label for="gate">起音门限 <output id="gateValue">−48 dB</output></label><input type="range" id="gate" min="-79" max="-21" value="-48"></div>
+    </div>
+    <div class="form"><label for="gain">现场回应音量 <output id="gainValue">48%</output></label><input type="range" id="gain" min="0" max="100" value="48"></div>
+    <label class="check"><input type="checkbox" id="record"><span class="toggle"></span>保留最近 10 分钟合奏与分轨</label>
+    <p class="line" id="sessionHint">点击开始后才打开输入。现场会保留最近的接句，整场录音可选，手动保存才会写入磁盘。</p>
+    <p id="deviceStatus" role="status"></p>
+    <button id="start" class="accent wide" disabled><i data-ico="jack"></i>打开输入，开始合奏</button>
+  </form>
+</dialog>
+<dialog id="guide">
+  <div class="dialogHead"><h2>演奏指南</h2><span class="spacer"></span><button data-close class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
+  <h3>从一小句开始</h3><p>可以导入 WAV、FLAC、MP3 或 OGG。多选会按文件顺序接句。打开「延续上一轮」后，下一段会延用当前历史。关闭时每段各自开始，现场合奏仍会记住本场各轮。</p>
+  <h3>调好听感，再换一种回应</h3><p>模式、琴种和时机对下一次生成生效。点锁可跨轮保留当前音色特征。换回应会保留原句和上一轮之前的上下文。本场列表可回到较早的录音，最多保留 32 组，长录音会更少。</p>
+  <h3>现场怎么接句</h3><p>先选择琴和监听，调低回应音量。输入偏弱时调低门限，底噪触发时调高。自动模式下，听到你继续弹奏时会尽量等候或收声。手动模式请按空格交棒。外放有串音风险，耳机更稳妥。</p>
+  <h3>听辨与导出</h3><p>点波形定位，空格播放或暂停。指板显示推测的弦品和动作，原句可能有多种合法指法。调性、速度和起音都有误差，短句尤其如此。旧版录音保留原有交接。保存音轨可导出 24 位 WAV 和演奏记录。现场回放按轮重建，含插话的实际混合请用整场录音。</p>
+  <h3>本机隐私</h3><p>关闭工作室前先停止合奏并保存需要的内容。清空会话只释放内存中的历史和现场录音，已导出的文件不会被删除。录音和模型均留在本机。</p>
+</dialog>
+<dialog id="confirm"><div class="dialogHead"><h2 id="confirmTitle">清空本场</h2></div><p id="confirmText"></p><div class="buttons"><button data-close>取消</button><button class="accent" id="confirmYes">确认</button></div></dialog>
+<div id="drop" hidden><i data-ico="plus"></i>松开以导入录音</div>
+<output id="notice" role="status" hidden></output>
+</body>
+</html>
