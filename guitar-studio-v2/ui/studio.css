@@ -254,3 +254,52 @@ dialog .check{margin:15px 0 0}
 }
 @media(max-width:375px){.wordmark span,#volume{display:none}.switch button{padding:0 5px}.duration{font-size:10px}.tag{gap:4px}.waveTop{padding-inline:8px;gap:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#bookLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16ch}
+#openDrums,#openBook{background:#202824;color:var(--light);gap:7px;padding-inline:12px}
+#openDrums i,#openBook i{color:var(--mint)}
+#openDrums:hover,#openBook:hover{border-color:var(--mint)}
+.tempoLine,#createRig,#bookItems>div,.beatMeter{display:flex;align-items:center;gap:10px;margin:15px 0}
+.tempoLine .check{margin:0}
+.tempoLine button,#bookItems button{padding-inline:10px;height:32px}
+#kitSummary,#policyHint,#bookInfo,#beatNow{font-size:12px;color:var(--mint)}
+#beatNow{font:14px var(--mono)}
+#kit input[type=number],#songbook input[type=text]{border:1px solid #3c4741;border-radius:7px;background:#101613;padding:8px 10px}
+#bpm{width:85px;font:21px var(--mono);color:var(--orange)}
+.beatMeter{margin:24px 0 20px;gap:7px}
+.beatMeter i{background:#333f39;flex:1;height:8px;border-radius:3px}
+.beatMeter .now{background:var(--mint)}.beatMeter .now:first-child{background:var(--orange)}
+#songbook{width:min(590px,94vw)}
+#songbook summary{cursor:pointer;color:var(--orange);padding:13px 0 4px}
+#songbook details{margin-bottom:10px}
+#createRig input{width:100%}
+#learnedStats{padding:10px 13px;color:var(--mint);background:#202d26;font-size:13px;border-radius:8px;line-height:2}
+#rigPane .dialogHead{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#rigPane .check{margin-top:11px}
+#libraryAudio,#replayAudio{width:100%;height:40px;margin:10px 0}
+#bookItems{overflow:auto;max-height:clamp(140px,27vh,310px);color:var(--soft);font-size:13px;padding:6px 0}
+#bookItems>div{margin:0;padding:9px 0;border-bottom:1px solid var(--line);gap:5px}
+#bookItems>div>div{flex:1;min-width:0}
+#bookItems b,#bookItems small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bookItems b{color:var(--ink);font-weight:500}
+#bookItems small{font-size:12px}
+#bookItems button:last-child,.erase{color:var(--bad);background:none;border-color:transparent}
+#drumStrip input{max-width:120px}
+#exporter,.liveHead{flex-wrap:wrap}
+@media(max-width:980px){.secure{display:none}header{gap:8px}}
+@media(max-width:780px){
+  #openDrums i,#openBook i,.wordmark span{display:none}
+  #openDrums,#openBook{padding-inline:8px}
+  #bookLabel{max-width:11ch}
+}
+@media(max-width:580px){
+  #openBook i,#openDrums i{display:inline-flex}
+  #drumLabel,#bookLabel{display:none}
+  #createRig{flex-direction:column;align-items:stretch;margin:8px 0}
+  #bookItems button{padding:0 6px;font-size:12px}
+  #bookItems>div{flex-wrap:wrap}
+  #bookItems>div>div{min-width:100%}
+  #kitSummary{max-width:120px}
+  #songbook .plain{font-size:12px;padding:0 4px}
+  #openDrums,#openBook,#help,#setup,#stop{padding:0 8px}
+}
+@media(max-width:355px){.wordmark strong{display:none}}

@@ -80,7 +80,7 @@ function state(){
   $('pin').disabled=blocked||(!loaded&&!current.locked);
   $('calibrate').disabled=blocked||current.revision<0;
   for(const id of ['back','forward','restart','loop'])$(id).disabled=blocked||!loaded;
-  for(const id of ['setup','pacing','continue','import','clear','export'])$(id).disabled=blocked;
+  for(const id of ['setup','pacing','continue','import','clear','export','openBook','openDrums','replay'])$(id).disabled=blocked;
   $('tone').disabled=blocked||current.locked;
   $('play').disabled=blocked||!loaded||!ready;
   $('stop').hidden=!live.connected;$('setup').hidden=!!live.connected;
@@ -150,6 +150,7 @@ function showFolder(s){
 function accept(r,reset=true){
   if(!r||r.revision<current.revision)return;
   current=r;
+  bookStatus(r.book);
   if(r.loaded){
     set('title',r.name);
     const f=bank.find(v=>v.id===r.source);
@@ -454,11 +455,7 @@ $('liveGain').oninput=()=>{
 event('refresh',devices);
 function showGear(){
   if(busy||live.connected)return;
-  player.pause();
-  const s=($('continue').checked&&current.loaded?'将从第 '+(current.count+1)+' 轮接下去。':'现场从第一轮开始。')+
-    (val('pacing')==='manual'?'按空格交棒。':'')+
-    '点击开始后才打开输入。接句保存在内存里，整场录音可选，手动保存才会写入磁盘。';
-  set('sessionHint',s);$('gear').showModal();devices()
+  player.pause();stopDrums();syncKit();gearHint();$('gear').showModal();devices()
 }
 event('setup',()=>{
   if(live.recorded&&!live.saved_session)confirmAction('上一场还未导出','新合奏会覆盖上一场的整场录音。要放弃未保存的整场录音，继续打开设置吗？',showGear);
@@ -496,10 +493,10 @@ function liveDrawing(info){
     const now=d.elapsed+delta-(info.latencies?.[1]||0)/1000;
     const k=d.events.findLastIndex(t=>t.start<=now);
     const t=d.events[k];
-    set('sounding',t?.name||'');
-    set('playing',t?(t.direction?(t.direction==='up'?'↑ 上扫':'↓ 下扫'):actions[t.action]||'拨弦'):'');
-    set('markLive',t?t.strings.map(s=>s.string+'弦'+(s.fret===0?'空弦':s.fret+'品')).join('  '):'回应时显示弦位与动作');
-    set('pulseLive',d.bpm?d.key+' · '+d.bpm+' BPM':'');
+    set('sounding',info.band?.chord||t?.name||'');
+    set('playing',info.band?'伴奏和声':t?(t.direction?(t.direction==='up'?'↑ 上扫':'↓ 下扫'):actions[t.action]||'拨弦'):'');
+    set('markLive',info.band?'按空格暂停或恢复伴奏':t?t.strings.map(s=>s.string+'弦'+(s.fret===0?'空弦':s.fret+'品')).join('  '):'回应时显示弦位与动作');
+    set('pulseLive',info.band?info.band.bpm+' BPM':d.bpm?d.key+' · '+d.bpm+' BPM':'');
     drawFret($('liveBoard'),t,'answer',t?now-t.start:0,k>0?d.events.slice(0,k).reverse():[]);
     if(d.events.length&&delta<.285)boardFrame=requestAnimationFrame(draw)
   }
@@ -508,6 +505,7 @@ function liveDrawing(info){
 function updateLive(info){
   const changed=!!info.connected!==!!live.connected;
   live=info;
+  if(info.book)bookStatus(info.book);
   $('liveBar').hidden=!live.connected;
   $('monitorView').hidden=!live.connected;
   document.body.classList.toggle('connected',!!live.connected);
@@ -516,10 +514,15 @@ function updateLive(info){
   if(!live.connected&&live.recorded)set('tape',(live.truncated?'最近 ':'现场 ')+stamp(live.tape_seconds,0)+(live.saved_session?' · 已保存':' · 尚未保存'));
   if(live.connected){
     if(!player.paused)player.pause();
-    set('stage',phases[info.status]||'等待');
+    set('stage',info.band?.status||phases[info.status]||'等待');
+    $('drumStrip').hidden=!info.drums;
+    if(info.drums){
+      set('beatNow',info.drums.bpm+' BPM　'+Array.from({length:info.drums.beats},(_,i)=>i+1===info.drums.beat?'●':'○').join('  '));
+      if(changed)$('drumGain').value=Math.round(info.drums.volume*100);
+    }
     const active=['responding','accompanying'].includes(info.status);
-    $('cue').querySelector('span').textContent=active?'收声':'请接句';
-    set('rounds','第 '+(info.count+1)+' 轮'+(info.recorded?' · 录音 '+stamp(info.tape_seconds,0):''));
+    $('cue').querySelector('span').textContent=info.band?(info.band.muted?'恢复伴奏':'暂停伴奏'):active?'收声':'请接句';
+    set('rounds',(info.band?'同步伴奏 · '+info.band.hits+' 次拨弦':'第 '+(info.count+1)+' 轮')+(info.recorded?' · 录音 '+stamp(info.tape_seconds,0):''));
     liveDrawing(info);
     set('level',Math.round(info.level)+' dB');
     $('signal').style.width=clamp((info.level+74)*100/74,0,100)+'%';
@@ -531,6 +534,7 @@ function updateLive(info){
     if(info.clipped)parts.push('输入过载，请减小增益');
     if(info.xruns||info.drops||info.clock_gaps)parts.push('音频流有中断');
     if(info.message)parts.push(info.message);
+    if(info.book?.rig&&info.book.note)parts.push(info.book.note);
     $('health').classList.toggle('error',!!info.clipped||info.status==='error');
     set('health',parts.join(' · '));
   }
@@ -544,6 +548,7 @@ $('gearForm').onsubmit=async e=>{
   e.preventDefault();if(pendingStart||$('start').disabled)return;
   pendingStart=true;
   const payload=options();
+  payload.drums=kitOptions();
   for(const k of ['input','output','channel','monitor','policy','gate'])payload[k]=val(k);
   payload.record=$('record').checked;payload.gain=Number(val('gain'))/100;
   $('start').disabled=true;set('deviceStatus','正在连接输入与输出…');
@@ -742,4 +747,203 @@ window.addEventListener('pagehide',()=>{
   if(toneWork||draft)fetch('/api/'+(toneWork?'stop':'discard-tone'),{
     method:'POST',keepalive:true,headers:{'X-Guitar-Session':token},body:JSON.stringify({draft})}).catch(()=>{})
 });
+// Rhythm practice and stage output use the same two bars. Only the stage opens a sound device.
+let kitContext,kitSource,kitOutput,kitStart=0,kitFrame,kitTicket=0,kitTimer,taps=[];
+function kitOptions(){
+  return {style:val('pattern'),bpm:Math.round(clamp(Number(val('bpm'))||100,40,220)),
+          enabled:$('withKit').checked,volume:Number(val('kitVol'))/100}
+}
+function gearHint(){
+  const sync=val('policy')==='together',rig=current.book?.rig;
+  set('policyHint',sync?'边弹边伴奏。'+($('liveKit').checked?'跟随鼓机拍点。':'从设定速度开始，听到稳定起音后跟拍。')+'空格暂停或恢复。':
+      ($('continue').checked&&current.loaded?'从第 '+(current.count+1)+' 轮接下去。':'从第一轮开始。')+(val('pacing')==='manual'?'按空格交棒。':'等你留出空隙后回应。'));
+  set('sessionHint',rig?.learning?'个人库将学习现场演奏'+(rig.keep?'并保存你的原声。':'，仅保存特征。'):'本场不会新增个人资料。'+
+      '勾选保留合奏后可以回听，导出后文件会留在本机。')
+}
+function syncKit(){
+  const k=kitOptions();
+  $('liveKit').checked=k.enabled;
+  set('kitSummary',$('pattern').selectedOptions[0].textContent+' · '+k.bpm+' BPM');
+  set('drumLabel',k.enabled?'鼓机 · '+k.bpm:'鼓机');
+  $('beatMeter').lastElementChild.hidden=k.style==='waltz';
+  gearHint()
+}
+function stopDrums(){
+  clearTimeout(kitTimer);++kitTicket;cancelAnimationFrame(kitFrame);
+  if(kitSource){kitSource.stop();kitSource.disconnect();kitSource=null}
+  qa('#beatMeter i').forEach(x=>x.classList.remove('now'));
+  set('auditionDrums','开始练习')
+}
+async function startDrums(){
+  stopDrums();const ticket=kitTicket,k=kitOptions();
+  set('auditionDrums','停止练习');
+  try{
+    if(!kitContext){
+      kitContext=new (window.AudioContext||window.webkitAudioContext)();
+      kitOutput=kitContext.createGain();kitOutput.connect(kitContext.destination)
+    }
+    await kitContext.resume();
+    const blob=await request('drums?style='+k.style+'&bpm='+k.bpm,undefined,true);
+    const buf=await kitContext.decodeAudioData(await blob.arrayBuffer());
+    if(ticket!==kitTicket)return;
+    kitSource=kitContext.createBufferSource();kitSource.loop=true;kitSource.buffer=buf;
+    kitOutput.gain.value=kitOptions().volume;kitSource.connect(kitOutput);
+    kitStart=kitContext.currentTime;kitSource.start(kitStart);
+    const lamps=qa('#beatMeter i');
+    function blink(){
+      const beat=Math.floor((kitContext.currentTime-kitStart)*k.bpm/60)%(k.style==='waltz'?3:4);
+      lamps.forEach((lamp,i)=>lamp.classList.toggle('now',i===beat));
+      kitFrame=requestAnimationFrame(blink)
+    }
+    blink()
+  }catch(e){if(ticket===kitTicket){stopDrums();set('drumHint',e.message)}}
+}
+function adjustKit(){
+  syncKit();clearTimeout(kitTimer);
+  if($('auditionDrums').textContent==='停止练习')kitTimer=setTimeout(startDrums,180)
+}
+event('auditionDrums',()=>$('auditionDrums').textContent==='停止练习'?stopDrums():startDrums());
+for(const id of ['openDrums','kitSetup'])event(id,()=>{player.pause();syncKit();$('kit').showModal()});
+$('kit').onclose=()=>{stopDrums();syncKit()};
+$('policy').onchange=gearHint;
+$('pattern').onchange=adjustKit;
+$('speedDial').oninput=()=>{$('bpm').value=val('speedDial');adjustKit()};
+$('bpm').onchange=()=>{$('speedDial').value=$('bpm').value=kitOptions().bpm;adjustKit()};
+$('withKit').onchange=syncKit;
+$('liveKit').onchange=()=>{$('withKit').checked=$('liveKit').checked;syncKit()};
+$('kitVol').oninput=()=>{
+  set('kitLevel',val('kitVol')+'%');
+  if(kitOutput)kitOutput.gain.setTargetAtTime(kitOptions().volume,kitContext.currentTime,.015)
+};
+$('drumGain').oninput=()=>{
+  $('kitVol').value=val('drumGain');$('kitVol').oninput();
+  request('drum-gain',{volume:kitOptions().volume}).catch(e=>notify(e.message,true))
+};
+event('tapTempo',()=>{
+  const at=performance.now();
+  if(at-taps.at(-1)>1650)taps=[];
+  taps=[...taps.slice(-5),at];
+  if(taps.length>=2){
+    const spans=taps.slice(1).map((v,i)=>v-taps[i]).sort((a,b)=>a-b);
+    $('bpm').value=Math.round(60000/spans[Math.floor(spans.length/2)]);$('bpm').onchange()
+  }
+});
+// Local personal library. A page reload reflects the server-side selection.
+let selectedBook=null,bookTimer,bookBusy=false,bookPage=0;
+function bookStatus(book){
+  if(!book)return;
+  const rig=book.rig;
+  set('bookLabel',rig?rig.player+' · '+rig.guitar:'个人音乐库');
+  $('openBook').title=rig?rig.player+' · '+rig.guitar+(rig.learning?' · 正在学习':' · 暂停学习'):'个人音乐库';
+  if(current)current.book=book
+}
+function releaseClip(e){
+  e.pause();if(e.src)URL.revokeObjectURL(e.src);e.removeAttribute('src');e.load()
+}
+async function playClip(e,path,dialog){
+  player.pause();releaseClip(e);
+  const id=String(Number(e.dataset.ticket||0)+1);e.dataset.ticket=id;
+  const blob=await request(path,undefined,true);
+  if(!dialog.open||e.dataset.ticket!==id)return;
+  e.hidden=false;e.src=URL.createObjectURL(blob);await e.play()
+}
+event('replay',async()=>{
+  $('replayDialog').showModal();
+  try{await playClip($('replayAudio'),'replay',$('replayDialog'))}
+  catch(e){$('replayDialog').close();notify(e.message,true)}
+});
+$('replayDialog').onclose=()=>releaseClip($('replayAudio'));
+function bookInfo(text,error=false){
+  set('bookInfo',text);$('bookInfo').classList.toggle('error',error)
+}
+async function refreshLibrary(){
+  clearTimeout(bookTimer);
+  const b=await request('library?page='+bookPage);
+  if(!$('songbook').open)return;
+  selectedBook=b;bookStatus(b);
+  const rig=b.rig,stats=b.stats;
+  $('rig').replaceChildren(new Option('访客 · 不读取或写入习惯','0'));
+  for(const r of b.rigs)$('rig').add(new Option(r.player+' · '+r.guitar+'　'+r.total+' 段',r.id));
+  $('musicians').replaceChildren(...[...new Set(b.rigs.map(r=>r.player))].map(x=>new Option(x,x)));
+  $('rig').value=rig?.id||0;$('rigPane').hidden=!rig;
+  bookInfo(b.pending?'还有 '+b.pending+' 段正在分析…':b.note);
+  if(b.pending)bookTimer=setTimeout(()=>refreshLibrary().catch(e=>bookInfo(e.message,true)),650);
+  if(!rig)return;
+  const pages=Math.max(1,Math.ceil(b.rigs.find(r=>r.id===rig.id).total/50));
+  if(bookPage>=pages){bookPage=pages-1;return refreshLibrary()}
+  $('bookPages').hidden=pages===1;$('bookPrev').disabled=!bookPage;$('bookNext').disabled=bookPage>=pages-1;
+  set('bookPage',(bookPage+1)+' / '+pages);
+  $('matchRig').checked=!!rig.matching;
+  $('learn').checked=!!rig.learning;$('keepAudio').checked=!!rig.keep;$('learnImports').checked=!!rig.imports;
+  $('keepAudio').disabled=$('learnImports').disabled=!rig.learning;
+  const summary=['乐手习惯 · '+stats.phrases+' 段'];
+  if(stats.bpm)summary.push('常用速度 '+stats.bpm+' BPM');
+  if(stats.gate!=null)summary.push('持音占比 '+stats.gate+'%');
+  summary.push('音色参考 · '+stats.matched+' 段'+(stats.family?' '+instruments[stats.family]:''));
+  set('learnedStats',summary.join('　'));
+  set('bookSpace','全库原声 '+(b.used/1048576).toFixed(1)+' / '+Math.round(b.limit/1048576)+' MB。满后仅存特征，不覆盖旧录音。');
+  const list=$('bookItems');list.replaceChildren();
+  if(!b.items.length)list.textContent='还没有录音。开始现场合奏或开启导入学习。';
+  for(const item of b.items){
+    const entry=document.createElement('div'),body=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small');
+    name.textContent=item.title+' · '+item.seconds+' 秒';
+    detail.textContent=item.stamp.slice(5,16)+' · '+(item.reason||'已学习')+(item.playable?'':' · 仅特征');
+    body.append(name,detail);entry.append(body);
+    const button=(text,fn)=>{
+      const el=document.createElement('button');el.textContent=text;el.onclick=fn;entry.append(el)
+    };
+    if(item.playable){
+      button('原声',()=>playClip($('libraryAudio'),'original?rig='+rig.id+'&item='+item.id,$('songbook')).catch(e=>bookInfo(e.message,true)));
+      button('再接句',()=>{
+        $('songbook').close();run('聆听库中原声',()=>request('revisit',{...options(),rig:rig.id,item:item.id}))
+      })
+    }
+    button('移除',()=>confirmAction('移除这次演奏？','删除这段库内原声和特征，并重新计算习惯。已导出的文件会保留。',()=>editBook('erase',{item:item.id})));
+    list.append(entry)
+  }
+}
+async function editBook(action,data={}){
+  if(bookBusy)return;
+  bookBusy=true;
+  try{
+    const switching=['create','select','delete'].includes(action);
+    releaseClip($('libraryAudio'));$('libraryAudio').hidden=true;
+    const r=await request('book',{rig:selectedBook?.rig?.id,...data,action});
+    accept(r,switching);
+    if(switching){
+      bookPage=0;
+      $('newRig').open=false;$('continue').checked=false;$('instrument').value='';
+      $('musician').value=r.book.rig?.player||'';tabSet('library');await poll(true)
+    }
+    await refreshLibrary()
+  }catch(e){bookInfo(e.message,true)}
+  finally{bookBusy=false}
+}
+function switchRig(action,data){
+  const proceed=()=>editBook(action,data);
+  if(current.history?.some(t=>!t.exported&&!t.source)||live.recorded&&!live.saved_session||current.locked){
+    $('rig').value=selectedBook?.rig?.id||0;
+    confirmAction('切换演奏资料？','切换会清空本场接句、临时录音和音色锁定。个人库与已导出的文件会保留。',proceed)
+  }else proceed()
+}
+for(const [id,offset] of [['bookNext',1],['bookPrev',-1]])event(id,()=>{
+  bookPage+=offset;refreshLibrary().catch(e=>bookInfo(e.message,true))
+});
+event('openBook',async()=>{
+  bookPage=0;
+  player.pause();$('songbook').showModal();
+  try{
+    await refreshLibrary();
+    $('newRig').open=!selectedBook.rigs.length;$('musician').value=selectedBook.rig?.player||''
+  }catch(e){bookInfo(e.message,true)}
+});
+$('songbook').onclose=()=>{releaseClip($('libraryAudio'));$('libraryAudio').hidden=true;clearTimeout(bookTimer)};
+$('rig').onchange=()=>switchRig('select',{rig:Number(val('rig'))});
+$('createRig').onsubmit=e=>{e.preventDefault();switchRig('create',{player:val('musician'),guitar:val('instrument')})};
+for(const id of ['learn','keepAudio','learnImports','matchRig'])$(id).onchange=()=>editBook('settings',{
+  learning:$('learn').checked,keep:$('keepAudio').checked,imports:$('learnImports').checked,matching:$('matchRig').checked
+});
+event('resetTone',()=>confirmAction('重置这把琴的音色？','将从后续演奏重新积累音色。录音和演奏习惯会保留。',()=>editBook('forget')));
+event('deleteRig',()=>confirmAction('删除当前吉他分组？','删除该组全部库内原声和学习记录，并清空本场临时录音。其他分组和已导出文件会保留。',()=>editBook('delete')));
+syncKit();
 boot();

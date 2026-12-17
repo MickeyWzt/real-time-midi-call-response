@@ -88,6 +88,19 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.send(200,dict(examples=catalog(),result=studio.describe(),live=studio.live.snapshot()))
         if path=='/api/result':
             return self.send(200,studio.describe())
+        if path=='/api/library':
+            return self.send(200,studio.book.listing(args.get('page',0)))
+        if path=='/api/replay':
+            return self.send(200,studio.live.replay(),'audio/wav')
+        if path=='/api/drums':
+            from .drums import Drums,Rhythm
+            from .engine import wav
+            d=Drums(Rhythm.parse({**args,'enabled':True}),48000)
+            return self.send(200,wav(d.audio[:round(d.period)],48000,'PCM_16'),'audio/wav')
+        if path=='/api/original':
+            from .engine import wav
+            x,s,_=studio.book.read(args['rig'],args['item'])
+            return self.send(200,wav(x,s,'PCM_16'),'audio/wav')
         if path=='/api/preview':
             return self.send(200,studio.preview(args.get('draft'),args.get('voice')),'audio/wav')
         if path=='/api/audio':

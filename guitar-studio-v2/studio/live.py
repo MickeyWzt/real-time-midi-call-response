@@ -11,6 +11,7 @@ import soundfile as sf
 from .engine import warmup,TAKES,as_json
 from .transport import Deck
 from .exchange import Exchange,Controls
+from .drums import Drums,Rhythm
 
 HOST = ('Windows WASAPI','ASIO','Core Audio','ALSA','MME','Windows DirectSound')
 
@@ -48,7 +49,7 @@ def choose(devs, input_id, output_id):
         raise ValueError('找不到所选音频设备，请检查接线并刷新。')
     src,dst=selected(input_id,'input'), selected(output_id,'output')
     if src['host']!=dst['host']:
-        raise ValueError('输入与输出请使用同一类驱动。Mac 选 Core Audio，Windows 可选 WASAPI。')
+        raise ValueError('输入和输出须使用同一种音频接口，例如 Core Audio 或 WASAPI。')
     rates=[s for s in src['rates'] if s in dst['rates']]
     if not rates:
         raise ValueError('输入与输出没有共同的采样率，请检查设备设置。')
@@ -70,7 +71,7 @@ class Live:
         self.cue=threading.Event()
         self.stop_version=0
 
-    def start(self,settings,on_result,context=None,reference=None):
+    def start(self,settings,on_result,context=None,reference=None,*,book=None):
         import sounddevice as sd
         controls=Controls(mode=settings.get('mode','answer'),tone=settings.get('tone','auto'),
             pacing=settings.get('pacing','natural'),gate=float(settings.get('gate',-48.)),
@@ -81,6 +82,7 @@ class Live:
         sr,ins,outs=choose(devices(),src,dst)
         channel=int(settings.get('channel',0))
         gain=float(settings.get('gain',.52))
+        rhythm=Rhythm.parse(settings.get('drums',{}))
         if not (0<=channel<ins):raise ValueError('输入通道不可用。')
         if not 0.<=gain<=1.:raise ValueError('回应音量无效。')
         warmup()
@@ -89,9 +91,10 @@ class Live:
             if self.stream is not None:raise ValueError('请先结束正在进行的演奏。')
             self.failure='';self.cue.clear();self.end.clear()
             deck=Deck(sr,channel,gain)
+            if rhythm.enabled or controls.policy=='together':deck.drums=Drums(rhythm,sr)
             pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='guitar-phrase')
             try:
-                worker=Exchange(deck,controls,pool,on_result,context=context,reference=reference)
+                worker=Exchange(deck,controls,pool,on_result,context=context,reference=reference,book=book)
                 stream=sd.Stream(device=(src,dst),samplerate=sr,channels=(ins,outs),
                     blocksize=0,dtype='float32',latency='low',callback=deck.callback)
                 self.stream=stream
@@ -133,6 +136,12 @@ class Live:
         if self.deck:self.deck.gain=level
         return dict(gain=level)
 
+    def drum_level(self,value):
+        level=float(value)
+        if not 0.<=level<=1.:raise ValueError('鼓机音量无效。')
+        if self.deck and self.deck.drums:self.deck.drums.volume=level
+        return dict(volume=level)
+
     def turn_now(self):
         if not self.stream or self.end.is_set():raise ValueError('请先打开现场演奏。')
         self.cue.set()
@@ -152,6 +161,7 @@ class Live:
 
     def stop(self):
         with self.lock:
+            session=self.stream is not None
             self.stop_version+=1
             self.end.set()
             if self.deck:self.deck.closed=True
@@ -163,10 +173,27 @@ class Live:
                 self.stream=None
             if self.thread is not None and self.thread is not threading.current_thread():
                 self.thread.join(timeout=2.0)
+            if session and self.worker and (not self.thread or not self.thread.is_alive()):
+                self.worker.finish_capture()
             self.thread=None
             if self.pool is not None:
                 self.pool.shutdown(wait=False,cancel_futures=True)
             self.pool=None
+
+    def replay(self):
+        from .engine import wav
+        with self.lock:
+            if self.stream is not None or not self.worker or not self.worker.tape or not self.worker.tape.written:
+                raise ValueError('请先录下整场并停止现场合奏。')
+            tape=self.worker.tape
+            pieces=[]
+            left=self.worker.sr*45
+            for pair in reversed(list(tape.chunks())):
+                if left<=0:break
+                block=pair[-left:]
+                pieces.append(np.sum(block.astype('f'),axis=1)/65536.)
+                left-=len(block)
+            return wav(np.concatenate(pieces[::-1]),self.worker.sr,'PCM_16')
 
     def save_session(self,folder=TAKES):
         with self.lock:

@@ -47,6 +47,37 @@ def check():
             x,s=sf.read(io.BytesIO(read("api/audio?track=dialogue&rev="+str(result["revision"]),hdr)))
             assert len(x)>s and np.isfinite(x).all() and np.max(abs(x))>.001
             print("Local UI / WAV OK",len(x),s,flush=True)
+            assert "个人音乐库" in html and "我弹旋律，AI 同步伴奏" in html
+            drum,s=sf.read(io.BytesIO(read("api/drums?style=bossa&bpm=100",hdr)))
+            assert s==48000 and len(drum)==230400 and np.max(abs(drum))>.02
+            post=lambda path,**kv:json.loads(read("api/"+path,hdr,json.dumps(kv).encode()))
+            first=post("book",action="create",player="Test",guitar="Blue")
+            key=first["book"]["rig"]["id"]
+            post("book",action="settings",rig=key,learning=True,keep=True,imports=True,matching=True)
+            result=json.loads(read("api/upload?name=rapid",hdr,(ROOT/"examples/rapid/input.wav").read_bytes()))
+            assert result["book"]["stats"]["phrases"]==1 and result["book"]["stats"]["matched"]==1,result["book"]
+            original=read(f"api/original?rig={key}&item=1",hdr)
+            assert original[:4]==b"RIFF"
+            assert post("revisit",rig=key,item=1)["search"]["personal_touch"]["phrases"]==1
+            post("book",action="delete",rig=key)
+            assert not json.loads(read("api/library",hdr))["rigs"]
+            from studio.exchange import Exchange,Controls
+            from studio.drums import Drums,Rhythm
+            from studio.features import change_rate,mono
+            from studio.transport import Deck
+            x,sr=engine.read_audio(ROOT/"examples/fingerstyle/input.wav")
+            y=change_rate(mono(x),sr,48000)
+            deck=Deck(48000)
+            deck.drums=Drums(Rhythm("bossa",100,True,.4),48000)
+            session=Exchange(deck,Controls(policy="together"),None,None)
+            for i in range(0,len(y),512):
+                part=y[i:i+512,None]
+                out=np.zeros((len(part),2),'f')
+                deck.callback(part,out,len(part))
+                session.process(*deck.events.get_nowait())
+                assert np.isfinite(out).all()
+            assert session.band.hits>=5 and not session.submitted
+            print("Drum kit / local musician archive / live simulation OK",session.band.hits,flush=True)
         finally:
             server.shutdown()
             worker.join(4)

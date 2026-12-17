@@ -12,6 +12,7 @@ from .engine import TAKES,Context,respond,read_audio,wav,join
 from .library import sample
 from .live import Live,devices
 from . import calibration
+from .musicbook import MusicBook
 
 def peaks(x,n=1780):
     if x is None or len(x)<1:return []
@@ -53,6 +54,7 @@ class Studio:
         self.revision=0;self.number=0
         self.current=None
         self.takes=Path(takes)
+        self.book=MusicBook(None if self.takes==TAKES else self.takes/'library')
         self.token=secrets.token_hex(24)
         self.last_seen=time.monotonic()
         self.has_client=False
@@ -84,7 +86,7 @@ class Studio:
     def describe(self):
         with self.lock:
             take=self.current
-            result=dict(revision=self.revision,loaded=take is not None,count=self.context.count,
+            result=dict(revision=self.revision,loaded=take is not None,count=self.context.count,book=self.book.summary(),
                         reference=calibration.details(self.reference) if self.reference else None,
                         locked=self.reference is not None,history=[t.entry() for t in reversed(self.history.values())])
         if take is not None:
@@ -105,7 +107,7 @@ class Studio:
             rec=self.recorder
             if self.draft and self.draft['expires']<time.monotonic():
                 self.draft=None
-        return dict(revision=self.revision,calibrating=rec.meter if rec else None,**self.live.snapshot())
+        return dict(revision=self.revision,book=self.book.summary(),calibrating=rec.meter if rec else None,**self.live.snapshot())
 
     def _draft(self, token):
         d=self.draft
@@ -159,6 +161,8 @@ class Studio:
         elif path=='/api/upload':
             x,s=read_audio(io.BytesIO(body))
             title=Path(str(opts.get('name','吉他录音'))).stem[:96] or '吉他录音'
+        elif path=='/api/revisit':
+            x,s,title=self.book.read(opts['rig'],opts['item'])
         elif path=='/api/vary':
             prev=self._check(int(opts.get('rev',-1)))
             r=prev.result
@@ -170,9 +174,12 @@ class Studio:
         if pacing=='manual':pacing='natural'
         take=respond(x,s,mode,seed,name=title,context=before,tone=str(opts.get('tone','auto')),
                      pacing=pacing,reference=self.reference,events=events,cancelled=self.abort.is_set,completed=True,
-                     support=str(opts.get('support','')).lower()=='true')
+                     support=str(opts.get('support','')).lower()=='true',
+                     personal=self.book.memory if source is None else None)
         if analysis is not None:take.analysis=analysis.copy()
         if self.abort.is_set():raise ValueError('已取消接句。')
+        if path=='/api/upload' and self.book.owner and self.book.owner['imports']:
+            self.book.save(title,x,s,take.observation)
         self._accept(take,source,old,gap,before)
         return self.describe()
 
@@ -183,6 +190,7 @@ class Studio:
             self.live.stop()
             return self.status()
         if path=='/api/gain':return self.live.set_gain(opts['gain'])
+        if path=='/api/drum-gain':return self.live.drum_level(opts['volume'])
         if path=='/api/end-calibration':
             with self.lock:
                 if self.recorder:self.recorder.done.set()
@@ -205,13 +213,26 @@ class Studio:
                     nonlocal current
                     self._accept(r,before=current)
                     current=self.context
-                self.live.start(opts,add_live,current,self.reference)
+                    if r.observation is not None:
+                        self.book.save(r.name,r.audio,r.rate,r.observation,background=True)
+                self.live.start(opts,add_live,current,self.reference,book=self.book)
                 return self.status()
             if path=='/api/save':
                 take=self._check(int(opts.get('rev',-1)))
                 if not take.saved:take.saved=take.result.save(self.takes)
                 return dict(folder=str(take.saved))
             if self.live.stream is not None:raise ValueError('请先停止现场合奏。')
+            if path=='/api/book':
+                self.book.edit(opts)
+                switching=opts.get('action') in ('create','select','delete')
+                if switching:self.live.clear()
+                with self.lock:
+                    if switching:
+                        self.current=self.reference=self.draft=None
+                        self.history.clear()
+                        self.context=Context()
+                    self.revision+=1
+                return self.describe()
             if path in ('/api/calibrate','/api/record-tone'):
                 return self._prepare_tone(path,opts,body)
             if path=='/api/use-tone':

@@ -28,7 +28,7 @@ from .handoff import Handoff,decide,PACING
 from .recovery import full_scale_fraction,recover_chord
 from . import ghost,dynamics,meter
 
-VERSION='2.0.0'
+VERSION='2.0.0-preview.2'
 TAKES=ROOT/'takes'
 MAX_SECONDS=360
 GAP=.32
@@ -170,6 +170,8 @@ class Result:
     live:dict|None=None
     played:int|None=None
     completed:bool=False
+    observation:dict|None=None
+    measured_profile:Profile|None=None
 
     @property
     def audible(self):
@@ -189,7 +191,7 @@ class Result:
         return ' '.join(tips)
 
     def commit(self,context):
-        return context.commit(self.events,self.plan,self.profile,self.played,
+        return context.commit(self.events,self.plan,self.measured_profile or self.profile,self.played,
                 False if self.live and self.live.get('interrupted') else None)
 
     def track(self,kind):
@@ -238,7 +240,8 @@ class Result:
 
 def respond(audio,sr,mode='answer',seed=0,*,name='吉他',context=None,tone='auto',pacing='natural',
             events=None,gate_db=-58.,prior=None,cache=None,support=False,manual=False,reference=None,cancelled=None,
-            launch=None,completed=False,connected=True,match_tone=True,shared_pulse=True,natural_voice=True):
+            launch=None,completed=False,connected=True,match_tone=True,shared_pulse=True,natural_voice=True,
+            personal=None):
     def fresh():
         if cancelled is not None and cancelled():raise InterruptedError('演奏已继续')
     fresh()
@@ -283,6 +286,15 @@ def respond(audio,sr,mode='answer',seed=0,*,name='吉他',context=None,tone='aut
     taps=ghost.estimate(mono(x),sr,events)
     analysis['faint_contacts']=[t.public() for t in taps]
     profile=infer_profile(x,sr,events,previous=previous,selection=tone,touches=taps)
+    measured=profile if personal is not None and reference is None else None
+    observation=None
+    if personal is not None:
+        from .personal import observe
+        from .timefeel import feel_from
+        observation=observe(x,sr,events,profile,feel_from(events,acoustic=pulse),full,reference is not None)
+        profile=personal.apply(profile,observation)
+        analysis['personal']=dict(used=len(personal.styles),similar=observation.get('nearby',0),
+                                  skipped=observation['reason'])
     if reference is not None:
         # A player can explicitly retain a captured timbre but still change
         # loudness, tuning, technique, key and pulse from one turn to the next.
@@ -321,6 +333,8 @@ def respond(audio,sr,mode='answer',seed=0,*,name='吉他',context=None,tone='aut
     if shared_pulse:
         from . import phrase_clock
         plan,handoff=phrase_clock.arrange(plan,events,handoff,len(x)/sr,source=(x,sr))
+    if personal is not None:
+        plan=personal.express(plan,events)
     t3=time.perf_counter()
     fresh()
     gap=(round(handoff.requested*sr)-len(x))/sr
@@ -331,7 +345,8 @@ def respond(audio,sr,mode='answer',seed=0,*,name='吉他',context=None,tone='aut
         elapsed=dict(listen=1000*(t1-t0),tone=1000*(t2-t1),compose=1000*(t3-t2),
                      render=1000*(t4-t3),total=1000*(t4-t0))
         return Result(x,int(sr),events,plan,reply,routes,elapsed,str(name)[:110],profile,
-                      handoff,analysis,max(0.,gap),full_scale=full,completed=bool(completed))
+                      handoff,analysis,max(0.,gap),full_scale=full,completed=bool(completed),
+                      observation=observation,measured_profile=measured)
     lead=None
     def publish(audio,log,stop):
         nonlocal lead

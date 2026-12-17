@@ -44,6 +44,20 @@ class Deck:
         self.ack=0
         self.fade=max(1,round(.016*sr))
         self.recent=deque(maxlen=60)
+        self.drums=None
+        self.band_notes=()
+
+    def release_band(self):
+        # Called by the worker, never by the sound device.
+        now=self.now
+        tail=[]
+        for at,x in self.band_notes:
+            n=now-at
+            if 0<=n<len(x):
+                y=x[n:n+self.fade].copy()
+                y*=np.linspace(1.,0.,len(y),dtype='f')
+                tail.append((now,y))
+        self.band_notes=tuple(tail)
 
     def bind(self,slot):
         if self.slot is not None:raise RuntimeError('上一轮仍在演奏。')
@@ -109,6 +123,13 @@ class Deck:
                     slot.cursor+=n
                     if n==remaining:slot.finish=start+offset+n
                 elif remaining<=0:slot.finish=start+offset
+        if self.drums is not None or self.band_notes:
+            if self.drums is not None:self.drums.mix(start,outdata)
+            for at,y in self.band_notes:
+                a=max(at,start)
+                b=min(at+len(y),self.now)
+                if b>a:outdata[a-start:b-start]+=y[a-at:b-at,None]*self.gain
+            np.clip(outdata,-.99,.99,out=outdata)
         try:self.events.put_nowait((start,mic,outdata[:,0].copy()))
         except queue.Full:
             self.dropped+=1

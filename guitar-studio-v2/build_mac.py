@@ -37,9 +37,10 @@ def build(data,cache):
     deps=json.loads((ROOT/'mac-lock.json').read_bytes())
     cache.mkdir(parents=True,exist_ok=True)
     archive=Path(NAME+'.zip')
+    prefix=NAME
     def add(key,body,executable=False):
         assert not key.startswith('/') and '..' not in Path(key).parts
-        entry=zipfile.ZipInfo(NAME+'/'+key,(2026,12,17,0,0,0))
+        entry=zipfile.ZipInfo(prefix+'/'+key,(2026,12,17,0,0,0))
         entry.create_system=3
         entry.external_attr=(stat.S_IFREG|(0o755 if executable else 0o644))<<16
         plain=key.endswith(('.guitar','.whl','.tar.gz','.npz'))
@@ -70,6 +71,17 @@ def build(data,cache):
         assert z.testzip() is None
         assert z.getinfo(NAME+'/'+SCRIPT).external_attr>>16 & 0o111
     print(archive, archive.stat().st_size,digest(archive),flush=True)
+    update=Path("Fuyin-Guitar-V2-Update.zip")
+    prefix=update.stem
+    with zipfile.ZipFile(update,'x') as dest:
+        for name in paths:
+            if not name.startswith('examples/'):
+                add(name,(ROOT/name).read_bytes().replace(b'\r\n',b'\n'),name==SCRIPT)
+        add('update-from-preview-1.txt','将整个更新目录放进上次解压的 Fuyin-Guitar-V2-Mac 内，双击本目录的启动文件。保留上层目录的音源和运行环境。'.encode())
+    with zipfile.ZipFile(update) as z:
+        assert z.testzip() is None
+        assert z.getinfo(prefix+'/'+SCRIPT).external_attr>>16 & 0o111
+    print(update,update.stat().st_size,digest(update),flush=True)
 
 
 if __name__=='__main__':

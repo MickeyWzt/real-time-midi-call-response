@@ -15,6 +15,8 @@
   <div class="wordmark"><svg class="mark" width="44" height="38" viewBox="0 0 44 38" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round" stroke-width="3.2"><path d="M3 24c7 0 7-14 14-14s7 14 13 14c4 0 6-4 10-4"/><path d="M7 30c7 0 7-14 14-14 6 0 7 14 13 14"/><path d="M11 18C18 18 18 4 25 4s7 14 15 14" opacity=".68"/></g></svg><strong>浮音</strong><span>吉他工作室</span><small>2</small></div>
   <span class="spacer"></span>
   <span class="secure"><i data-ico="lock"></i>仅本机</span>
+  <button id="openBook" aria-label="个人音乐库" aria-haspopup="dialog" title="个人音乐库"><i data-ico="music"></i><span id="bookLabel">个人音乐库</span></button>
+  <button id="openDrums" aria-label="鼓机" aria-haspopup="dialog" title="鼓机"><i data-ico="tune"></i><span id="drumLabel">鼓机</span></button>
   <button id="help" class="plain" title="使用说明"><i data-ico="question"></i><span>使用说明</span></button>
   <button id="setup" class="accent"><i data-ico="jack"></i>现场合奏</button>
   <button id="stop" class="danger" hidden><i data-ico="stop"></i>停止合奏</button>
@@ -35,6 +37,7 @@
     <div class="liveBar" id="liveBar" hidden>
       <div class="liveHead"><span class="onAir"></span><b id="stage" role="status">聆听中</b><span id="rounds"></span><span class="spacer"></span><button id="cue"><i data-ico="step"></i><span>请接句</span></button></div>
       <div class="meters"><span>输入</span><div class="meter"><div id="signal"></div></div><output id="level">−96 dB</output><i data-ico="volume"></i><label for="liveGain">回应</label><input type="range" id="liveGain" min="0" max="100" value="48"></div>
+      <div id="drumStrip" class="meters" hidden><b id="beatNow"></b><span class="spacer"></span><label for="drumGain">鼓机</label><input type="range" id="drumGain" min="0" max="100" value="38"></div>
       <div id="health"></div>
     </div>
     <section id="monitorView" hidden>
@@ -95,7 +98,7 @@
       </div>
     </div>
     <div class="empty panel old" id="old" hidden>当前为旧版录音对照，仅提供声音回放。</div>
-    <div id="exporter" hidden><span id="tape"></span><span class="spacer"></span><button id="export"><i data-ico="save"></i>保存整场</button></div>
+    <div id="exporter" hidden><span id="tape"></span><span class="spacer"></span><button id="replay">回听合奏</button><button id="export"><i data-ico="save"></i>保存整场</button></div>
     <div class="saved" id="folder" hidden><span id="folderText"></span><button class="plain square" id="copy" aria-label="复制路径" title="复制路径"><i data-ico="copy"></i></button></div>
   </section>
   <aside class="controls">
@@ -157,21 +160,67 @@
   </section>
   <button class="plain wide" id="toneCancel">暂不使用</button>
 </dialog>
+<dialog id="kit" aria-labelledby="kitTitle">
+  <div class="dialogHead"><h2 id="kitTitle">鼓机</h2><span class="spacer"></span><button class="plain square" data-close aria-label="关闭"><i data-ico="close"></i></button></div>
+  <div class="beatMeter" id="beatMeter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="form"><label for="pattern">节奏型</label><select id="pattern">
+    <option value="straight">流行 · 4/4</option><option value="funk">Funk · 4/4</option><option value="bossa">巴萨诺瓦 · 4/4</option><option value="shuffle">Shuffle · 4/4</option><option value="waltz">圆舞曲 · 3/4</option><option value="click">节拍器 · 4/4</option>
+  </select></div>
+  <div class="tempoLine"><label for="bpm">速度</label><input id="bpm" type="number" min="40" max="220" step="1" value="100"><span>BPM</span><span class="spacer"></span><button id="tapTempo">点按测速</button></div>
+  <input type="range" min="40" max="220" value="100" id="speedDial" aria-label="调整速度">
+  <div class="form"><label for="kitVol">鼓机音量 <output id="kitLevel">38%</output></label><input type="range" min="0" max="100" value="38" id="kitVol"></div>
+  <label class="check"><input id="withKit" type="checkbox"><span class="toggle"></span>现场合奏时开启鼓机</label>
+  <p class="line" id="drumHint" role="status">可单独练习。进入现场后，鼓机通过所选声卡播放，与同步伴奏共用拍点。</p>
+  <div class="buttons"><button id="auditionDrums">开始练习</button><button class="accent" data-close>完成</button></div>
+</dialog>
+<dialog id="songbook" aria-labelledby="bookTitle">
+  <div class="dialogHead"><h2 id="bookTitle">个人音乐库</h2><span class="spacer"></span><button data-close class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
+  <p class="line">习惯跟着乐手，音色跟着吉他。换效果器可以另建一组。资料仅保存在这台电脑，同一系统账户可查看。</p>
+  <div class="form"><label for="rig">当前乐手与吉他</label><select id="rig"></select></div>
+  <details id="newRig"><summary>新建乐手或添加吉他</summary>
+    <form id="createRig">
+      <input id="musician" type="text" maxlength="32" required list="musicians" placeholder="乐手昵称" aria-label="乐手昵称"><datalist id="musicians"></datalist>
+      <input id="instrument" type="text" maxlength="32" required placeholder="吉他或音色设置" aria-label="吉他或音色设置">
+      <button id="createButton" class="accent">建立并使用</button>
+    </form>
+    <p class="line">相同昵称共享习惯。建档后默认学习现场演奏并保存原声，可随时暂停或仅保留特征。</p>
+  </details>
+  <section id="rigPane" hidden>
+    <div id="learnedStats"></div>
+    <label class="check"><input type="checkbox" id="learn"><span class="toggle"></span>自动学习并收录新演奏</label>
+    <label class="check"><input type="checkbox" id="keepAudio"><span class="toggle"></span>同时保存演奏原声</label>
+    <label class="check"><input type="checkbox" id="learnImports"><span class="toggle"></span>把新导入的录音也当作我的演奏</label>
+    <label class="check"><input type="checkbox" id="matchRig"><span class="toggle"></span>跨场音色跟随 · 试用</label>
+    <p class="line">开启后，自动音色会参考这把琴的历史。可减少换色，但也可能偏离原琴。本场手动音色或锁定优先。</p>
+    <p class="line" id="bookSpace"></p>
+    <p class="line">暂停后继续使用已有习惯。切到访客可完全退出。内置素材、重复生成和 AI 输出不参与学习。</p>
+    <div class="dialogHead"><h3>这把琴的录音</h3><span class="spacer"></span><button class="plain" id="resetTone">重置音色</button><button id="deleteRig" class="plain erase">删除分组</button></div>
+    <audio controls hidden id="libraryAudio"></audio>
+    <div id="bookItems"></div>
+    <div class="buttons" id="bookPages" hidden><button id="bookPrev">上一页</button><span id="bookPage"></span><button id="bookNext">下一页</button></div>
+  </section>
+  <p role="status" class="line" id="bookInfo"></p>
+</dialog>
+<dialog id="replayDialog"><div class="dialogHead"><h2>最近 45 秒合奏</h2><span class="spacer"></span><button data-close class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
+  <p class="line">原声与现场输出合听。可用「保存整场」导出完整保留段与分轨。</p><audio controls id="replayAudio"></audio>
+</dialog>
 <dialog id="gear">
   <form id="gearForm">
     <div class="dialogHead"><h2>现场合奏</h2><span class="spacer"></span><button type="button" id="refresh" class="plain" title="刷新音频设备"><i data-ico="refresh"></i>刷新</button><button type="button" class="plain square" data-close aria-label="关闭"><i data-ico="close"></i></button></div>
-    <p class="line">建议接入耳机与声卡。输入和输出请选择同一类驱动。Mac 选择 Core Audio，Windows 优先选择 WASAPI。</p>
+    <p class="line">建议接入耳机与声卡。Mac 选 Core Audio，Windows 优先选 WASAPI。</p>
     <div class="form"><label for="input">吉他输入</label><select id="input" required></select></div>
     <div class="form"><label for="output">回应输出</label><select id="output" required></select></div>
     <div class="grid2">
       <div class="form"><label for="channel">输入通道</label><select id="channel" required></select></div>
       <div class="form"><label for="monitor">监听方式</label><select id="monitor"><option value="headphones">耳机或直录</option><option value="speakers">外放 · 回声检测</option></select></div>
-      <div class="form"><label for="policy">合奏方式</label><select id="policy"><option value="dialogue">等我弹完再回应</option><option value="together">持续演奏时加入伴奏</option></select></div>
+      <div class="form"><label for="policy">合奏方式</label><select id="policy"><option value="dialogue">等我弹完再回应</option><option value="together">我弹旋律，AI 同步伴奏</option></select></div>
       <div class="form"><label for="gate">起音门限 <output id="gateValue">−48 dB</output></label><input type="range" id="gate" min="-79" max="-21" value="-48"></div>
     </div>
-    <div class="form"><label for="gain">现场回应音量 <output id="gainValue">48%</output></label><input type="range" id="gain" min="0" max="100" value="48"></div>
+    <p id="policyHint" class="line"></p>
+    <div class="tempoLine"><label class="check"><input type="checkbox" id="liveKit"><span class="toggle"></span>鼓机</label><span id="kitSummary"></span><span class="spacer"></span><button type="button" id="kitSetup">调整节奏</button></div>
+    <div class="form"><label for="gain">现场吉他音量 <output id="gainValue">48%</output></label><input type="range" id="gain" min="0" max="100" value="48"></div>
     <label class="check"><input type="checkbox" id="record"><span class="toggle"></span>保留最近 10 分钟合奏与分轨</label>
-    <p class="line" id="sessionHint">点击开始后才打开输入。现场会保留最近的接句，整场录音可选，手动保存才会写入磁盘。</p>
+    <p class="line" id="sessionHint"></p>
     <p id="deviceStatus" role="status"></p>
     <button id="start" class="accent wide" disabled><i data-ico="jack"></i>打开输入，开始合奏</button>
   </form>
@@ -181,6 +230,7 @@
   <h3>从一小句开始</h3><p>可以导入 WAV、FLAC、MP3 或 OGG。多选会按文件顺序接句。打开「延续上一轮」后，下一段会延用当前历史。关闭时每段各自开始，现场合奏仍会记住本场各轮。</p>
   <h3>调好听感，再换一种回应</h3><p>模式、琴种和时机对下一次生成生效。点锁可跨轮保留当前音色特征。换回应会保留原句和上一轮之前的上下文。本场列表可回到较早的录音，最多保留 32 组，长录音会更少。</p>
   <h3>现场怎么接句</h3><p>先选择琴和监听，调低回应音量。输入偏弱时调低门限，底噪触发时调高。自动模式下，听到你继续弹奏时会尽量等候或收声。手动模式请按空格交棒。外放有串音风险，耳机更稳妥。</p>
+  <h3>边弹边伴奏</h3><p>选择「我弹旋律，AI 同步伴奏」。先弹清楚几个音，AI 会在拍点加入低音和和弦。鼓机开启时按设定速度走，关闭时从设定速度开始跟拍。空格暂停或恢复伴奏。想回听请勾选保留合奏。</p>
   <h3>听辨与导出</h3><p>点波形定位，空格播放或暂停。指板显示推测的弦品和动作，原句可能有多种合法指法。调性、速度和起音都有误差，短句尤其如此。旧版录音保留原有交接。保存音轨可导出 24 位 WAV 和演奏记录。现场回放按轮重建，含插话的实际混合请用整场录音。</p>
   <h3>本机隐私</h3><p>关闭工作室前先停止合奏并保存需要的内容。清空会话只释放内存中的历史和现场录音，已导出的文件不会被删除。录音和模型均留在本机。</p>
 </dialog>

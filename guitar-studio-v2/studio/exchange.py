@@ -51,13 +51,14 @@ class Proposal:
     incomplete:bool=False
 
 class Exchange:
-    def __init__(self,deck,controls,pool,on_result,context=None,reference=None,*,prefetch=True,streaming=True):
+    def __init__(self,deck,controls,pool,on_result,context=None,reference=None,*,prefetch=True,streaming=True,book=None):
         self.deck=deck;self.sr=sr=deck.sr
         if sr not in (44100,48000):raise ValueError('现场设备需要支持 44.1 或 48 kHz。')
         self.hop=sr//100
         self.controls=controls;self.pool=pool;self.on_result=on_result
         self.context=context or Context()
         self.reference=reference
+        self.book=book
         self.tape=SessionTape(sr) if controls.record else None
         self.inputs=Ring(60*sr)
         self.outputs=Ring(2*sr)
@@ -110,11 +111,33 @@ class Exchange:
         self.speed=1.
         self.extended=0
         self.shortened=0
+        self.band=None
+        if controls.policy=='together':
+            from .drums import Drums,Rhythm
+            from .backing import Backing
+            if deck.drums is None:deck.drums=Drums(Rhythm(),sr)
+            self.band=Backing(deck,controls,book,reference)
 
     def log(self,kind,**more):
         self.records.append(dict(kind=kind,sample=self.at,**more))
 
+    def finish_capture(self):
+        """A player may press stop before an answer, or in the middle of one."""
+        if not self.book or not self.book.owner or not self.book.owner['learning']:return
+        if self.band:
+            self.band.archive(self.inputs,self.inputs.now)
+            return
+        def save(x):
+            if len(x)>=.32*self.sr:
+                self.book.save('现场原声',x,self.sr,background=True,
+                               locked=self.reference is not None,tone=self.controls.tone)
+        if self.audible and self.ready:save(self.ready[1].audio)
+        if self.begin is not None:save(self.inputs.read(self.begin,self.inputs.now))
+
     def cue(self):
+        if self.band:
+            self.band.cue()
+            return
         if self.slot and self.audible:self.give_way=True
         else:self.want_cue=True
 
@@ -203,7 +226,8 @@ class Exchange:
         job=self.pool.submit(respond,x,self.sr,controls.mode,self.context.count,
               context=self.context,tone=controls.tone,pacing=controls.pacing,
               gate_db=max(-88.,controls.gate-6.),support=together,manual=manual,
-              name='现场演奏',reference=self.reference,cache=cache,cancelled=cancelled,launch=launch)
+              name='现场演奏',reference=self.reference,cache=cache,cancelled=cancelled,launch=launch,
+              personal=self.book.memory if self.book else None)
         self.pending=Proposal(start,self.at,self.revision,job,manual,together,reason,launch)
         self.submitted+=1;self.last_plan=self.at
         self.log('plan',revision=self.revision,reason=reason,window=start)
@@ -460,14 +484,12 @@ class Exchange:
             self._ticket(False,False,'pause')
         elif age>=.78 and f.tail<max(.58*self.peak,1.31*f.gate):
             self._ticket(False,False,'ring')
-        elif self.controls.policy=='together' and length>=3.2 and len(self.marks)>=7 and (
-                self.at-self.last_backing>=2.38*self.sr and quiet<.082):
-            self._ticket(False,True,'support')
 
     def process(self,start,mic,out):
         # No discarded tail at an internal 10 ms boundary. On host overflow,
         # clear stale plans and re-arm at the new device time.
         if start!=self.inputs.now:
+            if self.band:self.band.reset()
             self.gap_count+=1;self.log('clock_gap',at=start)
             if self.slot:self.slot.cancel('clock gap')
             if not self.slot:self.ready=None
@@ -477,7 +499,7 @@ class Exchange:
         if self.tape:self.tape.push(mic,out)
         self.inputs.push(mic);self.outputs.push(out)
         self._poll()
-        if self.prefetch:self._prefix()
+        if self.prefetch and not self.band:self._prefix()
         while self.at+self.hop<=self.inputs.now:
             i=self.at;self.at+=self.hop
             current=self.inputs.read(i,self.at);reference=self.outputs.read(i,self.at)
@@ -487,13 +509,18 @@ class Exchange:
             self.meters.append((f.level,float(np.sqrt((reference@reference)/self.hop))))
             self.recent_tail=f.tail
             self.level=max(-96.,20*math.log10(max(.00001,f.level)),self.level-1.65)
+            if self.band:
+                self.band.listen(f,self.inputs)
+                self.clip=bool(np.max(np.abs(current),initial=0.)>=.998)
+                continue
             if self.audible and self.give_way:
                 self.slot.cancel('cue');self.give_way=False
             self._listen(f,current,self.audible)
             if self.slot and self.slot.finish is not None and self.slot.finish<=self.at:
                 self._finish()
             if not self.audible:self._consider(f)
-        if self.slot and self.audible:self.status='accompanying' if self.slot.accompaniment else 'responding'
+        if self.band:self.status='accompanying' if self.band.was_playing else 'listening'
+        elif self.slot and self.audible:self.status='accompanying' if self.slot.accompaniment else 'responding'
         elif self.slot:self.status='armed'
         elif self.pending:self.status='thinking'
         elif self.ready:self.status='waiting'
@@ -517,7 +544,13 @@ class Exchange:
         return data
 
     def summary(self):
+        d=self.deck.drums
+        clock=None
+        if d and d.config.enabled:
+            clock=dict(style=d.config.style,bpm=d.config.bpm,volume=d.volume,
+                       beat=int(self.deck.now/d.step)%d.config.beats+1,beats=d.config.beats)
         return dict(status=self.status,level=round(self.level,1),turns=self.turns,
+                    band=self.band.describe() if self.band else None,drums=clock,
                     count=self.context.count,submitted=self.submitted,errors=self.errors,
                     snapshots=self.prefix_count,reused_frames=self.reused,
                     extended=self.extended,shortened=self.shortened,
