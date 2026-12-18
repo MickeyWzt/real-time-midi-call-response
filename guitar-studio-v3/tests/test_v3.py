@@ -143,6 +143,7 @@ class Data(unittest.TestCase):
             x,sr = sf.read(LISTEN/f,dtype='float32')
             self.assertEqual(sr,SR)
             self.assertEqual(x.shape[1],2)
+            np.testing.assert_array_equal(x[:,0],x[:,1],err_msg=f)
             self.assertTrue(np.isfinite(x).all())
             self.assertTrue(.01<abs(x).max()<.999)
         self.assertTrue((LISTEN/'credits.txt').is_file())

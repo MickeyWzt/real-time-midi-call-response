@@ -52,16 +52,16 @@ def interventions(net):
     stats['callback'] = dict(equal=bool(np.array_equal(y*.55,out[:,0])),overruns=live.deadlines,blocks=len(y)//BLOCK)
     assert stats['callback']['equal']
     # Same downstream gain in all branches. Do not rescale variants independently.
-    def panorama(x,y):
-        return room(x)*np.array([1,.72])+room(y)*np.array([.49,.69])
+    def centered(x,y):
+        return .86*room(x)+.59*room(y)
     # Split the convolution at the branch. Carry the entire early room tail
     # into each version. Otherwise floating point FFT block rounding can
     # differ by one 16-bit step in the identical prefix.
-    early = panorama(*(np.pad(w[:prefix],(0,len(w)-prefix)) for w in runs['continue']))
+    early = centered(*(np.pad(w[:prefix],(0,len(w)-prefix)) for w in runs['continue']))
     parts = []
     for name,(x,y) in runs.items():
         a = early.copy()
-        a[prefix:] += panorama(x[prefix:],y[prefix:])
+        a[prefix:] += centered(x[prefix:],y[prefix:])
         parts.append(a)
     fixed = .84/max(abs(a).max() for a in parts)
     for (name,(x,y)),a in zip(runs.items(),parts):

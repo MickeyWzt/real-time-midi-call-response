@@ -1,4 +1,6 @@
-浮音吉他 V3 · 合奏预览 1
+浮音吉他 V3 · 合奏预览 2
+
+合奏里，真人和 AI 一起居中播放。左右声道的声音完全相同。单独导出的两条分轨也各自居中。
 
 先完整解压到可写的本地文件夹。不要从压缩包内直接运行。
 Windows x64 双击「启动浮音吉他.cmd」。Mac 双击「启动浮音吉他.command」。
@@ -22,4 +24,4 @@ Windows x64 双击「启动浮音吉他.cmd」。Mac 双击「启动浮音吉他
 目前在公开录音和模拟回调上验证。真人合奏的时差、角色判断和和声选择仍在试验。
 
 署名见 credits.txt。项目代码见 LICENSE。第三方运行环境和声音分别遵循随附许可。
-https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.1
+https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2

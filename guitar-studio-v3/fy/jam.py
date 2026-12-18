@@ -65,9 +65,12 @@ def render(x, model=None, instrument='nylon', seed=7, brush=False):
 def mix(x,y):
     # This room and matched listening level are applied only for presentation.
     # The performer hears its dry PCM. This mix is for offline listening.
-    person,ai = match([room(x),room(y)])
-    parts = [person*np.array([1.,.73]),ai*np.array([.73,1.])*.86]
-    together = sum(parts)
+    return _combine(*match([room(x),room(y)]))
+
+
+def _combine(person,ai):
+    # Keep the previous average gain and relative level, now shared by both ears.
+    together = .865*(person + .86*ai)
     gain = min(1.,.84/abs(together).max())
     return together*gain
 
@@ -80,7 +83,7 @@ def export(x,folder,stem,model=None,instrument='nylon',seed=7,brush=False):
     if not log:
         raise ValueError('No response. Check the volume and use a clean guitar recording.')
     a,b = match([room(x),room(y)])
-    wav = save(folder/(stem+'.wav'),mix(x,y))
+    wav = save(folder/(stem+'.wav'),_combine(a,b))
     save(folder/(stem+'-human.wav'),a)
     save(folder/(stem+'-ai.wav'),b)
     data = dict(audio=wav,instrument=instrument,seed=seed,brush=brush,ms_p50_p95_p99_max=np.percentile(ms,[50,95,99,100]).tolist(),

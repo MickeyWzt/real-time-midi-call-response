@@ -64,9 +64,16 @@ def build(folder,target,source=None,windows=None,expected=None):
             if 'runtime/python.exe' not in hashes:
                 raise ValueError('missing Python')
         else:
+            # Reuse only the qualified data files from Windows. Ship the current
+            # implementation and documentation from the checked-out revision.
             with zipfile.ZipFile(windows) as win:
-                for name in FILES+['README.txt']:
-                    add(name,win.read(WIN+'/'+name))
+                for name in FILES:
+                    if name.startswith('fy/') or name in ('credits.txt','LICENSE'):
+                        add(name,(ROOT/name).read_bytes())
+                    else:
+                        add(name,win.read(WIN+'/'+name))
+            add('README.txt',(ROOT/'packaging/README.txt').read_text(encoding='utf8').encode('utf-8-sig'))
+            print('Shared application and data digest:', hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest())
             add('启动浮音吉他.command',(ROOT/'packaging/Start.command').read_text(encoding='utf8').encode(),True)
             add('mac.py',(ROOT/'packaging/mac.py').read_bytes())
             with zipfile.ZipFile(source) as old:

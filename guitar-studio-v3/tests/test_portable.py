@@ -5,12 +5,26 @@ import numpy as np
 import soundfile as sf
 
 from fy.ear import BLOCK, SR, at48
-from fy.jam import Duet, render
+from fy.jam import Duet, render, mix
+from fy.instrument import dual_mono, room
 from fy.live import Converter, Monitor
 from fy.portable import EXAMPLE
 
 
 class Portable(unittest.TestCase):
+    def test_both_voices_reach_both_channels(self):
+        # Disjoint tones expose any dropped channel or left/right assignment.
+        t = np.arange(SR*2)/SR
+        human = (.1*np.sin(2*np.pi*220*t)).astype('f')
+        ai = (.1*np.sin(2*np.pi*330*t)).astype('f')
+        pair = dual_mono(np.column_stack((human,ai)))
+        np.testing.assert_array_equal(pair[:,0],(human+ai)/2)
+        for wave in (pair,room(human),room(ai),mix(human,ai)):
+            self.assertEqual(wave.shape,(len(t),2))
+            np.testing.assert_array_equal(wave[:,0],wave[:,1])
+        for voice in (human,ai):
+            self.assertGreater(abs(np.corrcoef(wave[:,0],voice)[0,1]),.4)
+
     def test_resampling_boundaries(self):
         x = np.random.default_rng(9).normal(size=1764*24).astype('f')
         convert = Converter(44100, SR)

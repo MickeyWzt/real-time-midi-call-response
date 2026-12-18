@@ -4,10 +4,10 @@ on:
     branches: [codex/guitar-studio-v3-preview]
     paths: ['guitar-studio-v3/**', '.github/workflows/guitar-v3-preview.yml']
 permissions: {}
-concurrency: guitar-studio-v3-preview-1
+concurrency: guitar-studio-v3-preview-2
 env:
-  DRAFT: '487356789'
-  TAG: guitar-studio-v3-preview.1
+  DRAFT: '487508535'
+  TAG: guitar-studio-v3-preview.2
   MAC: Fuyin-Guitar-V3-Mac.zip
 jobs:
   assemble:
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
-      contents: write # Download the unreleased Windows application from the draft.
+      contents: read
     outputs:
       sha: ${{ steps.pack.outputs.sha }}
     steps:
@@ -29,7 +29,6 @@ jobs:
         run: |
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/releases"
-          gh api "$api/$DRAFT" | jq -e --arg tag "$TAG" '.draft and .tag_name==$tag'
           gh api "$api/assets/899174027" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/v3win.zip"
           gh api "$api/assets/898816526" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/v2mac.zip"
       - name: Verify both inputs and build an offline dual architecture Mac bundle
@@ -39,6 +38,14 @@ jobs:
           bash -n guitar-studio-v3/packaging/Start.command
           python3 guitar-studio-v3/packaging/bundle.py mac --runtime "$RUNNER_TEMP/v2mac.zip" \
             --windows "$RUNNER_TEMP/v3win.zip" --sha 674195c3bd507fedcfb20c52f7680d733badaa2bdccd9069c89f86877a785823
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          with zipfile.ZipFile(os.environ['MAC']) as archive:
+              a = json.loads(archive.read('Fuyin-Guitar-V3-Mac/SHA256.json'))
+              common = {k:v for k,v in a.items() if not k.startswith('support/') and k != 'mac.py' and not k.endswith('.command')}
+              # All 25 shared files must equal the tested Windows preview 2.
+              assert hashlib.sha256(json.dumps(common,sort_keys=True).encode()).hexdigest() == '0910cdaf5ff30c46aa21618e059b7d4a85c4157fde0ae79b76df74d855886677'
+          PY
           echo "sha=$(sha256sum "$MAC" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -81,6 +88,19 @@ jobs:
           test -s takes/*/duet.wav
           test -s takes/*/duet-ai.wav
           test -s takes/*/duet-human.wav
+          python3 - <<'PY'
+          from pathlib import Path
+          import wave
+          tracks = list(Path('takes').glob('*/duet*.wav'))
+          assert len(tracks) == 3
+          for track in tracks:
+              with wave.open(str(track)) as f:
+                  assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (2, 2, 48000)
+                  frames = memoryview(f.readframes(f.getnframes())).cast('h')
+                  assert len(frames) > 96000 and any(frames)
+                  assert frames[::2] == frames[1::2], track
+                  print(track.name, 'equal channels', len(frames)//2)
+          PY
           printf '0\n' | ./启动浮音吉他.command
   attach:
     needs: [assemble, test]

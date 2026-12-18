@@ -39,6 +39,8 @@ def build():
         variants = []
         for name,label in zip(names,labels):
             y,sr = sf.read(LISTEN/(name+'.wav'),dtype='float32')
+            if y.ndim!=2 or y.shape[1]!=2 or not np.array_equal(y[:,0],y[:,1]):
+                raise ValueError(f'{name}: expected identical left and right channels')
             n = 172
             levels = np.sqrt((y[:len(y)//n*n].reshape(n,-1)**2).mean(1))
             heights = np.rint(94*(levels/max(.001,levels.max()))**.55).astype(int).tolist()

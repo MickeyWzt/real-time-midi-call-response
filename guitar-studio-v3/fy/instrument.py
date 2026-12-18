@@ -179,9 +179,19 @@ def play(notes, name='nylon'):
     return np.concatenate(blocks)
 
 
+def dual_mono(x):
+    """Copy a single mix to both outputs. Fold any existing L/R mix equally."""
+    x = np.asarray(x)
+    if x.ndim == 2 and x.shape[1] == 2:
+        x = x.mean(axis=1)
+    if x.ndim != 1:
+        raise ValueError("Expected mono audio or a stereo pair")
+    return np.column_stack((x, x))
+
+
 def room(x):
-    """Small stereo room shared across candidates. No modulation or delays in the dry path."""
-    out = []
+    """Use the average of both original room responses for a centered reverb."""
+    responses = []
     for side in (0,1):
         rng = np.random.default_rng(129+side)
         t = np.arange(int(SR*.55))/SR
@@ -190,8 +200,9 @@ def room(x):
         ir *= .118/np.linalg.norm(ir)
         ir[np.array([431,715,1021])+side*np.array([78,-115,175])] += [.082,-.051,.037]
         ir[0] = 1.
-        out.append(signal.oaconvolve(x,ir.astype('f'))[:len(x)])
-    return np.array(out).T
+        responses.append(ir)
+    ir = np.mean(responses,axis=0).astype('f')
+    return dual_mono(signal.oaconvolve(x,ir)[:len(x)])
 
 
 def loudness(y):
@@ -218,6 +229,8 @@ def match(waves, target=-18):
 
 
 def save(path,y):
+    if y.ndim!=2 or y.shape[1]!=2 or not np.array_equal(y[:,0],y[:,1]):
+        raise ValueError("Expected identical left and right channels")
     if not np.isfinite(y).all() or abs(y).max()>=1:
         raise ValueError("bad PCM")
     sf.write(path,y,SR,subtype='PCM_16')

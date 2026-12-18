@@ -1,6 +1,8 @@
-# 浮音吉他 V3 · 实时合奏预览 1
+# 浮音吉他 V3 · 实时合奏预览 2
 
-[Windows x64](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.1/Fuyin-Guitar-V3-Windows-x64.zip) · [Mac（Apple 芯片和 Intel）](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.1/Fuyin-Guitar-V3-Mac.zip) · [先听一段](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.1/Fuyin-Guitar-V3-Duet.wav) · [六组对比试听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.1/Fuyin-Guitar-V3-Listen.zip)
+[Windows x64](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Windows-x64.zip) · [Mac（Apple 芯片和 Intel）](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Mac.zip) · [先听一段](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Duet.wav) · [六组对比试听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Listen.zip)
+
+本版把真人和 AI 混在一起，让左右耳听到相同的声音。合奏、分轨、试听包都已更新。模型、指法和演奏时机保持不变。
 
 你弹和弦，它可以在上面弹旋律。你开始独奏，它会尝试转到低音区伴奏。戴上耳机试一次，尤其听听换位和停顿。它会误判和弦，也可能进得太晚。
 
@@ -12,11 +14,11 @@
 4. 按 **1** 开始现场输入，首次使用可能要授予麦克风权限。先弹四小节和弦，换成四小节旋律，再停两秒。耳机只播放 AI，听自己的琴可以用声卡直接监听。不要用扬声器回放，当前没有回声消除。
 5. 回车结束，屏幕显示处理超时、声卡状态和输入峰值。按 **3** 切换音色，**6** 用示例自检，**0** 退出。现场声音不写入磁盘，合奏在本机运行。
 
-启动器未经数字签名或 Apple 公证。请从[本次发布页](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.1)下载并核对 SHA256SUMS.txt。若设备的组织策略禁止运行，请遵循设备所在组织的规则。
+启动器未经数字签名或 Apple 公证。请从[本次发布页](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2)下载并核对 SHA256SUMS.txt。若设备的组织策略禁止运行，请遵循设备所在组织的规则。
 
 ## 现场和试听有什么差别
 
-- 两者都只使用已到达的声音。离线试听另外做了立体声、房间混响和响度匹配。现场输出为 AI 干声。录音回放不能模拟真人听见 AI 后再调整节奏的过程。
+- 两者都只使用已到达的声音。离线试听保留居中混响和响度匹配，左右声道完全相同。现场仍只播放 AI 干声，在双声道设备上两耳相同。录音回放不能模拟真人听见 AI 后再调整节奏的过程。
 - 支持 48 与 44.1 kHz。每块 40 毫秒，此外还要考虑设备缓冲、特征分析和模型等待。开始时会先听一小段。这里没有测出从拨弦到耳机出声的端到端延迟。
 - [持续回放](reports/portable.json)在一台 Windows 电脑上用 48 kHz 尼龙弦按实际时间跑了三分钟，4,500 个回调没有错过期限。表中另有解压后的 Windows 版对三把琴和两种采样率的短测。[训练版与 CPU 版对照](reports/portable-parity.json)的三段输入合计 174 次动作，时间、音高与弦位相同。
 - 如需反馈，最有用的是系统、声卡、输入通道、耳机类型、停止后显示的统计，以及哪个小节出现抢拍、迟到、抢旋律或不停。无需提供私人录音。
@@ -68,7 +70,7 @@ python -m unittest discover -s tests -p 'test_portable.py' -v
 python -m fy.portable
 ```
 
-`--pace 180` 可在本机用预录片段做三分钟定时回放，不打开声卡。要做研究回归测试，可安装 `requirements-training.txt`，将试听包内的曲目、网页和署名放入本目录的 `listen/`，再运行 `python -m unittest discover -s tests -v`。早期独立人声部 `03-ballad-human.wav` 未随包发布，对应历史比对会跳过。
+`--pace 180` 可在本机用预录片段做三分钟定时回放，不打开声卡。要做研究回归测试，可安装 `requirements-training.txt`，将试听包内的曲目、网页和署名放入本目录的 `listen/`，再运行 `python -m unittest discover -s tests -v`。早期独立真人声部 `03-ballad-human.wav` 未随包发布，对应历史比对会跳过。
 
 ## 研究复现
 
