@@ -50,6 +50,53 @@ def link_string(g,h):
     return min(ids,key=lambda k:abs(k-g.strings[0][0])+abs(k-h.strings[0][0])+
                                           .13*(min(p,q)-TUNING[k]))
 
+
+def resolved_motion(c,root,s,duration):
+    """Retain a short, well-resolved pitch change even if its playing technique is ambiguous."""
+    if duration<.18:return ()
+    t=np.arange(len(c.pitch))*H/R
+    valid=(c.clarity>.84)&(abs(c.pitch-root)<2.6)&(c.rms>.19*c.rms.max())
+    first=valid&(t>=.022)&(t<.064)
+    later=valid&(t>=.115)&(t<=min(duration-.025,.31))
+    if first.sum()<5 or later.sum()<8:return ()
+    a=np.median(c.pitch[first])
+    b=np.median(c.pitch[later])
+    if abs(a-root)>.29 or not .73<abs(b-a)<2.21 or abs(b-round(b))>.19:return ()
+    if max(np.percentile(abs(c.pitch[m]-center),80) for m,center in ((first,a),(later,b)))>.14:return ()
+    ix=np.flatnonzero(valid&(t>=.017)&(t<=duration-.016))
+    cross=ix[ix<=np.flatnonzero(later)[4]]
+    if np.max(np.diff(cross))>4 or np.max(abs(np.diff(c.pitch[cross])))>.61:return ()
+    progress=(c.pitch[cross]-a)/(b-a)
+    if not np.any((progress>.18)&(progress<.82)):return ()
+    if np.any((c.pitch[ix]-a)*np.sign(b-a)<-.40):return ()
+    # Use exactly one excitation and a continuous trajectory, without assigning a slide/bend label.
+    keep=ix[np.abs(c.pitch[ix]-b)<.55+abs(b-a)]
+    grid=np.arange(0,len(c.pitch),2)
+    curve=ndimage.gaussian_filter1d(np.interp(grid,keep,c.pitch[keep])-root,.68)
+    return ((int(s),tuple((round(float(j*H/R),5),round(float(p),4)) for j,p in zip(grid,curve))),)
+
+
+def release_motion(g,c):
+    """A late, sustained drop may still be above the transcription noise threshold."""
+    if g.multi or g.color_paths or g.contacts or g.duration<.17 or g.duration>1.4:return g
+    if g.articulation not in ('pick','vibrato-like','finger'):return g
+    peak=float(np.max(c.rms[:22],initial=0.))
+    if peak<.0005:return g
+    times=np.arange(len(c.rms))*H/R
+    quiet=(times>=.44*g.duration)&(times<g.duration-.020)&(c.rms<.14*peak)
+    ends=np.flatnonzero(quiet)
+    if len(ends)<5 or times[ends[-1]]<g.duration-.035:return g
+    stop=ends[-1]
+    j=stop
+    while j>0 and quiet[j-1]:j-=1
+    if stop-j<4 or times[j]<.12:return g
+    before=max(0,j-15)
+    if np.max(c.rms[before:j])<.28*peak:return g
+    depth=float(np.clip(20*np.log10(max(1.e-4,np.median(c.rms[j:stop+1])/peak))+10.,-11.,0.))
+    points=((0.,0.,0.),(float(times[before]),0.,0.),(float(times[j]),depth*.77,-1.),
+            (float(times[stop]),depth,-1.4))
+    return replace(g,color_paths=((g.strings[0][0],points),))
+
 def settle(g,c,p):
     """Estimate one gesture without erasing the onset when motion is uncertain."""
     root=g.notes[0];s=g.strings[0][0]
@@ -87,6 +134,8 @@ def settle(g,c,p):
         elif post(p,'trill')>.86 and g.duration>.36 and 1.02<quant<4.2:when='trill'
         elif post(p,'tremolo')>.85 and g.duration>.36:when='tremolo'
         if when!='pick':confidence=post(p,when)
+    if not paths and when=='pick' and stable>.74:
+        paths=resolved_motion(c,root,s,g.duration)
     return replace(g,articulation=when,pitch_paths=paths,technique_confidence=confidence)
 
 def refine(samples,events):
@@ -164,5 +213,7 @@ def refine(samples,events):
                                technique_confidence=strength,pitch_paths=paths)
     out=[]
     for j,g in enumerate(notes):
-        if j not in remove:out.append(replace(g,source=len(out)))
+        if j not in remove:
+            if j in monophonic:g=release_motion(g,part(g))
+            out.append(replace(g,source=len(out)))
     return out,joins

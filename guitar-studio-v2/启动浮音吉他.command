@@ -12,7 +12,7 @@ base="$app"
 if [[ -f "$app/update-from-preview-1.txt" ]]; then
     base="$(cd .. && pwd)"
     if [[ ! -f "$base/support/$arch/python.tar.gz" ]] || ! /usr/bin/cmp -s "$app/assets.json" "$base/assets.json" || ! /usr/bin/cmp -s "$app/mac-lock.json" "$base/mac-lock.json"; then
-        echo "请把完整的 Fuyin-Guitar-V2-Update 文件夹放进旧版 Fuyin-Guitar-V2-Mac 文件夹，再双击更新目录中的启动文件。"
+        echo "请把完整的 Fuyin-Guitar-V2-Final-Update 文件夹放进旧版 Fuyin-Guitar-V2-Mac 文件夹，再双击更新目录中的启动文件。"
         exit 1
     fi
     for name in models instruments examples; do

@@ -4,7 +4,7 @@ on:
     branches: [preview/guitar-studio-v2]
     paths: ['guitar-studio-v2/**', '.github/workflows/guitar-mac-preview.yml']
 permissions: {}
-concurrency: guitar-studio-v2-preview-2
+concurrency: guitar-studio-v2-final
 jobs:
   assemble:
     if: github.repository == 'MickeyWzt/real-time-midi-call-response'
@@ -33,7 +33,7 @@ jobs:
           bash -n guitar-studio-v2/启动浮音吉他.command
           python3 guitar-studio-v2/build_mac.py "$RUNNER_TEMP/data.zip" "$RUNNER_TEMP/deps"
           echo "sha=$(sha256sum Fuyin-Guitar-V2-Mac.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "update_sha=$(sha256sum Fuyin-Guitar-V2-Update.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "update_sha=$(sha256sum Fuyin-Guitar-V2-Final-Update.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: mac-zip
@@ -68,13 +68,13 @@ jobs:
           set -euo pipefail
           test "$(uname -m)" = "$CHIP"
           echo "$EXPECTED  Fuyin-Guitar-V2-Mac.zip" | shasum -a 256 -c -
-          echo "$UPDATE_SHA  Fuyin-Guitar-V2-Update.zip" | shasum -a 256 -c -
+          echo "$UPDATE_SHA  Fuyin-Guitar-V2-Final-Update.zip" | shasum -a 256 -c -
           ditto -x -k Fuyin-Guitar-V2-Mac.zip "$RUNNER_TEMP/试琴 Mac"
-          ditto -x -k Fuyin-Guitar-V2-Update.zip "$RUNNER_TEMP/试琴 Mac/Fuyin-Guitar-V2-Mac"
+          ditto -x -k Fuyin-Guitar-V2-Final-Update.zip "$RUNNER_TEMP/试琴 Mac/Fuyin-Guitar-V2-Mac"
           cd "$RUNNER_TEMP/试琴 Mac/Fuyin-Guitar-V2-Mac"
           test -x ./启动浮音吉他.command
           ./启动浮音吉他.command --check
-          ./Fuyin-Guitar-V2-Update/启动浮音吉他.command --check
+          ./Fuyin-Guitar-V2-Final-Update/启动浮音吉他.command --check
           ./启动浮音吉他.command --no-browser > "$RUNNER_TEMP/boot.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: mac-zip
-      - name: Attach tested full and incremental ZIPs to the preview 2 draft
+      - name: Attach tested full and incremental ZIPs to the V2 final draft
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED: ${{ needs.assemble.outputs.sha }}
@@ -106,7 +106,9 @@ jobs:
         run: |
           set -euo pipefail
           echo "$EXPECTED  Fuyin-Guitar-V2-Mac.zip" | sha256sum -c -
-          echo "$UPDATE_SHA  Fuyin-Guitar-V2-Update.zip" | sha256sum -c -
-          gh api "repos/$GITHUB_REPOSITORY/releases/486131999" --jq 'select(.draft and .tag_name=="guitar-studio-v2-preview.2") | .draft' | grep -x true
-          gh release upload guitar-studio-v2-preview.2 Fuyin-Guitar-V2-Mac.zip Fuyin-Guitar-V2-Update.zip --repo "$GITHUB_REPOSITORY"
-          gh api "repos/$GITHUB_REPOSITORY/releases/486131999" --jq '.assets[] | [.name,.size,.digest] | @tsv'
+          echo "$UPDATE_SHA  Fuyin-Guitar-V2-Final-Update.zip" | sha256sum -c -
+          tag=guitar-studio-v2-final
+          metadata=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish)
+          jq -e --arg sha "$GITHUB_SHA" '.isDraft and .targetCommitish == $sha' <<<"$metadata"
+          gh release upload "$tag" Fuyin-Guitar-V2-Mac.zip Fuyin-Guitar-V2-Final-Update.zip --repo "$GITHUB_REPOSITORY"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name,.size,.digest] | @tsv'

@@ -78,7 +78,7 @@ def build(data,cache):
         assert z.testzip() is None
         assert z.getinfo(NAME+'/'+SCRIPT).external_attr>>16 & 0o111
     print(archive, archive.stat().st_size,digest(archive),flush=True)
-    update=Path("Fuyin-Guitar-V2-Update.zip")
+    update=Path("Fuyin-Guitar-V2-Final-Update.zip")
     prefix=update.stem
     with zipfile.ZipFile(update,'x') as dest:
         for name in paths:
