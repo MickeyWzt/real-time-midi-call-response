@@ -1,0 +1,130 @@
+{
+  "interventions": {
+    "continue": {
+      "same_prefix": true,
+      "lead": 25,
+      "support": 0,
+      "last": 20.28,
+      "p99_ms": 7.403357999064603
+    },
+    "change": {
+      "same_prefix": true,
+      "lead": 0,
+      "support": 9,
+      "last": 20.2,
+      "p99_ms": 7.184290999030049
+    },
+    "stop": {
+      "same_prefix": true,
+      "lead": 0,
+      "support": 0,
+      "last": 10.28,
+      "p99_ms": 5.054977000181676
+    },
+    "callback": {
+      "equal": true,
+      "overruns": 0,
+      "blocks": 550
+    }
+  },
+  "clips": [
+    {
+      "stem": "08-sweep",
+      "archive": "audio_mono-mic.zip",
+      "source": "04_SS3-84-Bb_solo_mic.wav",
+      "guitar": "archtop",
+      "brush": true,
+      "gestures": 39
+    },
+    {
+      "stem": "09-duet",
+      "archive": "GuitarDuets.zip",
+      "source": "GuitarDuets/Real/test/demo6/guitar2.wav",
+      "guitar": "nylon",
+      "brush": false,
+      "gestures": 44
+    },
+    {
+      "stem": "10-duet",
+      "archive": "GuitarDuets.zip",
+      "source": "GuitarDuets/Real/test/demo4/guitar1.wav",
+      "guitar": "nylon",
+      "brush": false,
+      "gestures": 36
+    },
+    {
+      "stem": "11-rhythm",
+      "archive": "audio_mono-mic.zip",
+      "source": "04_Rock1-130-A_solo_mic.wav",
+      "guitar": "archtop",
+      "brush": true,
+      "gestures": 20
+    }
+  ],
+  "gate_check": {
+    "guitar-3": {
+      "old": 18,
+      "current": 14,
+      "first_divergence": 5.32,
+      "longest_old": 4.96,
+      "longest_current": 3.6,
+      "p99": 7.1303160007664586
+    },
+    "05-nylon": {
+      "old": 86,
+      "current": 86,
+      "first_divergence": null,
+      "longest_old": 1.48,
+      "longest_current": 1.48,
+      "p99": 5.1440340008775935
+    },
+    "06-rock": {
+      "old": 56,
+      "current": 56,
+      "first_divergence": null,
+      "longest_old": 2.92,
+      "longest_current": 2.92,
+      "p99": 5.1751949992285535
+    },
+    "07-bossa": {
+      "old": 49,
+      "current": 49,
+      "first_divergence": null,
+      "longest_old": 2.52,
+      "longest_current": 2.52,
+      "p99": 6.40433600063261
+    },
+    "08-sweep": {
+      "old": 39,
+      "current": 39,
+      "first_divergence": 17.16,
+      "longest_old": 4.52,
+      "longest_current": 3.52,
+      "p99": 10.88063599978341
+    },
+    "09-duet": {
+      "old": 44,
+      "current": 44,
+      "first_divergence": null,
+      "longest_old": 0.96,
+      "longest_current": 0.96,
+      "p99": 4.97902599941881
+    },
+    "10-duet": {
+      "old": 36,
+      "current": 37,
+      "first_divergence": 14.44,
+      "longest_old": 2.44,
+      "longest_current": 2.52,
+      "p99": 4.038866000155397
+    },
+    "11-rhythm": {
+      "old": 20,
+      "current": 25,
+      "first_divergence": 4.2,
+      "longest_old": 5.88,
+      "longest_current": 3.4,
+      "p99": 11.096522999669128
+    }
+  }
+}

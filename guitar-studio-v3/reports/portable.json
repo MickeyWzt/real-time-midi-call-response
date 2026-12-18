@@ -1,0 +1,119 @@
+{
+  "conditions": "Pre-recorded input. No audio hardware. p50/p95/p99/max in ms. Block period 40 ms.",
+  "paced": {
+    "guitar": "nylon",
+    "rate": 48000,
+    "seconds": 180,
+    "blocks": 4500,
+    "gestures": 311,
+    "callback_ms": [
+      1.463,
+      2.995,
+      4.177,
+      10.647
+    ],
+    "overruns": 0,
+    "output_peak": 0.12766,
+    "paced": true,
+    "missed_deadlines": 0,
+    "max_start_delay_ms": 5.315
+  },
+  "extracted_windows": [
+    {
+      "guitar": "nylon",
+      "rate": 48000,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 34,
+      "callback_ms": [
+        0.84,
+        2.388,
+        2.606,
+        3.15
+      ],
+      "overruns": 0,
+      "output_peak": 0.12699,
+      "paced": false
+    },
+    {
+      "guitar": "nylon",
+      "rate": 44100,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 34,
+      "callback_ms": [
+        0.95,
+        2.515,
+        2.706,
+        3.032
+      ],
+      "overruns": 0,
+      "output_peak": 0.12751,
+      "paced": false
+    },
+    {
+      "guitar": "archtop",
+      "rate": 48000,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 32,
+      "callback_ms": [
+        0.876,
+        2.649,
+        3.112,
+        4.406
+      ],
+      "overruns": 0,
+      "output_peak": 0.15591,
+      "paced": false
+    },
+    {
+      "guitar": "archtop",
+      "rate": 44100,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 32,
+      "callback_ms": [
+        0.96,
+        2.592,
+        3.439,
+        5.216
+      ],
+      "overruns": 0,
+      "output_peak": 0.15591,
+      "paced": false
+    },
+    {
+      "guitar": "steel",
+      "rate": 48000,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 25,
+      "callback_ms": [
+        0.886,
+        2.5,
+        2.793,
+        3.984
+      ],
+      "overruns": 0,
+      "output_peak": 0.11076,
+      "paced": false
+    },
+    {
+      "guitar": "steel",
+      "rate": 44100,
+      "seconds": 17,
+      "blocks": 425,
+      "gestures": 25,
+      "callback_ms": [
+        0.956,
+        2.495,
+        2.848,
+        3.125
+      ],
+      "overruns": 0,
+      "output_peak": 0.11059,
+      "paced": false
+    }
+  ]
+}

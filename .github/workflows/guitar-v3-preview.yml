@@ -1,0 +1,105 @@
+name: Guitar V3 • macOS preview
+on:
+  push:
+    branches: [codex/guitar-studio-v3-preview]
+    paths: ['guitar-studio-v3/**', '.github/workflows/guitar-v3-preview.yml']
+permissions: {}
+concurrency: guitar-studio-v3-preview-1
+env:
+  DRAFT: '487356789'
+  TAG: guitar-studio-v3-preview.1
+  MAC: Fuyin-Guitar-V3-Mac.zip
+jobs:
+  assemble:
+    if: github.repository == 'MickeyWzt/real-time-midi-call-response'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write # Download the unreleased Windows application from the draft.
+    outputs:
+      sha: ${{ steps.pack.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: guitar-studio-v3
+      - name: Fetch the fixed release inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases"
+          gh api "$api/$DRAFT" | jq -e --arg tag "$TAG" '.draft and .tag_name==$tag'
+          gh api "$api/assets/899174027" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/v3win.zip"
+          gh api "$api/assets/898816526" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/v2mac.zip"
+      - name: Verify both inputs and build an offline dual architecture Mac bundle
+        id: pack
+        run: |
+          set -euo pipefail
+          bash -n guitar-studio-v3/packaging/Start.command
+          python3 guitar-studio-v3/packaging/bundle.py mac --runtime "$RUNNER_TEMP/v2mac.zip" \
+            --windows "$RUNNER_TEMP/v3win.zip" --sha 674195c3bd507fedcfb20c52f7680d733badaa2bdccd9069c89f86877a785823
+          echo "sha=$(sha256sum "$MAC" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-v3
+          path: Fuyin-Guitar-V3-Mac.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  test:
+    needs: assemble
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            chip: arm64
+          - runner: macos-15-intel
+            chip: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 14
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-v3
+      - name: Check extraction, both sample rates, three instruments and second launch
+        env:
+          EXPECTED: ${{ needs.assemble.outputs.sha }}
+          CHIP: ${{ matrix.chip }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$CHIP"
+          echo "$EXPECTED  $MAC" | shasum -a 256 -c -
+          ditto -x -k "$MAC" "$RUNNER_TEMP/试琴 Mac"
+          cd "$RUNNER_TEMP/试琴 Mac/Fuyin-Guitar-V3-Mac"
+          test -x ./启动浮音吉他.command
+          ./启动浮音吉他.command --check
+          ./启动浮音吉他.command --example
+          test -s takes/*/duet.wav
+          test -s takes/*/duet-ai.wav
+          test -s takes/*/duet-human.wav
+          printf '0\n' | ./启动浮音吉他.command
+  attach:
+    needs: [assemble, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-v3
+      - name: Attach the checked package only to the matching unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.assemble.outputs.sha }}
+        run: |
+          set -euo pipefail
+          echo "$EXPECTED  $MAC" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/releases/$DRAFT" |
+            jq -e --arg tag "$TAG" --arg sha "$GITHUB_SHA" '.draft and .tag_name==$tag and .target_commitish==$sha'
+          gh release upload "$TAG" "$MAC" --repo "$GITHUB_REPOSITORY"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | [.name,.size,.digest] | @tsv'

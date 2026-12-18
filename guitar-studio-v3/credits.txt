@@ -1,0 +1,20 @@
+浮音吉他第三代 · 本地研究试听
+处理包括重采样、分轨选取、部分段落切换、响度匹配、声像和混响。合奏中 AI 一侧为模型与受约束的演奏程序生成。上游作者未参与本项目或为本项目背书。
+
+GuitarSet, Qingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.
+https://doi.org/10.5281/zenodo.3371780
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+换位合奏、扫弦伴奏及三种走向使用 04_SS3-84-Bb 的 comp、solo 麦克风分轨。钢弦合奏使用 04_BN3-119-G。附加片段 02、06 使用 04_Rock1-90-C#，11、14 使用 04_Rock1-130-A。
+
+GuitarDuets, Marios Glytsos, Christos Garoufis, Athanasia Zlatintsi, Petros Maragos.
+https://doi.org/10.5281/zenodo.12802440
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Classical Guitar Duet Separation using GuitarDuets - A Dataset of Real and Synthesized Guitar Recordings, ISMIR 2024.
+古典二重奏使用 Real/test/demo6/guitar2.wav。附加片段 10、13 使用 Real/test/demo4/guitar1.wav。
+
+音源
+① Meta Steel Guitar 与 ③ Meta Nylon Guitar，Meta Creative Audio，CC0 1.0
+https://github.com/facebookincubator/Meta-open-sound
+② Shinyguitar，D. Smolken / Karoryfer Samples，CC0 1.0
+https://github.com/sfzinstruments/karoryfer.shinyguitar
+https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,2365 @@
+{
+  "upstream": {
+    "annotation.zip": "b39b78e63d3446f2e54ddb7a54df9b10",
+    "audio_mono-mic.zip": "275966d6610ac34999b58426beb119c3",
+    "GuitarDuets.zip": "b4f03550a01f1dd35b9b3c258702b982"
+  },
+  "excluded": [
+    {
+      "excluded": "Valses Poeticos 5 2nd",
+      "reason": "identical decoded PCM"
+    }
+  ],
+  "held_arrangements": [
+    "BN3-154-E",
+    "Funk3-112-C#",
+    "Jazz3-150-C",
+    "Rock3-148-C",
+    "SS3-98-C"
+  ],
+  "pairs": [
+    {
+      "id": 0,
+      "name": "00_BN1-129-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        74,
+        63
+      ]
+    },
+    {
+      "id": 1,
+      "name": "00_BN1-147-Gb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        60,
+        84
+      ]
+    },
+    {
+      "id": 2,
+      "name": "00_BN2-131-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        85,
+        96
+      ]
+    },
+    {
+      "id": 3,
+      "name": "00_BN2-166-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        84,
+        80
+      ]
+    },
+    {
+      "id": 4,
+      "name": "00_BN3-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        86,
+        76
+      ]
+    },
+    {
+      "id": 5,
+      "name": "00_BN3-154-E",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        78,
+        95
+      ]
+    },
+    {
+      "id": 6,
+      "name": "00_Funk1-114-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        97,
+        55
+      ]
+    },
+    {
+      "id": 7,
+      "name": "00_Funk1-97-C",
+      "split": "train",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        106,
+        50
+      ]
+    },
+    {
+      "id": 8,
+      "name": "00_Funk2-108-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        152,
+        113
+      ]
+    },
+    {
+      "id": 9,
+      "name": "00_Funk2-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        128,
+        72
+      ]
+    },
+    {
+      "id": 10,
+      "name": "00_Funk3-112-C#",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        137,
+        128
+      ]
+    },
+    {
+      "id": 11,
+      "name": "00_Funk3-98-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        123,
+        109
+      ]
+    },
+    {
+      "id": 12,
+      "name": "00_Jazz1-130-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        69,
+        56
+      ]
+    },
+    {
+      "id": 13,
+      "name": "00_Jazz1-200-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        50,
+        49
+      ]
+    },
+    {
+      "id": 14,
+      "name": "00_Jazz2-110-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        88,
+        83
+      ]
+    },
+    {
+      "id": 15,
+      "name": "00_Jazz2-187-F#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        74,
+        85
+      ]
+    },
+    {
+      "id": 16,
+      "name": "00_Jazz3-137-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        83,
+        58
+      ]
+    },
+    {
+      "id": 17,
+      "name": "00_Jazz3-150-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        74,
+        64
+      ]
+    },
+    {
+      "id": 18,
+      "name": "00_Rock1-130-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        127,
+        80
+      ]
+    },
+    {
+      "id": 19,
+      "name": "00_Rock1-90-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        152,
+        115
+      ]
+    },
+    {
+      "id": 20,
+      "name": "00_Rock2-142-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        160,
+        103
+      ]
+    },
+    {
+      "id": 21,
+      "name": "00_Rock2-85-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        198,
+        105
+      ]
+    },
+    {
+      "id": 22,
+      "name": "00_Rock3-117-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        171,
+        86
+      ]
+    },
+    {
+      "id": 23,
+      "name": "00_Rock3-148-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        170,
+        96
+      ]
+    },
+    {
+      "id": 24,
+      "name": "00_SS1-100-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        150,
+        62
+      ]
+    },
+    {
+      "id": 25,
+      "name": "00_SS1-68-E",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        111,
+        92
+      ]
+    },
+    {
+      "id": 26,
+      "name": "00_SS2-107-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        187,
+        99
+      ]
+    },
+    {
+      "id": 27,
+      "name": "00_SS2-88-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        118,
+        105
+      ]
+    },
+    {
+      "id": 28,
+      "name": "00_SS3-84-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        119,
+        99
+      ]
+    },
+    {
+      "id": 29,
+      "name": "00_SS3-98-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        199,
+        116
+      ]
+    },
+    {
+      "id": 30,
+      "name": "01_BN1-129-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        67,
+        59
+      ]
+    },
+    {
+      "id": 31,
+      "name": "01_BN1-147-Gb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        79,
+        66
+      ]
+    },
+    {
+      "id": 32,
+      "name": "01_BN2-131-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        79,
+        104
+      ]
+    },
+    {
+      "id": 33,
+      "name": "01_BN2-166-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        87,
+        112
+      ]
+    },
+    {
+      "id": 34,
+      "name": "01_BN3-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        104,
+        89
+      ]
+    },
+    {
+      "id": 35,
+      "name": "01_BN3-154-E",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        83,
+        104
+      ]
+    },
+    {
+      "id": 36,
+      "name": "01_Funk1-114-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        96,
+        115
+      ]
+    },
+    {
+      "id": 37,
+      "name": "01_Funk1-97-C",
+      "split": "train",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        98,
+        103
+      ]
+    },
+    {
+      "id": 38,
+      "name": "01_Funk2-108-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        116,
+        173
+      ]
+    },
+    {
+      "id": 39,
+      "name": "01_Funk2-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        114,
+        132
+      ]
+    },
+    {
+      "id": 40,
+      "name": "01_Funk3-112-C#",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        138,
+        164
+      ]
+    },
+    {
+      "id": 41,
+      "name": "01_Funk3-98-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        128,
+        180
+      ]
+    },
+    {
+      "id": 42,
+      "name": "01_Jazz1-130-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        65,
+        67
+      ]
+    },
+    {
+      "id": 43,
+      "name": "01_Jazz1-200-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        60,
+        79
+      ]
+    },
+    {
+      "id": 44,
+      "name": "01_Jazz2-110-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        81,
+        128
+      ]
+    },
+    {
+      "id": 45,
+      "name": "01_Jazz2-187-F#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        64,
+        116
+      ]
+    },
+    {
+      "id": 46,
+      "name": "01_Jazz3-137-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        85,
+        119
+      ]
+    },
+    {
+      "id": 47,
+      "name": "01_Jazz3-150-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        82,
+        108
+      ]
+    },
+    {
+      "id": 48,
+      "name": "01_Rock1-130-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        81,
+        84
+      ]
+    },
+    {
+      "id": 49,
+      "name": "01_Rock1-90-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        89,
+        132
+      ]
+    },
+    {
+      "id": 50,
+      "name": "01_Rock2-142-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        101,
+        113
+      ]
+    },
+    {
+      "id": 51,
+      "name": "01_Rock2-85-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        97,
+        184
+      ]
+    },
+    {
+      "id": 52,
+      "name": "01_Rock3-117-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        115,
+        132
+      ]
+    },
+    {
+      "id": 53,
+      "name": "01_Rock3-148-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        115,
+        110
+      ]
+    },
+    {
+      "id": 54,
+      "name": "01_SS1-100-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        106,
+        124
+      ]
+    },
+    {
+      "id": 55,
+      "name": "01_SS1-68-E",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        116,
+        115
+      ]
+    },
+    {
+      "id": 56,
+      "name": "01_SS2-107-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        110,
+        213
+      ]
+    },
+    {
+      "id": 57,
+      "name": "01_SS2-88-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        141,
+        151
+      ]
+    },
+    {
+      "id": 58,
+      "name": "01_SS3-84-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        174,
+        159
+      ]
+    },
+    {
+      "id": 59,
+      "name": "01_SS3-98-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        256,
+        191
+      ]
+    },
+    {
+      "id": 60,
+      "name": "02_BN1-129-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        72,
+        56
+      ]
+    },
+    {
+      "id": 61,
+      "name": "02_BN1-147-Gb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        70,
+        44
+      ]
+    },
+    {
+      "id": 62,
+      "name": "02_BN2-131-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        104,
+        66
+      ]
+    },
+    {
+      "id": 63,
+      "name": "02_BN2-166-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        83,
+        59
+      ]
+    },
+    {
+      "id": 64,
+      "name": "02_BN3-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        104,
+        97
+      ]
+    },
+    {
+      "id": 65,
+      "name": "02_BN3-154-E",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        98,
+        79
+      ]
+    },
+    {
+      "id": 66,
+      "name": "02_Funk1-114-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        115,
+        101
+      ]
+    },
+    {
+      "id": 67,
+      "name": "02_Funk1-97-C",
+      "split": "train",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        119,
+        67
+      ]
+    },
+    {
+      "id": 68,
+      "name": "02_Funk2-108-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        116,
+        97
+      ]
+    },
+    {
+      "id": 69,
+      "name": "02_Funk2-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        109,
+        108
+      ]
+    },
+    {
+      "id": 70,
+      "name": "02_Funk3-112-C#",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        115,
+        80
+      ]
+    },
+    {
+      "id": 71,
+      "name": "02_Funk3-98-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        66,
+        78
+      ]
+    },
+    {
+      "id": 72,
+      "name": "02_Jazz1-130-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        75,
+        106
+      ]
+    },
+    {
+      "id": 73,
+      "name": "02_Jazz1-200-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        74,
+        42
+      ]
+    },
+    {
+      "id": 74,
+      "name": "02_Jazz2-110-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        89,
+        53
+      ]
+    },
+    {
+      "id": 75,
+      "name": "02_Jazz2-187-F#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        64,
+        54
+      ]
+    },
+    {
+      "id": 76,
+      "name": "02_Jazz3-137-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        93,
+        86
+      ]
+    },
+    {
+      "id": 77,
+      "name": "02_Jazz3-150-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        109,
+        73
+      ]
+    },
+    {
+      "id": 78,
+      "name": "02_Rock1-130-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        90,
+        64
+      ]
+    },
+    {
+      "id": 79,
+      "name": "02_Rock1-90-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        136,
+        70
+      ]
+    },
+    {
+      "id": 80,
+      "name": "02_Rock2-142-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        121,
+        63
+      ]
+    },
+    {
+      "id": 81,
+      "name": "02_Rock2-85-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        133,
+        95
+      ]
+    },
+    {
+      "id": 82,
+      "name": "02_Rock3-117-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        109,
+        103
+      ]
+    },
+    {
+      "id": 83,
+      "name": "02_Rock3-148-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        141,
+        65
+      ]
+    },
+    {
+      "id": 84,
+      "name": "02_SS1-100-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        170,
+        58
+      ]
+    },
+    {
+      "id": 85,
+      "name": "02_SS1-68-E",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        118,
+        67
+      ]
+    },
+    {
+      "id": 86,
+      "name": "02_SS2-107-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        114,
+        107
+      ]
+    },
+    {
+      "id": 87,
+      "name": "02_SS2-88-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        136,
+        84
+      ]
+    },
+    {
+      "id": 88,
+      "name": "02_SS3-84-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        147,
+        121
+      ]
+    },
+    {
+      "id": 89,
+      "name": "02_SS3-98-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        134,
+        127
+      ]
+    },
+    {
+      "id": 90,
+      "name": "03_BN1-129-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        65,
+        58
+      ]
+    },
+    {
+      "id": 91,
+      "name": "03_BN1-147-Gb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        65,
+        63
+      ]
+    },
+    {
+      "id": 92,
+      "name": "03_BN2-131-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        92,
+        70
+      ]
+    },
+    {
+      "id": 93,
+      "name": "03_BN2-166-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": 94,
+      "name": "03_BN3-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        78,
+        79
+      ]
+    },
+    {
+      "id": 95,
+      "name": "03_BN3-154-E",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        70,
+        64
+      ]
+    },
+    {
+      "id": 96,
+      "name": "03_Funk1-114-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        66,
+        95
+      ]
+    },
+    {
+      "id": 97,
+      "name": "03_Funk1-97-C",
+      "split": "train",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        100,
+        98
+      ]
+    },
+    {
+      "id": 98,
+      "name": "03_Funk2-108-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        107,
+        120
+      ]
+    },
+    {
+      "id": 99,
+      "name": "03_Funk2-119-G",
+      "split": "train",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        83,
+        99
+      ]
+    },
+    {
+      "id": 100,
+      "name": "03_Funk3-112-C#",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        101,
+        117
+      ]
+    },
+    {
+      "id": 101,
+      "name": "03_Funk3-98-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        144,
+        132
+      ]
+    },
+    {
+      "id": 102,
+      "name": "03_Jazz1-130-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        31,
+        70
+      ]
+    },
+    {
+      "id": 103,
+      "name": "03_Jazz1-200-B",
+      "split": "train",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        28,
+        43
+      ]
+    },
+    {
+      "id": 104,
+      "name": "03_Jazz2-110-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        42,
+        97
+      ]
+    },
+    {
+      "id": 105,
+      "name": "03_Jazz2-187-F#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        35,
+        71
+      ]
+    },
+    {
+      "id": 106,
+      "name": "03_Jazz3-137-Eb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        46,
+        96
+      ]
+    },
+    {
+      "id": 107,
+      "name": "03_Jazz3-150-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        40,
+        77
+      ]
+    },
+    {
+      "id": 108,
+      "name": "03_Rock1-130-A",
+      "split": "train",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        102,
+        58
+      ]
+    },
+    {
+      "id": 109,
+      "name": "03_Rock1-90-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        93,
+        72
+      ]
+    },
+    {
+      "id": 110,
+      "name": "03_Rock2-142-D",
+      "split": "train",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        101,
+        87
+      ]
+    },
+    {
+      "id": 111,
+      "name": "03_Rock2-85-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        103,
+        95
+      ]
+    },
+    {
+      "id": 112,
+      "name": "03_Rock3-117-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        108,
+        90
+      ]
+    },
+    {
+      "id": 113,
+      "name": "03_Rock3-148-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        104,
+        65
+      ]
+    },
+    {
+      "id": 114,
+      "name": "03_SS1-100-C#",
+      "split": "train",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        139,
+        66
+      ]
+    },
+    {
+      "id": 115,
+      "name": "03_SS1-68-E",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        134,
+        88
+      ]
+    },
+    {
+      "id": 116,
+      "name": "03_SS2-107-Ab",
+      "split": "train",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        142,
+        101
+      ]
+    },
+    {
+      "id": 117,
+      "name": "03_SS2-88-F",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        127,
+        96
+      ]
+    },
+    {
+      "id": 118,
+      "name": "03_SS3-84-Bb",
+      "split": "train",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        142,
+        79
+      ]
+    },
+    {
+      "id": 119,
+      "name": "03_SS3-98-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        163,
+        110
+      ]
+    },
+    {
+      "id": 120,
+      "name": "04_BN1-129-Eb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        48,
+        42
+      ]
+    },
+    {
+      "id": 121,
+      "name": "04_BN1-147-Gb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        47,
+        50
+      ]
+    },
+    {
+      "id": 122,
+      "name": "04_BN2-131-B",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        68,
+        66
+      ]
+    },
+    {
+      "id": 123,
+      "name": "04_BN2-166-Ab",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        70,
+        48
+      ]
+    },
+    {
+      "id": 124,
+      "name": "04_BN3-119-G",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        75,
+        67
+      ]
+    },
+    {
+      "id": 125,
+      "name": "04_BN3-154-E",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        72,
+        80
+      ]
+    },
+    {
+      "id": 126,
+      "name": "04_Funk1-114-Ab",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        88,
+        96
+      ]
+    },
+    {
+      "id": 127,
+      "name": "04_Funk1-97-C",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        98,
+        107
+      ]
+    },
+    {
+      "id": 128,
+      "name": "04_Funk2-108-Eb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        126,
+        119
+      ]
+    },
+    {
+      "id": 129,
+      "name": "04_Funk2-119-G",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        134,
+        118
+      ]
+    },
+    {
+      "id": 130,
+      "name": "04_Funk3-112-C#",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        146,
+        90
+      ]
+    },
+    {
+      "id": 131,
+      "name": "04_Funk3-98-A",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        144,
+        115
+      ]
+    },
+    {
+      "id": 132,
+      "name": "04_Jazz1-130-D",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        64,
+        52
+      ]
+    },
+    {
+      "id": 133,
+      "name": "04_Jazz1-200-B",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        60,
+        64
+      ]
+    },
+    {
+      "id": 134,
+      "name": "04_Jazz2-110-Bb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        48,
+        77
+      ]
+    },
+    {
+      "id": 135,
+      "name": "04_Jazz2-187-F#",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        73,
+        62
+      ]
+    },
+    {
+      "id": 136,
+      "name": "04_Jazz3-137-Eb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        79,
+        73
+      ]
+    },
+    {
+      "id": 137,
+      "name": "04_Jazz3-150-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        72,
+        82
+      ]
+    },
+    {
+      "id": 138,
+      "name": "04_Rock1-130-A",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        94,
+        79
+      ]
+    },
+    {
+      "id": 139,
+      "name": "04_Rock1-90-C#",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        96,
+        71
+      ]
+    },
+    {
+      "id": 140,
+      "name": "04_Rock2-142-D",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        95,
+        69
+      ]
+    },
+    {
+      "id": 141,
+      "name": "04_Rock2-85-F",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        123,
+        103
+      ]
+    },
+    {
+      "id": 142,
+      "name": "04_Rock3-117-Bb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        172,
+        95
+      ]
+    },
+    {
+      "id": 143,
+      "name": "04_Rock3-148-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        143,
+        70
+      ]
+    },
+    {
+      "id": 144,
+      "name": "04_SS1-100-C#",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        130,
+        65
+      ]
+    },
+    {
+      "id": 145,
+      "name": "04_SS1-68-E",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        230,
+        107
+      ]
+    },
+    {
+      "id": 146,
+      "name": "04_SS2-107-Ab",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        168,
+        67
+      ]
+    },
+    {
+      "id": 147,
+      "name": "04_SS2-88-F",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        177,
+        83
+      ]
+    },
+    {
+      "id": 148,
+      "name": "04_SS3-84-Bb",
+      "split": "dev",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        200,
+        127
+      ]
+    },
+    {
+      "id": 149,
+      "name": "04_SS3-98-C",
+      "split": "unused",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        194,
+        122
+      ]
+    },
+    {
+      "id": 150,
+      "name": "05_BN1-129-Eb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 558,
+      "gestures": [
+        71,
+        44
+      ]
+    },
+    {
+      "id": 151,
+      "name": "05_BN1-147-Gb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 489,
+      "gestures": [
+        74,
+        27
+      ]
+    },
+    {
+      "id": 152,
+      "name": "05_BN2-131-B",
+      "split": "test",
+      "kind": "gs",
+      "frames": 732,
+      "gestures": [
+        103,
+        69
+      ]
+    },
+    {
+      "id": 153,
+      "name": "05_BN2-166-Ab",
+      "split": "test",
+      "kind": "gs",
+      "frames": 578,
+      "gestures": [
+        93,
+        67
+      ]
+    },
+    {
+      "id": 154,
+      "name": "05_BN3-119-G",
+      "split": "test",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        85,
+        62
+      ]
+    },
+    {
+      "id": 155,
+      "name": "05_BN3-154-E",
+      "split": "test",
+      "kind": "gs",
+      "frames": 623,
+      "gestures": [
+        90,
+        56
+      ]
+    },
+    {
+      "id": 156,
+      "name": "05_Funk1-114-Ab",
+      "split": "test",
+      "kind": "gs",
+      "frames": 631,
+      "gestures": [
+        55,
+        58
+      ]
+    },
+    {
+      "id": 157,
+      "name": "05_Funk1-97-C",
+      "split": "test",
+      "kind": "gs",
+      "frames": 742,
+      "gestures": [
+        46,
+        57
+      ]
+    },
+    {
+      "id": 158,
+      "name": "05_Funk2-108-Eb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 888,
+      "gestures": [
+        82,
+        61
+      ]
+    },
+    {
+      "id": 159,
+      "name": "05_Funk2-119-G",
+      "split": "test",
+      "kind": "gs",
+      "frames": 806,
+      "gestures": [
+        66,
+        99
+      ]
+    },
+    {
+      "id": 160,
+      "name": "05_Funk3-112-C#",
+      "split": "test",
+      "kind": "gs",
+      "frames": 857,
+      "gestures": [
+        64,
+        70
+      ]
+    },
+    {
+      "id": 161,
+      "name": "05_Funk3-98-A",
+      "split": "test",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        54,
+        65
+      ]
+    },
+    {
+      "id": 162,
+      "name": "05_Jazz1-130-D",
+      "split": "test",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        37,
+        58
+      ]
+    },
+    {
+      "id": 163,
+      "name": "05_Jazz1-200-B",
+      "split": "test",
+      "kind": "gs",
+      "frames": 360,
+      "gestures": [
+        54,
+        50
+      ]
+    },
+    {
+      "id": 164,
+      "name": "05_Jazz2-110-Bb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 872,
+      "gestures": [
+        73,
+        90
+      ]
+    },
+    {
+      "id": 165,
+      "name": "05_Jazz2-187-F#",
+      "split": "test",
+      "kind": "gs",
+      "frames": 513,
+      "gestures": [
+        85,
+        61
+      ]
+    },
+    {
+      "id": 166,
+      "name": "05_Jazz3-137-Eb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 700,
+      "gestures": [
+        67,
+        77
+      ]
+    },
+    {
+      "id": 167,
+      "name": "05_Jazz3-150-C",
+      "split": "test",
+      "kind": "gs",
+      "frames": 640,
+      "gestures": [
+        65,
+        69
+      ]
+    },
+    {
+      "id": 168,
+      "name": "05_Rock1-130-A",
+      "split": "test",
+      "kind": "gs",
+      "frames": 553,
+      "gestures": [
+        87,
+        60
+      ]
+    },
+    {
+      "id": 169,
+      "name": "05_Rock1-90-C#",
+      "split": "test",
+      "kind": "gs",
+      "frames": 800,
+      "gestures": [
+        70,
+        99
+      ]
+    },
+    {
+      "id": 170,
+      "name": "05_Rock2-142-D",
+      "split": "test",
+      "kind": "gs",
+      "frames": 676,
+      "gestures": [
+        125,
+        86
+      ]
+    },
+    {
+      "id": 171,
+      "name": "05_Rock2-85-F",
+      "split": "test",
+      "kind": "gs",
+      "frames": 1129,
+      "gestures": [
+        107,
+        123
+      ]
+    },
+    {
+      "id": 172,
+      "name": "05_Rock3-117-Bb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 820,
+      "gestures": [
+        130,
+        69
+      ]
+    },
+    {
+      "id": 173,
+      "name": "05_Rock3-148-C",
+      "split": "test",
+      "kind": "gs",
+      "frames": 648,
+      "gestures": [
+        112,
+        61
+      ]
+    },
+    {
+      "id": 174,
+      "name": "05_SS1-100-C#",
+      "split": "test",
+      "kind": "gs",
+      "frames": 720,
+      "gestures": [
+        102,
+        57
+      ]
+    },
+    {
+      "id": 175,
+      "name": "05_SS1-68-E",
+      "split": "test",
+      "kind": "gs",
+      "frames": 1058,
+      "gestures": [
+        143,
+        77
+      ]
+    },
+    {
+      "id": 176,
+      "name": "05_SS2-107-Ab",
+      "split": "test",
+      "kind": "gs",
+      "frames": 897,
+      "gestures": [
+        120,
+        87
+      ]
+    },
+    {
+      "id": 177,
+      "name": "05_SS2-88-F",
+      "split": "test",
+      "kind": "gs",
+      "frames": 1090,
+      "gestures": [
+        191,
+        93
+      ]
+    },
+    {
+      "id": 178,
+      "name": "05_SS3-84-Bb",
+      "split": "test",
+      "kind": "gs",
+      "frames": 1142,
+      "gestures": [
+        92,
+        111
+      ]
+    },
+    {
+      "id": 179,
+      "name": "05_SS3-98-C",
+      "split": "test",
+      "kind": "gs",
+      "frames": 979,
+      "gestures": [
+        191,
+        93
+      ]
+    },
+    {
+      "id": 180,
+      "name": "Summer Garden 1 3rd",
+      "split": "dev",
+      "kind": "duet",
+      "frames": 1825,
+      "gestures": [
+        326,
+        353
+      ]
+    },
+    {
+      "id": 181,
+      "name": "Summer Garden 1",
+      "split": "dev",
+      "kind": "duet",
+      "frames": 2050,
+      "gestures": [
+        349,
+        394
+      ]
+    },
+    {
+      "id": 182,
+      "name": "Summer Garden 2 2nd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 3550,
+      "gestures": [
+        536,
+        645
+      ]
+    },
+    {
+      "id": 183,
+      "name": "Summer Garden 2",
+      "split": "train",
+      "kind": "duet",
+      "frames": 3900,
+      "gestures": [
+        572,
+        709
+      ]
+    },
+    {
+      "id": 184,
+      "name": "Summer Garden 3 2nd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 4200,
+      "gestures": [
+        326,
+        368
+      ]
+    },
+    {
+      "id": 185,
+      "name": "Summer Garden 3",
+      "split": "train",
+      "kind": "duet",
+      "frames": 4375,
+      "gestures": [
+        330,
+        361
+      ]
+    },
+    {
+      "id": 186,
+      "name": "Summer Garden 4",
+      "split": "train",
+      "kind": "duet",
+      "frames": 4375,
+      "gestures": [
+        916,
+        879
+      ]
+    },
+    {
+      "id": 187,
+      "name": "Tango 1 2nd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 8275,
+      "gestures": [
+        1199,
+        1174
+      ]
+    },
+    {
+      "id": 188,
+      "name": "Tango 1",
+      "split": "train",
+      "kind": "duet",
+      "frames": 8450,
+      "gestures": [
+        1226,
+        1198
+      ]
+    },
+    {
+      "id": 189,
+      "name": "Tango 2",
+      "split": "train",
+      "kind": "duet",
+      "frames": 7437,
+      "gestures": [
+        697,
+        713
+      ]
+    },
+    {
+      "id": 190,
+      "name": "Tango Mavroudis",
+      "split": "train",
+      "kind": "duet",
+      "frames": 3850,
+      "gestures": [
+        493,
+        523
+      ]
+    },
+    {
+      "id": 191,
+      "name": "Valses Poeticos 1 2nd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2437,
+      "gestures": [
+        376,
+        365
+      ]
+    },
+    {
+      "id": 192,
+      "name": "Valses Poeticos 1",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2137,
+      "gestures": [
+        356,
+        365
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Valses Poeticos 10",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2287,
+      "gestures": [
+        182,
+        173
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Valses Poeticos 2 2nd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 625,
+      "gestures": [
+        48,
+        50
+      ]
+    },
+    {
+      "id": 195,
+      "name": "Valses Poeticos 2 3rd",
+      "split": "train",
+      "kind": "duet",
+      "frames": 1237,
+      "gestures": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": 196,
+      "name": "Valses Poeticos 2",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2300,
+      "gestures": [
+        168,
+        174
+      ]
+    },
+    {
+      "id": 197,
+      "name": "Valses Poeticos 3 2nd",
+      "split": "dev",
+      "kind": "duet",
+      "frames": 2162,
+      "gestures": [
+        267,
+        284
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Valses Poeticos 3",
+      "split": "dev",
+      "kind": "duet",
+      "frames": 2212,
+      "gestures": [
+        283,
+        289
+      ]
+    },
+    {
+      "id": 199,
+      "name": "Valses Poeticos 4",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2900,
+      "gestures": [
+        208,
+        242
+      ]
+    },
+    {
+      "id": 200,
+      "name": "Valses Poeticos 5",
+      "split": "train",
+      "kind": "duet",
+      "frames": 1162,
+      "gestures": [
+        161,
+        203
+      ]
+    },
+    {
+      "id": 201,
+      "name": "Valses Poeticos 6",
+      "split": "train",
+      "kind": "duet",
+      "frames": 1500,
+      "gestures": [
+        101,
+        142
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Valses Poeticos 7",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2175,
+      "gestures": [
+        154,
+        154
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Valses Poeticos 8",
+      "split": "train",
+      "kind": "duet",
+      "frames": 1225,
+      "gestures": [
+        210,
+        230
+      ]
+    },
+    {
+      "id": 204,
+      "name": "Valses Poeticos 9",
+      "split": "train",
+      "kind": "duet",
+      "frames": 2275,
+      "gestures": [
+        319,
+        379
+      ]
+    },
+    {
+      "id": 205,
+      "name": "test/demo1",
+      "split": "test",
+      "kind": "duet",
+      "frames": 862,
+      "gestures": [
+        109,
+        122
+      ]
+    },
+    {
+      "id": 206,
+      "name": "test/demo2",
+      "split": "test",
+      "kind": "duet",
+      "frames": 1650,
+      "gestures": [
+        197,
+        147
+      ]
+    },
+    {
+      "id": 207,
+      "name": "test/demo3",
+      "split": "test",
+      "kind": "duet",
+      "frames": 1237,
+      "gestures": [
+        153,
+        179
+      ]
+    },
+    {
+      "id": 208,
+      "name": "test/demo4",
+      "split": "test",
+      "kind": "duet",
+      "frames": 675,
+      "gestures": [
+        66,
+        113
+      ]
+    },
+    {
+      "id": 209,
+      "name": "test/demo5",
+      "split": "test",
+      "kind": "duet",
+      "frames": 1037,
+      "gestures": [
+        128,
+        131
+      ]
+    },
+    {
+      "id": 210,
+      "name": "test/demo6",
+      "split": "test",
+      "kind": "duet",
+      "frames": 562,
+      "gestures": [
+        50,
+        65
+      ]
+    },
+    {
+      "id": 211,
+      "name": "test/demo7",
+      "split": "test",
+      "kind": "duet",
+      "frames": 675,
+      "gestures": [
+        102,
+        75
+      ]
+    },
+    {
+      "id": 212,
+      "name": "test/demo8",
+      "split": "test",
+      "kind": "duet",
+      "frames": 1187,
+      "gestures": [
+        115,
+        111
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "motion_error": 1.9073486328125e-06,
+  "ballad": {
+    "frames": 1183,
+    "cpu": 86,
+    "torch": 86,
+    "same_actions": true,
+    "corr": 1.0,
+    "max_delta": 2.9802322387695312e-08
+  },
+  "archtop": {
+    "frames": 1183,
+    "cpu": 39,
+    "torch": 39,
+    "same_actions": true,
+    "corr": 0.9999999999999978,
+    "max_delta": 2.2351741790771484e-08
+  },
+  "steel": {
+    "frames": 847,
+    "cpu": 49,
+    "torch": 49,
+    "same_actions": true,
+    "corr": 0.9999999999999938,
+    "max_delta": 1.4901161193847656e-08
+  }
+}

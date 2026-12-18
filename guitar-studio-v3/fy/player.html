@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浮音吉他 · 三代试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#202c2c;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1090px,91vw);margin:0 auto}button,input{font:inherit}button{background:none;color:inherit;border:none;cursor:pointer;text-align:left}
+header,.row,.track,.progress{display:flex;align-items:center;justify-content:space-between}
+header{padding:34px 0 23px;border-bottom:1px solid #a4aaa3}
+header strong{font-size:19px;letter-spacing:.2em;display:flex;align-items:center;gap:14px}
+header svg{color:#bc4828}small,footer,.time{font-size:13px;color:#586660}
+.deck{display:grid;grid-template-columns:32% 1fr;gap:7%;padding:58px 0}
+nav{border-top:1px solid #c6c7be}.track{border-bottom:1px solid #c6c7be;width:100%;padding:15px 9px;gap:18px;transition:background .16s}
+.track:hover{background:#e8e5dc}.track[aria-pressed=true]{background:#e2e8df;color:#123f38}
+.track[aria-pressed=true] .num{color:#b84123}
+.track span:nth-child(2){flex:1}.track b{display:block;font-size:16px}.num,.time,.tag{font:14px/1.6 Consolas,monospace;letter-spacing:.03em}
+.num{font-size:17px;color:#74807d}.tag{color:#b54023;letter-spacing:.14em;font-weight:600}
+h1{font-family:"STZhongsong","Songti SC",serif;line-height:1.23;font-size:clamp(32px,4.2vw,54px);margin:11px 0 22px;font-weight:600;letter-spacing:.04em}
+.choices{display:flex;flex-wrap:wrap;gap:7px}.choices button{padding:7px 16px;border-radius:100px;border:1px solid #a5b0a8;font-size:14px}
+.choices button[aria-pressed=true]{color:#fff;background:#18443c;border-color:#18443c}
+.wave{height:109px;position:relative;margin-top:24px;display:flex;align-items:center}
+canvas{height:100%;width:100%;display:block}.wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.wave:focus-within,button:focus-visible{outline:2px solid #ae4830;outline-offset:4px}
+.progress{margin-top:3px}.row{justify-content:flex-start;gap:17px;margin:16px 0}.row button{display:flex;align-items:center;justify-content:center}
+#play{width:57px;height:57px;border-radius:100%;background:#bc4828;color:#fff}#play:hover{background:#a63415}
+#restart{gap:7px}.row a{margin-left:auto;color:#275248;text-underline-offset:5px}
+p{min-height:3.5em;color:#475953;margin:20px 0 0;line-height:1.9}
+footer{border-top:1px solid #c2c6be;padding:19px 0 34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:inherit}button:disabled{opacity:.6}
+@media(max-width:770px){.deck{display:flex;flex-direction:column-reverse;gap:26px;padding:28px 0}header{padding-top:20px}.choices button{padding:6px 12px}.wave{height:79px}.track{padding:9px}p{font-size:14px}header small{font-size:12px}}
+</style></head>
+<body><main><header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 14v5M7 9v14M12 3v26M17 7v18M22 11v10M27 5v22"/></svg>浮音吉他</strong><small>第三代 · 第一次合奏</small></header>
+<div class="deck"><nav aria-label="试听曲目"></nav>
+<section><div class="tag" id="tag"></div><h1></h1><div class="choices" aria-label="当前音轨"></div>
+<div class="wave"><canvas></canvas><input type="range" min="0" max="1" step=".01" value="0" aria-label="播放位置"></div>
+<div class="progress time"><span id="now">00:00</span><span id="end"></span></div>
+<div class="row"><button id="play" aria-label="播放"></button><button id="restart" aria-label="从头播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></svg>从头播放</button><a download>保存音频</a></div>
+<p id="info"></p><audio preload="auto"></audio></section></div>
+<footer><span>切换同一曲目的音轨时保留播放位置。波形上的虚线标出真人声部变化。</span>
+<span>真人录音经剪辑和混音 · <a href="https://zenodo.org/records/3371780">GuitarSet</a> · <a href="https://zenodo.org/records/12802440">GuitarDuets</a> · <a href="credits.txt">署名</a></span></footer>
+</main><script>
+const tracks=/*TRACKS*/[], el=k=>document.querySelector(k), nav=el('nav'), choices=el('.choices'), seek=el('input'), cv=el('canvas'), ctx=cv.getContext('2d'), audio=el('audio'), play=el('#play');
+let ix=-1, take=0, pending=null, request=0, revision=0, objectURL=null, loading=false, wanted=false;
+const pad=n=>String(n).padStart(2,'0'), clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t)%60);
+const icon=v=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">'+(v?'<path d="M5 4h5v16H5zM14 4h5v16h-5z"/>':'<path d="M6 3l15 9-15 9z"/>')+'</svg>';
+function draw(){
+ const tr=tracks[ix], bars=tr.variants[take].wave, w=cv.width,h=cv.height;
+ const t=pending??audio.currentTime;
+ seek.value=t;el('#now').textContent=clock(t);
+ ctx.clearRect(0,0,w,h);
+ bars.forEach((v,i)=>{const a=Math.max(3,v*h/100);ctx.fillStyle=(i/bars.length<=t/tr.length)?'#b7492c':'#75988c';ctx.fillRect(i*w/bars.length,(h-a)/2,w/bars.length*.71,a)});
+ ctx.strokeStyle='#273a32';ctx.setLineDash([5,6]);ctx.lineWidth=2;
+ for(const m of tr.marks){ctx.beginPath();ctx.moveTo(w*m/tr.length,0);ctx.lineTo(w*m/tr.length,h);ctx.stroke()}
+ ctx.fillStyle='#b7492c';ctx.fillRect(t/tr.length*w,0,3,h)
+}
+function state(){
+ const running=!audio.paused;
+ play.innerHTML=icon(running);play.setAttribute('aria-label',running?'暂停':'播放');
+ cancelAnimationFrame(request);
+ const loop=()=>{draw();if(!audio.paused)request=requestAnimationFrame(loop)};loop()
+}
+async function start(){if(loading){wanted=true;return}try{await audio.play()}catch(e){if(e.name!=='AbortError')el('#info').textContent='请打开试听目录中的 WAV 文件，或点击播放重试。'}}
+async function loadTrack(file,resume){
+ const rev=++revision;wanted=resume;loading=true;
+ if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}
+ let source=file;
+ // Some local preview servers return a whole WAV for a byte-range request.
+ // A Blob remains seekable there. file: works directly without a web server.
+ if(location.protocol==='http:'||location.protocol==='https:'){
+  try{
+   const response=await fetch(file);
+   if(!response.ok)throw Error();
+   const blob=await response.blob();if(rev!==revision)return;
+   source=objectURL=URL.createObjectURL(blob)
+  }catch(e){if(rev!==revision)return}
+ }
+ audio.src=source;loading=false;
+ if(wanted)start()
+}
+function select(i,k=0){
+ const resume=ix>=0&&(!audio.paused||(loading&&wanted));
+ const tr=tracks[i],opt=tr.variants[k];
+ const pos=i===ix&&!audio.ended?(pending??audio.currentTime):0;
+ ix=i;take=k;audio.pause();pending=pos;loadTrack(opt.file,resume);
+ el('h1').textContent=tr.title;el('#tag').textContent=pad(i+1)+'  /  '+tr.tag;
+ el('#info').textContent=tr.desc;el('.row a').href=opt.file;seek.max=tr.length;
+ el('#end').textContent=clock(tr.length);
+ Array.from(nav.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ choices.replaceChildren();
+ tr.variants.forEach((item,j)=>{const b=document.createElement('button');b.textContent=item.label;b.setAttribute('aria-pressed',String(j===k));b.onclick=()=>{if(j!==take){select(i,j);choices.children[j].focus({preventScroll:true})}};choices.append(b)});
+ state()
+}
+tracks.forEach((t,i)=>{const b=document.createElement('button');b.className='track';b.innerHTML='<span class="num">'+pad(i+1)+'</span><span><b>'+t.title+'</b><small>'+t.kind+'</small></span><span class="time">'+clock(t.length)+'</span>';b.onclick=()=>select(i);nav.append(b)});
+audio.onloadedmetadata=()=>{if(!loading&&pending!==null){audio.currentTime=pending;pending=null}draw()};
+audio.onplay=audio.onpause=audio.onended=state;
+audio.ontimeupdate=draw;
+audio.onerror=()=>{el('#info').textContent='无法加载音频，请把此页面和 WAV 文件放在同一目录。'};
+play.onclick=()=>audio.paused?start():audio.pause();
+el('#restart').onclick=()=>{pending=null;audio.currentTime=0;start()};
+seek.oninput=()=>{if(!loading&&audio.readyState)audio.currentTime=Number(seek.value);else pending=Number(seek.value);draw()};
+new ResizeObserver(()=>{cv.width=Math.round(cv.offsetWidth*2);cv.height=cv.offsetHeight*2;draw()}).observe(cv);
+select(0)
+</script></body></html>

@@ -1,0 +1,31 @@
+[
+  {
+    "key": "04_Rock1-90-C#",
+    "changes": [
+      10.667,
+      21.333
+    ],
+    "file": "02-turns",
+    "instrument": "nylon"
+  },
+  {
+    "key": "04_SS3-84-Bb",
+    "changes": [
+      11.43,
+      22.86,
+      34.28
+    ],
+    "file": "03-ballad",
+    "instrument": "nylon"
+  },
+  {
+    "key": "04_BN3-119-G",
+    "changes": [
+      8.07,
+      16.13,
+      24.2
+    ],
+    "file": "04-bossa",
+    "instrument": "steel"
+  }
+]

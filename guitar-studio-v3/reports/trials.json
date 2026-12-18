@@ -1,0 +1,64 @@
+{
+  "interventions": {
+    "continue": {
+      "same_prefix": true,
+      "lead": 25,
+      "support": 0,
+      "last": 20.28,
+      "p99_ms": 6.643857000071874
+    },
+    "change": {
+      "same_prefix": true,
+      "lead": 0,
+      "support": 9,
+      "last": 20.2,
+      "p99_ms": 6.450670999638528
+    },
+    "stop": {
+      "same_prefix": true,
+      "lead": 0,
+      "support": 0,
+      "last": 10.28,
+      "p99_ms": 4.254130999197512
+    },
+    "callback": {
+      "equal": true,
+      "overruns": 0,
+      "blocks": 550
+    }
+  },
+  "clips": [
+    {
+      "stem": "12-sweep",
+      "archive": "audio_mono-mic.zip",
+      "source": "04_SS3-84-Bb_solo_mic.wav",
+      "guitar": "archtop",
+      "brush": true,
+      "gestures": 39
+    },
+    {
+      "stem": "09-duet",
+      "archive": "GuitarDuets.zip",
+      "source": "GuitarDuets/Real/test/demo6/guitar2.wav",
+      "guitar": "nylon",
+      "brush": false,
+      "gestures": 44
+    },
+    {
+      "stem": "13-duet",
+      "archive": "GuitarDuets.zip",
+      "source": "GuitarDuets/Real/test/demo4/guitar1.wav",
+      "guitar": "nylon",
+      "brush": false,
+      "gestures": 37
+    },
+    {
+      "stem": "14-rhythm",
+      "archive": "audio_mono-mic.zip",
+      "source": "04_Rock1-130-A_solo_mic.wav",
+      "guitar": "archtop",
+      "brush": true,
+      "gestures": 25
+    }
+  ]
+}
