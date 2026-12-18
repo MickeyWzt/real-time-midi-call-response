@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from functools import cached_property
 from dataclasses import dataclass,replace
 from statistics import median
 import numpy as np
@@ -61,17 +62,35 @@ class Memory:
     tones:tuple=()
     matching:bool=True
 
+    @cached_property
+    def reference(self):
+        from . import earmatch
+        same=stable(self.tones)
+        return dict(**earmatch.fit(same).public(),positions=len(earmatch.fret_map(same)))
+
     def apply(self,p,row):
         """Blend only comparable observations. Preserve today's dynamics and tuning."""
         t=row['tone']
-        if t is None:return p
+        if t is None and (row.get('reason') not in ('有效起音不足','有效音色不足','琴种不确定')
+                          or p.selection!='auto'):return p
         known=stable(self.tones)
-        if len(known)>=2 and not compatible(t,known[0]):
+        current=t or dict(family=p.family,drive=p.drive)
+        if len(known)>=2 and not compatible(current,known[0]):
             row.update(tone=None,reason='琴种或增益变化，请检查分组')
             return p
         if not self.matching:return p
-        related=[r for r in known if compatible(t,r)]
+        related=[r for r in known if compatible(current,r)]
         if not related:return p
+        if any(r.get('mirror') for r in related):
+            from . import earmatch
+            fit=earmatch.fit(related)
+            if not fit.ready:return p
+            row['nearby']=fit.rounds
+            identity=p.identity
+            if p.family=='electric' and p.drive<.41:
+                identity=earmatch.enrich(identity,related)
+            return replace(p,learned=fit,identity=identity)
+        if t is None:return p
         # Avoid mistaking a new register, or a transition to chords, for a new pickup.
         close=[r for r in related if abs(r['register']-t['register'])<=9
                and abs(r['chords']-t['chords'])<.52]
@@ -141,7 +160,7 @@ class Memory:
         styles=self.styles
         tones=stable(self.tones)
         steady=[s for s in styles if s['reliable']>.55]
-        return dict(phrases=len(styles),matched=len(tones),
+        return dict(phrases=len(styles),matched=len(tones),comparison=self.reference,
                     family=tones[0]['family'] if tones else '',
                     bpm=round(median(s['bpm'] for s in steady)) if steady else None,
                     gate=round(100*median(s['gate'] for s in styles)) if styles else None,

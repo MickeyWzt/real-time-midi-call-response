@@ -117,6 +117,7 @@
         <option value="steel">木吉他 · 钢弦</option><option value="nylon">古典吉他 · 尼龙弦</option><option value="delay">电吉他 · 延迟</option><option value="reverb">电吉他 · 混响</option><option value="chorus">电吉他 · 合唱</option>
       </select><span id="referenceInfo" role="status" hidden></span><button id="pin" aria-pressed="false" aria-label="锁定当前音色" title="锁定当前音色" class="square" disabled><i data-ico="unlock"></i></button></div>
       <button id="calibrate" class="wide" aria-haspopup="dialog">认识你的吉他</button>
+      <button id="rigCompare" class="wide" aria-haspopup="dialog" hidden>听音色对照</button>
     </div>
     <div class="form">
       <label for="pacing">接句时机</label>
@@ -190,8 +191,9 @@
     <label class="check"><input type="checkbox" id="learn"><span class="toggle"></span>自动学习并收录新演奏</label>
     <label class="check"><input type="checkbox" id="keepAudio"><span class="toggle"></span>同时保存演奏原声</label>
     <label class="check"><input type="checkbox" id="learnImports"><span class="toggle"></span>把新导入的录音也当作我的演奏</label>
-    <label class="check"><input type="checkbox" id="matchRig"><span class="toggle"></span>跨场音色跟随 · 试用</label>
-    <p class="line">开启后，自动音色会参考这把琴的历史。可减少换色，但也可能偏离原琴。本场手动音色或锁定优先。</p>
+    <label class="check"><input type="checkbox" id="matchRig"><span class="toggle"></span>用这把琴的历史校正音色</label>
+    <p class="line" id="toneProgress"></p>
+    <p class="line">选「听原句，自动跟随」。试试轻拨、重拨和不同把位。换琴或换效果器时请另建分组。手动音色和本场锁定优先。</p>
     <p class="line" id="bookSpace"></p>
     <p class="line">暂停后继续使用已有习惯。切到访客可完全退出。内置素材、重复生成和 AI 输出不参与学习。</p>
     <div class="dialogHead"><h3>这把琴的录音</h3><span class="spacer"></span><button class="plain" id="resetTone">重置音色</button><button id="deleteRig" class="plain erase">删除分组</button></div>
@@ -200,6 +202,15 @@
     <div class="buttons" id="bookPages" hidden><button id="bookPrev">上一页</button><span id="bookPage"></span><button id="bookNext">下一页</button></div>
   </section>
   <p role="status" class="line" id="bookInfo"></p>
+</dialog>
+<dialog id="rigDialog">
+  <div class="dialogHead"><h2>同一句，听音色</h2><span class="spacer"></span><button data-close class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
+  <p class="line" id="rigDetail" role="status"></p>
+  <div class="buttons" id="rigSwitch" hidden>
+    <button data-rigpos="0">你的原声</button><button data-rigpos="1">只听本轮</button><button data-rigpos="2">加上历史</button>
+  </div>
+  <audio controls id="rigAudio" hidden></audio>
+  <p class="line">后两段按同一份识别结果重奏，音量已对齐。可以直接点选任一段，听拨弦、琴身共鸣和尾音。试听不会写进个人库。</p>
 </dialog>
 <dialog id="replayDialog"><div class="dialogHead"><h2>最近 45 秒合奏</h2><span class="spacer"></span><button data-close class="plain square" aria-label="关闭"><i data-ico="close"></i></button></div>
   <p class="line">原声与现场输出合听。可用「保存整场」导出完整保留段与分轨。</p><audio controls id="replayAudio"></audio>

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import socket
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import time
 from urllib.parse import urlsplit, parse_qs
@@ -42,14 +43,30 @@ class LocalHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def forbidden(self,message):
+        self.close_connection=True
+        self.send(403,{'error':message})
+        # A Windows socket closed with an unread upload can reset before the
+        # browser receives the 403. Finish sending first, then discard only a
+        # bounded amount of pending input without parsing or storing it.
+        if self.command!='POST':return
+        self.wfile.flush()
+        self.connection.shutdown(socket.SHUT_WR)
+        budget=1536*1024
+        until=time.monotonic()+.12
+        self.connection.settimeout(.025)
+        while budget>0 and time.monotonic()<until:
+            part=self.rfile.read1(min(65536,budget))
+            if not part:break
+            budget-=len(part)
+
     def handle_request(self,post):
         studio=self.server.studio
         same=f'127.0.0.1:{self.server.server_port}'
         origin=self.headers.get('Origin')
         if (self.headers.get('Host')!=same or (origin and origin!='http://'+same) or
                 self.headers.get('Sec-Fetch-Site') in ('cross-site','same-site')):
-            self.close_connection=True
-            return self.send(403,{'error':'仅本机工作室可访问。'})
+            return self.forbidden('仅本机工作室可访问。')
         url=urlsplit(self.path)
         path=url.path
         if not post and path in ASSETS:
@@ -62,8 +79,7 @@ class LocalHandler(BaseHTTPRequestHandler):
         if path=='/favicon.ico':
             return self.send(204,b'')
         if not hmac.compare_digest(self.headers.get('X-Guitar-Session',''),studio.token):
-            self.close_connection=True
-            return self.send(403,{'error':'请重新打开本机工作室。'})
+            return self.forbidden('请重新打开本机工作室。')
         studio.last_seen=time.monotonic()
         studio.has_client=True
         args={k:values[0] for k,values in parse_qs(url.query,max_num_fields=14).items()}

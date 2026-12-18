@@ -185,6 +185,7 @@ class Profile:
     radiation:patina.Print=patina.Print()
     reference_tone:toneprint.Signature=toneprint.Signature()
     inter_partial:tuple=()
+    learned:object=None
     def describe(self):
         return dict(family=self.family,selection=self.selection,tuning_cents=round(self.cents,1),
                     drive=round(self.drive,3),room=round(self.room,3),echo=round(self.echo,3),

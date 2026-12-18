@@ -5,6 +5,7 @@ from functools import lru_cache
 import math
 import numpy as np
 from . import pitch
+from . import follow
 from .features import change_rate
 from .strings import TUNING,NAMES
 from .instrument import bank,SR
@@ -99,6 +100,12 @@ class Backing:
         self.next=0
         self.hits=0
         self.history=deque(maxlen=44)
+        self.tracker=follow.Tracker()
+        self.memory=None
+        self.learned=None
+        self.late=0
+        self.damped=0
+        self.bass=None
         self.attacks=deque(maxlen=14)
         self.last_power=0.
         self.last_read=0
@@ -122,6 +129,9 @@ class Backing:
 
     def select_voice(self):
         group=self.book.memory if self.book else None
+        if group is not None and self.memory is group:return
+        self.memory=group
+        self.learned=None
         if group and group.styles:
             self.gate_factor=float(np.clip(.81+.22*np.median([s['gate'] for s in group.styles]),.85,1.07))
             self.accent=float(np.clip(.81+np.median([s['accent'] for s in group.styles]),.85,1.18))
@@ -135,6 +145,9 @@ class Backing:
             if matched:
                 self.family=matched[0]['family']
                 self.layer=int(round(np.median([r['pickup'] for r in matched])))
+                from . import earmatch
+                fit=earmatch.fit(matched,'backing')
+                if fit.ready:self.learned=fit
         if self.family!='electric':self.layer=1
 
     def cue(self):
@@ -145,6 +158,8 @@ class Backing:
 
     def reset(self):
         self.history.clear()
+        self.bass=None
+        self.tracker=follow.Tracker()
         self.attacks.clear()
         self.active=-10*self.sr
         self.start=None
@@ -169,9 +184,42 @@ class Backing:
         notes=tuple(n for s,n in r.strings)
         power=min(1.,f.level/max(f.gate*1.5,self.last_power*.45))
         self.history.append((at,notes,r.root,power))
+        if self.tracker and self.bass:self._listen_to_bass(at)
         if not self.rhythm.enabled and self.origin is None:
             self.origin=self.attacks[0] if self.attacks else max(0,at-round(self.sr*.07))
             self.next=0
+
+    def _listen_to_bass(self,at):
+        # A downbeat may have been scheduled before the new melody was audible.
+        # Fade the outgoing bass if two consecutive observations confirm a clash.
+        struck,root=self.bass
+        if at-struck<.115*self.sr or len(self.history)<2:return
+        if at-struck>1.1*self.step:
+            self.bass=None
+            return
+        def conflict(frame):
+            when,notes,r,w=frame
+            if when-struck<.045*self.sr or w<.50:return None
+            key=r if r>=0 else notes[0]%12
+            if (key-root)%12 in (1,6,11):return key
+            return None
+        note=conflict(self.history[-1])
+        if note is None or conflict(self.history[-2])!=note:return
+        if at-self.history[-2][0]>.11*self.sr:return
+        # Never write into a buffer that the audio thread might already be reading.
+        queued=list(self.deck.band_notes)
+        for i,(start,y) in enumerate(queued):
+            if start!=struck:continue
+            pos=max(at,self.deck.now)-struck
+            if len(y)-pos<.065*self.sr:return
+            z=y.copy()
+            t=np.minimum(1.,np.arange(len(y)-pos)/(.085*self.sr))
+            z[pos:]*=.27+.73*np.cos(t*np.pi*.5)**2
+            queued[i]=(start,z)
+            self.deck.band_notes=tuple(queued)
+            self.damped+=1
+            self.bass=None
+            break
 
     def _time(self,at):
         if self.rhythm.enabled or self.origin is None or len(self.attacks)<4:return
@@ -205,7 +253,9 @@ class Backing:
             if due-now>.055*self.sr:return
             self.next=index+1
             if due-self.last_note<.11*self.sr:return
-            root,third=harmony(self.history,at,self.step,self.chord)
+            data=[((due-t)/self.sr,notes,r,w) for t,notes,r,w in self.history]
+            prediction=self.tracker.decide(data,self.step/self.sr,beat,due/self.sr,self.chord) if self.tracker else None
+            root,third=prediction or harmony(self.history,at,self.step,self.chord)
             self.chord=(root,third)
             lead=max(self.history[-1][1])
             grip,self.last_low=voicing(root,third,upper,self.last_low,lead)
@@ -217,9 +267,17 @@ class Backing:
             span*=self.gate_factor
             gain=np.clip(self.last_power*1.18,.028,.125)*(1.-self.accent*(1.-weight))*(.82 if density>=3 else 1.)
             y=strike(grip,self.family,self.layer,self.sr,max(.11,span*self.step/self.sr),gain,beat%1!=0)
-            if due<self.deck.now:return
+            if self.learned:
+                from . import earmatch
+                timbre=earmatch.condition(self.learned,max(n for _,n in grip),float(len(grip)>1))
+                y=earmatch.apply(y,self.sr,[0.],timbre)
+                y*=min(1.,.49/max(float(np.max(np.abs(y))),.0001))
+            if due<self.deck.now:
+                self.late+=1
+                return
             self.deck.band_notes=tuple((t,x) for t,x in self.deck.band_notes if t+len(x)>now)+((due,y),)
             self.last_note=due
+            self.bass=(due,root) if not upper else None
             self.last_label=NAMES[root]+{0:'5',3:'m',4:''}[third]
             self.stroke_log.append((due,self.last_label,grip))
             self.hits+=1
@@ -244,6 +302,7 @@ class Backing:
         if silent>max(.72*self.sr,1.6*self.step) and self.history:
             self.history.clear()
             self.attacks.clear()
+            self.tracker=follow.Tracker()
             self.chord=None
             if not self.rhythm.enabled:self.origin=None
         self._schedule(at)
@@ -252,5 +311,6 @@ class Backing:
                       '辨认旋律' if len(self.history)<2 else '跟弹 '+self.last_label if self.was_playing else '等待拍点')
 
     def describe(self):
-        return dict(hits=self.hits,family=self.family,muted=self.muted,chord=self.last_label,
+        return dict(hits=self.hits,family=self.family,muted=self.muted,chord=self.last_label,late=self.late,
+                    references=self.learned.rounds if self.learned else 0,damped=self.damped,
                     status=self.message,bpm=round(60*self.sr/self.step,1))

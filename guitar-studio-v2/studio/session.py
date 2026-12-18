@@ -100,6 +100,15 @@ class Studio:
 
     def media(self,track,revision):
         take=self._check(revision)
+        if track=='rig-test':
+            from .earmatch import audition
+            if not self.operation.acquire(False):raise ValueError('工作室正在忙，请稍候。')
+            try:
+                if self.live.stream is not None:raise ValueError('请先停止现场合奏。')
+                x,sr=audition(take.result)
+                self._check(revision)
+                return wav(x,sr,'PCM_16')
+            finally:self.operation.release()
         return wav(take.audio(track),take.result.rate,'PCM_16')
 
     def status(self):
@@ -179,7 +188,7 @@ class Studio:
         if analysis is not None:take.analysis=analysis.copy()
         if self.abort.is_set():raise ValueError('已取消接句。')
         if path=='/api/upload' and self.book.owner and self.book.owner['imports']:
-            self.book.save(title,x,s,take.observation)
+            self.book.save(title,x,s,take.observation,profile=take.measured_profile,events=take.events)
         self._accept(take,source,old,gap,before)
         return self.describe()
 
@@ -214,7 +223,8 @@ class Studio:
                     self._accept(r,before=current)
                     current=self.context
                     if r.observation is not None:
-                        self.book.save(r.name,r.audio,r.rate,r.observation,background=True)
+                        self.book.save(r.name,r.audio,r.rate,r.observation,background=True,
+                                       profile=r.measured_profile,events=r.events)
                 self.live.start(opts,add_live,current,self.reference,book=self.book)
                 return self.status()
             if path=='/api/save':

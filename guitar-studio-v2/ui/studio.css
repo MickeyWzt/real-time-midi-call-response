@@ -210,6 +210,12 @@ dialog .check{margin:15px 0 0}
 #guide h3{margin-top:20px;color:var(--light)}
 #guide p,#confirm p{font-size:14px;line-height:1.85}
 .buttons{gap:12px;justify-content:flex-end;margin-top:23px}
+#rigAudio{display:block;width:100%;margin:14px 0}
+#rigSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#rigSwitch button{min-width:0;padding:0 3px;font-size:13px}
+#rigSwitch [aria-pressed=true]{background:var(--mint);color:#17201a}
+#bookItems>div:has(button:nth-child(5)){flex-wrap:wrap}
+#bookItems>div:has(button:nth-child(5))>div{flex-basis:100%}
 #drop{display:flex;align-items:center;justify-content:center;gap:9px;position:fixed;inset:14px;padding:22px;border-radius:20px;border:2px dashed var(--mint);background:#13231cef;z-index:7;pointer-events:none;font-size:20px;color:var(--mint)}
 @media(max-height:790px) and (min-width:981px){
   :root{--main:15px}header{height:60px}main{height:calc(100dvh - 60px)}

@@ -79,6 +79,7 @@ function state(){
   for(const id of ['save','vary','track'])$(id).disabled=blocked||!loaded;
   $('pin').disabled=blocked||(!loaded&&!current.locked);
   $('calibrate').disabled=blocked||current.revision<0;
+  $('rigCompare').disabled=blocked;
   for(const id of ['back','forward','restart','loop'])$(id).disabled=blocked||!loaded;
   for(const id of ['setup','pacing','continue','import','clear','export','openBook','openDrums','replay'])$(id).disabled=blocked;
   $('tone').disabled=blocked||current.locked;
@@ -133,6 +134,7 @@ function reading(){
   const family=instruments[r.instrument]||'吉他';
   const effect=r.tone.drive>.55?'失真':r.tone.drive>.16?'过载':r.tone.echo>.08?'延迟':r.tone.chorus>.08?'合唱':r.tone.room>.115?'混响':r.instrument==='electric'?'清音':'';
   pair('音色',[family,effect].filter(Boolean).join(' · '));
+  if(r.personal_tone)pair('这句参考',r.personal_tone.rounds+' 段原琴');
   pair('调性中心',r.estimated_key+(r.call.length<3?' ？':''));
   pair('局部脉速',approximate?'尚不明确':Math.round(r.estimated_bpm)+' BPM');
   pair('触弦次数',r.call.length+' → '+r.answer.length);
@@ -151,6 +153,7 @@ function accept(r,reset=true){
   if(!r||r.revision<current.revision)return;
   current=r;
   bookStatus(r.book);
+  $('rigCompare').hidden=!r.personal_tone||!r.can_compare_tone;
   if(r.loaded){
     set('title',r.name);
     const f=bank.find(v=>v.id===r.source);
@@ -528,6 +531,8 @@ function updateLive(info){
     $('signal').style.width=clamp((info.level+74)*100/74,0,100)+'%';
     $('signal').style.background=info.level>-3?'#fd8577':mint;
     const parts=[info.rate/1000+' kHz'];
+    if(info.band?.references)parts.push('音色参考 '+info.band.references+' 段');
+    if(info.band?.late)parts.push('伴奏超时 '+info.band.late+' 次');
     if(info.latencies?.length)parts.push('驱动报告输入 / 输出 '+info.latencies.map(v=>v.toFixed(1)).join(' / ')+' ms');
     if(info.withdrawn)parts.push('等待续弹 '+info.withdrawn+' 次');
     if(info.yields)parts.push('让奏 '+info.yields+' 次');
@@ -853,6 +858,25 @@ event('replay',async()=>{
   catch(e){$('replayDialog').close();notify(e.message,true)}
 });
 $('replayDialog').onclose=()=>releaseClip($('replayAudio'));
+const rigAudio=$('rigAudio'),rigDialog=$('rigDialog');
+event('rigCompare',async()=>{
+  player.pause();stopDrums();$('rigSwitch').hidden=rigAudio.hidden=true;
+  set('rigDetail','正在用同一句原声准备对照…');rigDialog.showModal();
+  const rounds=current.personal_tone.rounds;
+  try{
+    await playClip(rigAudio,'audio?track=rig-test&rev='+current.revision,rigDialog);
+    if(!rigDialog.open)return;
+    $('rigSwitch').hidden=false;
+    set('rigDetail','按顺序播放原声、只听本轮、加上此前 '+rounds+' 段原琴。')
+  }catch(e){if(rigDialog.open)set('rigDetail',e.message)}
+});
+rigDialog.onclose=()=>releaseClip(rigAudio);
+for(const b of qa('[data-rigpos]'))b.onclick=()=>{
+  if(Number.isFinite(rigAudio.duration)){rigAudio.currentTime=Number(b.dataset.rigpos)*rigAudio.duration/3;rigAudio.play().catch(()=>{})}
+};
+rigAudio.ontimeupdate=()=>{
+  for(const b of qa('[data-rigpos]'))pressed(b,Math.floor(3*rigAudio.currentTime/rigAudio.duration)===Number(b.dataset.rigpos))
+};
 function bookInfo(text,error=false){
   set('bookInfo',text);$('bookInfo').classList.toggle('error',error)
 }
@@ -880,6 +904,12 @@ async function refreshLibrary(){
   if(stats.bpm)summary.push('常用速度 '+stats.bpm+' BPM');
   if(stats.gate!=null)summary.push('持音占比 '+stats.gate+'%');
   summary.push('音色参考 · '+stats.matched+' 段'+(stats.family?' '+instruments[stats.family]:''));
+  const c=stats.comparison||{rounds:0,touches:0,positions:0};
+  summary.push('原琴对照 · '+c.rounds+' 段 / '+c.touches+' 次起音');
+  if(c.positions&&stats.family==='electric')summary.push('采到 '+c.positions+' 个弦位');
+  set('toneProgress',!rig.matching?'已关闭历史校正。开启后可使用已有对照。':
+    c.rounds<2?'还需 '+(2-c.rounds)+' 段有效演奏才会开始逐轮校正。每段至少弹三个清楚的音，同一段只算一次。':
+    '校正会参考最近的有效对照。接句后可点「听音色对照」比较同一乐句。');
   set('learnedStats',summary.join('　'));
   set('bookSpace','全库原声 '+(b.used/1048576).toFixed(1)+' / '+Math.round(b.limit/1048576)+' MB。满后仅存特征，不覆盖旧录音。');
   const list=$('bookItems');list.replaceChildren();
@@ -887,12 +917,13 @@ async function refreshLibrary(){
   for(const item of b.items){
     const entry=document.createElement('div'),body=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small');
     name.textContent=item.title+' · '+item.seconds+' 秒';
-    detail.textContent=item.stamp.slice(5,16)+' · '+(item.reason||'已学习')+(item.playable?'':' · 仅特征');
+    detail.textContent=item.stamp.slice(5,16)+' · '+(item.reason||(item.paired?'已对照原琴':'已记录习惯'))+(item.playable?'':' · 仅特征');
     body.append(name,detail);entry.append(body);
     const button=(text,fn)=>{
       const el=document.createElement('button');el.textContent=text;el.onclick=fn;entry.append(el)
     };
     if(item.playable){
+      if(item.compare)button('补做对照',()=>{bookInfo('正在用这段原声补做对照…');editBook('compare',{item:item.id})});
       button('原声',()=>playClip($('libraryAudio'),'original?rig='+rig.id+'&item='+item.id,$('songbook')).catch(e=>bookInfo(e.message,true)));
       button('再接句',()=>{
         $('songbook').close();run('聆听库中原声',()=>request('revisit',{...options(),rig:rig.id,item:item.id}))

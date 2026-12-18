@@ -38,6 +38,9 @@ def build(data,cache):
     cache.mkdir(parents=True,exist_ok=True)
     archive=Path(NAME+'.zip')
     prefix=NAME
+    def contents(name):
+        data=(ROOT/name).read_bytes()
+        return data if name.endswith('.npz') else data.replace(b'\r\n',b'\n')
     def add(key,body,executable=False):
         assert not key.startswith('/') and '..' not in Path(key).parts
         entry=zipfile.ZipInfo(prefix+'/'+key,(2026,12,17,0,0,0))
@@ -52,11 +55,15 @@ def build(data,cache):
             assert len(blob)==n and hashlib.sha256(blob).hexdigest()==sha,key
             add(key,blob)
         paths=['launch.py','check_install.py',SCRIPT,'README.md','先读我.txt','THIRD_PARTY.md','Meta-CC0.txt',
-               'examples/SOURCES.md','examples/Klangio-LICENSE.txt','assets.json','mac-lock.json','LICENSE']
+               'examples/SOURCES.md','examples/Klangio-LICENSE.txt','assets.json','additional-models.json','mac-lock.json','LICENSE']
         paths.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'studio').glob('*.py')))
         paths.extend('ui/'+name for name in ['graphics.js','studio.js','index.html','studio.css'])
+        for name,expected in json.loads((ROOT/'additional-models.json').read_bytes()).items():
+            assert name in ('studio/lead_harmony_1.npz','studio/personal_response_1.npz')
+            assert digest(ROOT/name)==expected
+            paths.append(name)
         for name in paths:
-            add(name,(ROOT/name).read_bytes().replace(b'\r\n',b'\n'),name==SCRIPT)
+            add(name,contents(name),name==SCRIPT)
         for arch,items in deps.items():
             directory='support/'+arch+'/'
             pins=[]
@@ -76,7 +83,7 @@ def build(data,cache):
     with zipfile.ZipFile(update,'x') as dest:
         for name in paths:
             if not name.startswith('examples/'):
-                add(name,(ROOT/name).read_bytes().replace(b'\r\n',b'\n'),name==SCRIPT)
+                add(name,contents(name),name==SCRIPT)
         add('update-from-preview-1.txt','将整个更新目录放进上次解压的 Fuyin-Guitar-V2-Mac 内，双击本目录的启动文件。保留上层目录的音源和运行环境。'.encode())
     with zipfile.ZipFile(update) as z:
         assert z.testzip() is None

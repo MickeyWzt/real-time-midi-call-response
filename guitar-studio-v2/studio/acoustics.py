@@ -479,6 +479,11 @@ def mix(score,profile,sr,channels,check,rng,tracks,log,match_tone=False,colour=T
         if check:check()
         y,log[0]['colour_motion']=colour_motion.apply(y,notes,profile,generated is not None)
     y=change_rate(y,SR,sr)
+    if profile.learned and notes:
+        from . import earmatch
+        fit=earmatch.condition(profile.learned,np.median([max(g.notes) for g in notes]),
+                              sum(g.multi for g in notes)/len(notes))
+        y=earmatch.apply(y,sr,[g.t for g in notes],fit,log[0])
     if log[0].get('body_transfer') and profile.intensity.loudness:
         from . import contrast
         controls={}

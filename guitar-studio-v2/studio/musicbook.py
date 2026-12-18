@@ -65,9 +65,20 @@ class MusicBook:
         if not owner:raise ValueError('没有找到这把吉他。')
         styles=db.execute("""SELECT style FROM human JOIN rigs ON human.rig=rigs.id
                 WHERE player=? AND style IS NOT NULL ORDER BY human.id DESC LIMIT 64""",(owner['player'],))
-        tones=db.execute("SELECT tone FROM human WHERE rig=? AND tone IS NOT NULL ORDER BY id DESC LIMIT 32",(key,))
-        self.memory=Memory(tuple(json.loads(r[0]) for r in styles),tuple(json.loads(r[0]) for r in tones),
-                           bool(owner['matching']))
+        tones=db.execute("SELECT tone FROM human WHERE rig=? AND tone IS NOT NULL ORDER BY id DESC",(key,))
+        evidence=[]
+        seen=set()
+        for row in tones:
+            tone=json.loads(row[0])
+            token=(tone.get('mirror') or {}).get('token')
+            if token and token in seen:continue
+            if token:seen.add(token)
+            evidence.append(tone)
+            if len(evidence)>=32:break
+        memory=Memory(tuple(json.loads(r[0]) for r in styles),tuple(evidence),bool(owner['matching']))
+        # Keep the status-reading thread from rebuilding the fit on the next poll.
+        _=memory.reference
+        self.memory=memory
         self.owner=dict(owner)
 
     def summary(self):
@@ -83,8 +94,13 @@ class MusicBook:
             used=db.execute("SELECT coalesce(sum(length(audio)),0) FROM human").fetchone()[0]
             items=[]
             if self.owner:
-                items=[dict(r) for r in db.execute("""SELECT id,title,seconds,stamp,reason,audio IS NOT NULL AS playable
-                        FROM human WHERE rig=? ORDER BY id DESC LIMIT 50 OFFSET ?""",(self.owner['id'],page*50))]
+                for row in db.execute("""SELECT id,title,seconds,stamp,reason,tone,audio IS NOT NULL AS playable
+                        FROM human WHERE rig=? ORDER BY id DESC LIMIT 50 OFFSET ?""",(self.owner['id'],page*50)):
+                    item=dict(row)
+                    raw=item.pop('tone')
+                    item['paired']=bool(raw and json.loads(raw).get('mirror'))
+                    item['compare']=bool(raw and item['playable'] and not item['paired'] and self.owner['learning'])
+                    items.append(item)
             return dict(**self.summary(),rigs=rigs,items=items,used=used,limit=self.limit)
 
     def check(self,key):
@@ -97,7 +113,7 @@ class MusicBook:
         with self.lock,self.db() as db:
             key=int(opts.get('rig',0))
             if action=='create':
-                key=db.execute("INSERT INTO rigs(player,guitar) VALUES (?,?)",
+                key=db.execute("INSERT INTO rigs(player,guitar,matching) VALUES (?,?,1)",
                           (name(opts.get('player')),name(opts.get('guitar')))).lastrowid
             elif action!='select':
                 self.check(key)
@@ -107,6 +123,8 @@ class MusicBook:
                                  opts.get('matching') is True,key))
                 elif action=='forget':
                     db.execute("UPDATE human SET tone=NULL,reason='音色已重置' WHERE rig=?",(key,))
+                elif action=='compare':
+                    self._compare(db,key,int(opts['item']))
                 elif action=='erase':
                     db.execute("DELETE FROM human WHERE id=? AND rig=?",(int(opts['item']),key))
                 elif action=='delete':
@@ -116,6 +134,30 @@ class MusicBook:
             if key:self._load(db,key)
             else:self.owner=self.memory=None
             self.note=''
+
+    def _compare(self,db,key,item):
+        # Allow explicit one-take upgrades of older local recordings. Don't resurrect
+        # a forgotten tone, re-import a recording, or increment the player's style count.
+        row=db.execute("SELECT audio,tone FROM human WHERE rig=? AND id=?",(key,item)).fetchone()
+        if not row or not row[0] or not row[1] or not self.owner['learning']:
+            raise ValueError('只能补做这把琴已收录且保有原声的音色对照。')
+        tone=json.loads(row[1])
+        if tone.get('mirror'):return
+        from . import earmatch
+        from .engine import transcribe,infer_profile,full_scale_fraction
+        from .personal import compatible
+        from .timefeel import feel_from
+        x,s=sf.read(io.BytesIO(row[0]),dtype='float32')
+        notes=transcribe(x,s,paths=False).notes
+        if not notes:raise ValueError('没有足够清楚的琴声。')
+        p=infer_profile(x,s,notes)
+        measured=observe(x,s,notes,p,feel_from(notes),full_scale_fraction(x))
+        if not measured['tone'] or not compatible(measured['tone'],tone):
+            raise ValueError(measured['reason'] or '琴种或增益与旧记录不符。')
+        mirror=earmatch.measure(x,s,notes,p)
+        if not mirror:raise ValueError('有效的拨弦和延音不足，这段没有改动。')
+        db.execute("UPDATE human SET tone=?,reason='' WHERE rig=? AND id=?",
+                   (pack(dict(tone,mirror=mirror)),key,item))
 
     def read(self,key,item):
         with self.lock,self.db() as db:
@@ -143,16 +185,24 @@ class MusicBook:
                (key,datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),title[:96],round(len(x)/s,2),
                  pack(row['style']),pack(row['tone']),row['reason'],blob))
             db.commit()
+            mirror=(row.get('tone') or {}).get('mirror')
+            duplicate=mirror and any((t.get('mirror') or {}).get('token')==mirror['token'] for t in self.memory.tones)
             self._load(db,key)
-            self.note=message+('音色未更新 · '+row['reason'] if row['reason'] else '已学习这一句')
+            if row['reason']:status='音色未更新 · '+row['reason']
+            elif mirror:
+                count=self.memory.reference['rounds']
+                status=('重复片段，音色只计一次' if duplicate else '已对照原琴')+' · '+str(count)+' 段'
+            else:status='已记录习惯，原琴对照不足'
+            self.note=message+status
 
-    def save(self,title,x,s,row=None,*,background=False,locked=False,tone='auto'):
-        """Never called from the sound card callback. No renderer/model fitting for continuous jams."""
+    def save(self,title,x,s,row=None,*,background=False,locked=False,tone='auto',profile=None,events=None):
+        """Use the unadapted input and measured profile. Never render on the audio callback."""
         if not self.owner or not self.owner['learning']:return
         key=self.owner['id']
         def work():
             try:
                 data=row
+                p,notes=profile,events
                 if data is None:
                     from .engine import transcribe,infer_profile,full_scale_fraction
                     from .timefeel import feel_from
@@ -161,6 +211,16 @@ class MusicBook:
                     p=infer_profile(x,s,notes,selection=tone)
                     data=observe(x,s,notes,p,feel_from(notes),full_scale_fraction(x),locked)
                     self.memory.apply(p,data)
+                if data['tone'] and p is not None and notes:
+                    from . import earmatch
+                    # Always record a training example against the base renderer. Feedback
+                    # from a previously corrected output would bias the following rounds.
+                    try:
+                        mirror=earmatch.measure(x,s,notes,p) if p.learned is None else None
+                        if mirror:
+                            data=dict(data,tone=dict(data['tone'],mirror=mirror))
+                    except Exception:
+                        data=dict(data,reason='本次音色对照失败，已保留基础特征')
                 self._store(key,title,x,s,data)
             except Exception as exc:
                 self.note='本句未入库 · '+str(exc)[:88]

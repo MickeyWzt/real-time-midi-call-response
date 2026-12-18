@@ -21,6 +21,13 @@ def check():
         with file.open("rb") as fp:
             assert hashlib.file_digest(fp,"sha256").hexdigest()==expected, path
     print("Assets verified", len(assets),flush=True)
+    more=json.loads((ROOT/"additional-models.json").read_bytes())
+    assert set(more)=={"studio/lead_harmony_1.npz","studio/personal_response_1.npz"}
+    for path,digest in more.items():
+        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest, path
+    from studio import earmatch, follow
+    assert earmatch.params() is not None and follow.model() is not None
+    print("Additional models verified", len(more), flush=True)
     engine.warmup()
     for k,_,_ in CATALOG:
         x,sr=engine.read_audio(ROOT/"examples"/k/"input.wav")
