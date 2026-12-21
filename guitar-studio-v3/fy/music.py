@@ -160,6 +160,12 @@ class Decoder:
             return []
         if not lead and gap<.76 and (prev<.48 or self.count%3==0):
             return []
+        return self.perform(now,out,gap,prev,db)
+
+    def perform(self,now,out,gap,prev,db):
+        """Use the same articulation, fingerings and synth controls in both trials."""
+        lead = self.role=='lead'
+        poly,duration,energy=out[2:5]
         at = now+.04
         vel = float(np.clip((.36+.45*energy)*(.95 if lead else .76)
                             *10**(min(0.,db-self.peak+7)/70),.22,.78))

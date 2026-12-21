@@ -68,7 +68,7 @@ class Monitor:
                 f"声卡状态提示 {self.errors} 次，输入峰值 {20*np.log10(max(1e-6,self.peak)):.1f} dBFS")
 
 
-def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1):
+def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1,*,factory=Duet):
     import sounddevice as sd
     if not 0<gain<=1 or channel<1:
         raise ValueError("音量取值 0 到 1，输入通道从 1 开始。")
@@ -80,7 +80,7 @@ def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1):
         raise ValueError("该设备没有这个输入通道。")
     print(f"输入 {inp['name']} · 通道 {channel}\n输出 {out['name']}")
     print("请使用耳机。只播放 AI，不保存麦克风声音。正在预载音源…",flush=True)
-    player = Duet(instrument=instrument,brush=brush)
+    player = factory(instrument=instrument,brush=brush)
     preload(player.synth.bank)
     player.step(np.zeros(BLOCK,dtype='f'))
     last_error = None

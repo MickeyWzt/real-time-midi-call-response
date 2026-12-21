@@ -1,5 +1,9 @@
 # Turn-Based MIDI Call-and-Response with a Frozen AMT
 
+**[浮音吉他 V3 · 示范学习预览 3](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.3)** · [扩展 ZIP](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.3/Fuyin-Guitar-V3-Study.zip) · [对照试听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.3/Fuyin-Guitar-V3-Study-AB.wav) · [安装与使用](guitar-studio-v3/duo_lab/README.md)
+
+当前扩展沿用预览 2 的琴与运行环境，加入对合奏密度、力度和余音的控制。初次使用请先解压下方对应系统的预览 2，运行一次，再装扩展。
+
 **浮音吉他 V3 · 实时合奏预览 2** · [使用与研究说明](guitar-studio-v3/README.md) · [Windows x64](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Windows-x64.zip) · [Mac（Apple 芯片和 Intel）](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Mac.zip) · [先听一段](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Duet.wav) · [六组对比试听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.2/Fuyin-Guitar-V3-Listen.zip)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
