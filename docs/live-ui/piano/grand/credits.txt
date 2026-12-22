@@ -1,0 +1,9 @@
+Salamander Grand Piano V3 — Yamaha C5
+Recorded by Alexander Holm. CC BY 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+https://sfzinstruments.github.io/pianos/salamander/
+Source FLAC samples from the SFZ Instruments collection
+https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404
+Adapted for Motif Dialogue. We selected velocity layers 4, 9 and 13, trimmed
+the attacks and tails, adjusted levels, faded, resampled to 32 kHz stereo,
+transcoded to MP3 and grouped samples into three packs. No endorsement implied.

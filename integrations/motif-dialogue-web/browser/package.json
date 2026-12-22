@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:live": "tsc -p tsconfig.live.json && vite build --config vite.live.config.ts",
     "preview": "vite preview",
     "test:run": "vitest run"
   },

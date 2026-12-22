@@ -31,6 +31,12 @@ it("selects the pinned blob inside a project without inspecting unrelated files"
   expect(opened).toEqual([blob]);
 });
 
+it("recognizes the original model archive under a granted project folder", async () => {
+  const {root, opened} = folder({"original/pytorch_model.bin": manifest.size});
+  expect((await findWeights(root)).file.size).toBe(manifest.size);
+  expect(opened).toEqual(["original/pytorch_model.bin"]);
+});
+
 it("accepts a granted snapshot, skips short downloads and ignores an unrelated snapshot", async () => {
   const filename = "pytorch_model.bin";
   const {root} = folder({[filename]:manifest.size});

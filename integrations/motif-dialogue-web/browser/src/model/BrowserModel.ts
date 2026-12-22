@@ -19,6 +19,8 @@ type WorkerEvent = { type: "ready" } | { type:"error"; id?:number; message:strin
 const aborted = () => new DOMException("已取消", "AbortError");
 
 export class BrowserModel {
+  constructor(private readonly useMirror = true) {}
+
   private state: ModelState = {phase:"checking", bytes:0, message:""};
   private readonly listeners = new Set<() => void>();
   private transfer: { promise: Promise<void>; controller: AbortController } | null = null;
@@ -86,6 +88,17 @@ export class BrowserModel {
     }
   }
 
+  // A single, explicitly selected file also works in browsers without directory access.
+  // The worker applies the same per-chunk verification as for a remembered handle.
+  useFile(file: File) {
+    if (this.worker || this.transfer || this.source === "launcher") return;
+    if (file.size !== modelBytes) throw new Error("Expected the 512,433,185-byte AMT Small file.");
+    this.epoch++;
+    this.handle = undefined;
+    this.source = file;
+    this.update("idle", 0);
+  }
+
   async connectFile() {
     if (this.worker || this.transfer || this.source === "launcher") return;
     const epoch = ++this.epoch;
@@ -136,7 +149,7 @@ export class BrowserModel {
     this.update("downloading");
     const promise = downloadWeights(bytes => {
       if (epoch === this.epoch) this.update("downloading", bytes);
-    }, controller.signal).then(() => {
+    }, controller.signal, this.useMirror).then(() => {
       if (epoch === this.epoch) this.update("idle", modelBytes);
     }).catch(error => {
       if (epoch === this.epoch) this.update("error", this.state.bytes, this.message(error));

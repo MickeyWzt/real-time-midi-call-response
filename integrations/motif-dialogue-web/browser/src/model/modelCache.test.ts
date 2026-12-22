@@ -80,6 +80,18 @@ it("checks the cache without network, resumes verified chunks, and reuses a comp
   expect(await readWeights()).toEqual(new Uint8Array([1,2,3,4,5,6]));
 });
 
+it("uses only verified upstream ranges on static hosts without the chunk API", async () => {
+  const fetcher = vi.fn(async (url: string) => {
+    expect(url.startsWith("https://huggingface.co/")).toBe(true);
+    const index = Number(new URL(url).searchParams.get("part"));
+    return new Response(parts[index], {status:206});
+  });
+  vi.stubGlobal("fetch", fetcher);
+  await downloadWeights(() => {}, new AbortController().signal, false);
+  expect(fetcher).toHaveBeenCalledTimes(parts.length);
+  expect(await readWeights()).toEqual(new Uint8Array([1,2,3,4,5,6]));
+});
+
 it("rejects wrong bytes and only fetches the pinned range from the public fallback", async () => {
   const directRange: string[] = [];
   vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {

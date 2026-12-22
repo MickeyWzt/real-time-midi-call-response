@@ -1,0 +1,145 @@
+<!doctype html><html lang=en><head><link rel=icon href="data:,"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Music Dialogue · Live</title>
+<style>
+
+*{box-sizing:border-box}body{margin:auto;max-width:1650px;padding:0 4%;color:#17171c;font:14px Helvetica Neue,Arial,sans-serif;--b:#365ce9;--r:#ed6753;--l:#e3e4ea;--s:#676977}
+header,footer,.row,.bar,button,.group{display:flex;align-items:center;gap:16px}header,footer,.bar{justify-content:space-between}header{height:9vh;min-height:68px;border-bottom:1px solid var(--l)}strong{font-size:23px;letter-spacing:-1px}button,input,select{font:inherit;color:inherit;cursor:pointer;background:white;border:none;accent-color:#15151a}button,select{padding:7px;justify-content:center;border-radius:8px;gap:8px}button:hover,select:hover{background:#f4f5fa}svg{width:21px;height:21px;flex:none}select{color:var(--s);max-width:190px}input[type=range]{width:92px;height:4px}b{font-weight:700}.dot{display:block;width:11px;height:11px;background:var(--b);border-radius:50%}.red{background:var(--r)}.group{gap:11px}.split{border-left:1px solid var(--l);padding-left:24px;margin-left:10px}.logo{gap:12px}.logo i{display:flex;gap:2px;align-items:center}.logo em{width:5px;background:var(--b);border-radius:4px;height:16px}.logo em:nth-child(n+4){background:var(--r)}.logo em:nth-child(2),.logo em:nth-child(5){height:30px}.logo em:nth-child(3),.logo em:nth-child(4){height:22px}.bar{height:11vh;min-height:72px}.sub{height:8vh;min-height:56px}.tiny{font-size:14px;color:var(--s)}#state{font-weight:bold}canvas{display:block;width:100%;height:46vh;min-height:255px}#piano{display:flex;position:relative;height:14vh;min-height:92px;touch-action:none;user-select:none}#piano div{flex:1;display:flex;align-items:flex-end;justify-content:center;border-radius:0 0 5px 5px;border:1px solid #c7cad4;border-right:0;font:12px monospace;color:var(--s);padding-bottom:10px}#piano div:nth-child(28){border-right:1px solid #c7cad4}#piano .black{position:absolute;top:0;width:2.14%;height:61%;background:#17171b;border:none;color:#ddd}#piano div.hit{background:#dce1e6;box-shadow:inset 0 -5px var(--b);color:var(--b)}#piano div.reply{background:#dce9ff;box-shadow:inset 0 -5px var(--r);color:var(--r)}footer{height:12vh;min-height:78px;display:grid;grid-template-columns:1fr auto 1fr}footer>button:last-child{justify-self:end}.on{background:#eaecef!important;color:var(--b)}input[type=number]{width:46px;text-align:center;font-weight:bold;appearance:textfield}input::-webkit-inner-spin-button{display:none}#panel{position:absolute;right:4%;top:9vh;background:white;padding:22px;border:1px solid var(--l);border-radius:15px;box-shadow:0 12px 44px #24253815;z-index:4}#panel label{display:flex;justify-content:space-between;gap:25px;margin-bottom:19px}#toast{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#18181c;color:white;border-radius:10px;padding:10px 16px;z-index:8}#toast:empty,[hidden]{display:none!important}.focus canvas{height:68vh}.focus #piano,.focus .sub{display:none}#oct{width:14px;text-align:center}.compact{gap:5px}#sus{font-size:14px}button:disabled{opacity:.45}
+
+body{--ink:#17191d;--paper:white;--deck:#f7f8fa;--b:#365ce9;--r:#ed6753;--s:#696e78;--l:#dfe2e7;background:var(--paper);color:var(--ink);font:15px "Helvetica Neue",Arial,sans-serif;padding:0 4.4% 2vh}
+body.dark{color-scheme:dark;--ink:#eef0f4;--paper:#131517;--deck:#212428;--l:#35393f;--s:#adb5c1;--b:#719aff;--r:#ff836f}
+header{border:0;height:10vh}strong{font-size:21px;letter-spacing:-.8px}
+button,select,input,#panel{background:var(--paper);color:var(--ink);border-radius:4px}button,select{background:transparent}button:hover,select:hover{background:#838c991c}select{color:var(--s)}option{background:var(--paper)}svg{width:19px;height:19px}
+.transport,.read{display:flex;align-items:center;justify-content:space-between}
+.transport{background:var(--deck);border-block:1px solid var(--l);height:8vh;min-height:62px;padding:0 18px;font-size:14px}
+.transport>.row:first-child{min-width:128px}
+
+
+
+
+
+
+.dark .transport{background:linear-gradient(#282b2e,#202225);border-top-color:#41444a}
+#state{font-weight:500}
+#bpm{background:none;font-size:16px}
+#loop{border-left:1px solid var(--l);border-radius:0;padding-left:24px}
+.bar{height:10vh;min-height:78px}
+.sub{height:7vh;min-height:52px}
+.read{gap:17px}.read small{color:var(--s);font-size:14px}output{font-size:34px;font-weight:500;letter-spacing:-1px;min-width:100px}
+canvas{height:46vh;border-bottom:1px solid var(--l)}
+#piano{height:15vh}#piano div{border-radius:0 0 2px 2px;border-color:#cdd1d7}
+#piano div.hit,#piano div.reply{color:#111}
+
+
+
+#panel{top:9vh;border-radius:6px}
+.on{background:#8282821c!important;color:var(--b)}
+input{accent-color:var(--ink)}
+.focus canvas{height:68vh}
+@media(max-width:850px){body{font-size:14px;padding:0 2%}.row,.group{gap:6px}.split{padding-left:9px;margin:0}#loop{padding-left:8px}.transport{padding:0 7px}.transport>.row:first-child{min-width:90px}output{min-width:75px;font-size:26px}.read{gap:6px}#vol{width:60px}}
+@media(max-width:660px){strong{font-size:16px}.logo em{width:3px}.logo{gap:6px}#vol,#tap,.bpm,#state,#loop svg,.read small{display:none}.transport>.row:first-child{min-width:36px}.transport{font-size:12px}.transport button,.sub button,header button{padding:4px}.transport .row{gap:1px}.bar:not(.sub){flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}.bar:not(.sub)>.row{width:100%;justify-content:space-between}.read small{display:block}.read{width:100%;justify-content:flex-start;gap:14px}#piano div{font-size:0}select{max-width:112px;padding:4px}.sub .row{gap:1px}canvas{height:39vh}#piano{height:13vh}.focus canvas{height:56vh}}
+body{display:flex;flex-direction:column;height:100dvh;padding-bottom:0;min-height:520px}
+header{height:clamp(54px,8vh,80px);min-height:0;flex:none}
+section{display:flex;flex-direction:column;flex:1;min-height:0}
+.transport{height:clamp(44px,6vh,64px);min-height:0;padding:0 12px}
+section .bar{height:clamp(64px,9vh,92px);min-height:0}
+section canvas,.focus section canvas{min-height:0;flex:1;height:0}
+.sub{height:clamp(42px,6vh,60px);min-height:0}
+#piano{height:clamp(90px,18vh,204px);min-height:0;flex:none}
+footer{flex:none;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);height:clamp(76px,11vh,112px);min-height:0;gap:8px}
+
+
+
+
+
+footer>.rack{justify-self:end;display:flex;gap:12px;align-items:center}
+#loop{padding:8px 12px;border:1px solid var(--l);border-radius:4px}
+#state:before{content:'';display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--accent)}
+.dial{position:relative;width:38px;height:38px;background:conic-gradient(from 220deg,var(--accent) var(--pos,190deg),#8884 0 280deg,transparent 0);border-radius:50%}
+.dial:before{content:'';position:absolute;inset:3px;border-radius:50%;background:linear-gradient(#fff,#e7e9ed);box-shadow:0 1px 3px #0004}
+.dial:after{content:'';position:absolute;width:2px;top:6px;left:18px;height:9px;background:var(--ink);transform-origin:50% 13px;transform:rotate(calc(var(--pos,190deg) - 140deg));pointer-events:none}
+.dial #vol{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize}
+.dial:focus-within{outline:2px solid #777a80}
+#value{font-variant-numeric:tabular-nums;font-size:14px;min-width:24px}
+body{--silver:#eaecef;--edge:#ccd0d6;--accent:#21252b;--hover:#dfe1e5;--deck:#f7f7f8;--l:#e1e2e5;--s:#595d64}
+body.dark{--paper:#141517;--silver:#292b2f;--edge:#44474e;--accent:#f6f7fa;--hover:#383b40;--deck:#1d1e21;--l:#36383d;--s:#bfc1c6}
+body .transport{background:var(--deck);border:1px solid var(--l);border-radius:4px;margin-bottom:5px}
+body .transport #state{color:var(--ink)!important}
+body .transport button,body .transport span{color:var(--ink)}
+body section .bar{background:var(--silver);padding:0 20px;border:1px solid var(--edge);border-radius:4px;color:var(--ink);margin-bottom:8px}
+body section select,body section small{color:var(--s)}
+body section .split{border-color:var(--edge)}
+body .read{border-left:1px solid var(--edge);padding-left:24px}
+body output{font-weight:650;color:var(--accent)}
+body .sub button,body #demo,body #tap,body #loop{background:var(--silver);border:1px solid var(--edge);color:var(--accent);font-weight:600;border-radius:5px}
+body #minus,body #plus{width:40px}
+body .sub button:hover,body #loop:hover,body #demo:hover,body #tap:hover{background:var(--hover)}
+body button.on,body #loop.on,body #sus.on{background:var(--accent)!important;color:var(--paper)!important}
+body footer>.rack,body footer>#loop{padding:6px 14px;height:52px}
+body footer>.rack{background:var(--deck);border:1px solid var(--l);border-radius:5px}
+body .dial:before{background:linear-gradient(#35373b,#101215);box-shadow:0 2px 4px black}
+@media(max-width:660px){
+body{min-height:560px}
+.transport #state{display:inline;font-size:11px}
+.transport>.row:first-child{min-width:66px}
+body section .bar,section .bar:not(.sub){padding:8px;height:auto;gap:5px}
+body .read{border:0;padding:0}
+.rack .tiny,#value{display:none}
+.dial #vol{display:block}
+body footer>.rack,footer>.rack{padding:4px;gap:4px}
+footer #loop,body footer>#loop{padding:6px;font-size:13px}
+body #minus,body #plus{width:26px}
+.bar .group{gap:4px}.split{padding-left:4px}
+}
+footer #loop{justify-self:start}  section{overflow:hidden}
+body:not(.dark) .dial:before{background:linear-gradient(#fff,#e5e8eb);box-shadow:0 1px 3px #0004}
+body #piano div{background:white;color:#191919;border-color:#555;box-shadow:inset 0 -3px #ddd}
+body #piano div.black{background:#050505;color:white;box-shadow:inset 0 -3px #282828}
+body #piano div.hit{box-shadow:inset 0 -7px #386bff}
+body #piano div.reply{box-shadow:inset 0 -7px #ff694d}
+footer #main{appearance:none;justify-self:center;align-self:center;display:grid;place-items:center;width:42px;height:42px;min-width:0;aspect-ratio:1;padding:0;border:2px solid #000;border-radius:50%;background:#ff3925}
+footer #main:hover{background:#ec2819}
+footer #main.active:after{content:'';background:white;width:14px;height:14px;border-radius:1px}
+footer #main:active{transform:scale(.95)}
+
+#divider{flex:none;height:16px;cursor:ns-resize;touch-action:none;display:grid;place-items:center;user-select:none}
+#divider:after{content:"";width:56px;height:4px;background:var(--s);border-radius:3px;opacity:.56}
+#divider:hover:after,#divider:focus-visible:after,.sizing #divider:after{opacity:1;background:var(--ink)}
+.sizing,.sizing *{user-select:none;cursor:ns-resize!important}
+.focus #divider,body:has(#piano[hidden]) #divider{display:none}
+#roll{border-bottom:0}
+@media(pointer:coarse){#divider{height:24px}}
+#panel{width:min(340px,92vw);max-height:80dvh;overflow:auto;top:clamp(54px,8vh,80px)}
+#panel label{align-items:center;margin-bottom:12px}
+#panel .actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#panel button{font-size:13px;background:var(--deck);padding:9px}
+#panel button:hover:not(:disabled){color:var(--b)}
+#panel .weights{margin:18px 0 14px;padding-top:16px;border-top:1px solid var(--l);font-size:14px}
+#panel p{font-size:13px;line-height:1.45;color:var(--s);margin:6px 0 10px;overflow-wrap:anywhere}
+#panel small,#panel a{color:var(--s);font-size:12px;line-height:1.6}
+#panel a:hover,#panel #activate{color:var(--b)}
+#direct{position:fixed;inset:0;z-index:10;background:var(--paper);padding:15vh 8%;text-align:center}
+#direct a{color:var(--b)}
+</style>  <script type="module" crossorigin src="./assets/index-PzxNznI0.js"></script>
+</head><body>
+<header><div class="row logo"><i><em></em><em></em><em></em><em></em><em></em><em></em></i><strong>Music Dialogue</strong></div><div class=row><button id=theme aria-label="Dark theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><button id=gear title=Settings aria-label=Settings><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M3 12h12m4 0h2 M8 3v6M19 9v6M12 15v6" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button></div></header>
+<div id=panel hidden>
+  <label>Model<select id=model><option value=original>Original</option><option value=jazz>Jazz</option><option value=crd selected>CRD · V9</option></select></label>
+  <label>Reply delay<select id=delay><option value=0>Auto</option><option value=400>0.4 s</option><option value=750>0.75 s</option><option value=1200>1.2 s</option></select></label>
+  <label>Reply volume<input type=range id=level value=72></label>
+  <div class=actions><button id=replay disabled title="Generate again with the same input and seed">Re-answer last call</button><button id=clear>Clear roll</button></div>
+  <div class=weights><b>AMT Small · V9</b><p id=storage role=status>Checking this device…</p>
+    <div class=actions>
+      <button id=folder hidden>Find folder</button><button id=pick>Open file</button><input id=weights hidden type=file>
+      <button id=activate disabled>Download 512 MB</button><button id=forget hidden>Disconnect</button>
+    </div>
+  </div>
+  <small>Grand piano · <a href="./piano/grand/credits.txt" target="_blank" rel="noopener">Alexander Holm · CC BY 3.0</a><br>
+  <a href="./model/Piano-NOTICE.txt" target="_blank" rel="noopener">Model credits &amp; noncommercial terms</a></small>
+</div>
+<section><div class=transport><div class=row><span id=state role=status>Ready</span></div><div class=row><div class="row compact"><button title=Metronome id=met><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 21L9 3h4l7 18zM6 17h12M11 17L20 4M16 6l4 3" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button><input type=number min=40 max=220 value=112 id=bpm aria-label=Tempo><span class="tiny bpm">BPM</span><button id=tap>Tap</button></div></div><div class=row><button id=demo><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M7 4.7L19 12 7 19.3Z" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.4" fill="currentColor"/></g></svg> Demo</button><button id=expand aria-label="Focus mode"><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button></div></div><div class=bar><div class=row><div class=group><i class=dot></i><b>You</b><select id=source aria-label=Input><option>Keyboard</option><option>MIDI input</option></select></div><div class="group split"><i class="dot red"></i><b>AI</b><select id=timbre aria-label=Voice><option value=piano>Grand piano</option><option value=epiano>Electric piano</option><option value=musicbox>Music box</option></select></div></div><div class=read><small id=kind>Chord</small><output id=name>—</output></div></div>
+<canvas id=roll aria-label="Chord and note timeline"></canvas></section>
+<div id=divider role=separator aria-orientation=horizontal tabindex=0 aria-controls=piano aria-label="Keyboard height" title="Drag to resize · Double-click to reset"></div><div class="bar sub"><button id=fold><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 5h18v14H3z M7 5v8M12 5v8M17 5v8M9.5 13v6M14.5 13v6" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg> <b>Keyboard</b> <svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button><div class="row tiny"><span>Octave</span><button id=minus aria-label="Lower octave"><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M5 12h14" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button><b id=oct>3</b><button id=plus aria-label="Higher octave"><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button><button id=sus>Sustain □</button></div></div>
+<div id=piano></div>
+<footer><button id=loop><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M17 3l4 4-4 4M3 12V9a2 2 0 012-2h16M7 21l-4-4 4-4M21 12v3a2 2 0 01-2 2H3" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg> Loop reply</button><button id=main aria-label="Start" title="Start"></button><div class=rack><button id=mute aria-label=Mute><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 9h4l5-4v14l-5-4H3z M16 8.5a5 5 0 010 7 M19 5.5a9 9 0 010 13" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button><div class=dial id=dial><input id=vol type=range min=0 max=100 value=68 aria-label=Volume></div><span class=tiny>Volume</span><b id=value>68</b></div></footer><div id=toast></div>
+<aside hidden id=direct><h2>Music Dialogue · Live</h2><p>Run <b>start-live.cmd</b> for local playback or <a href="https://mickeywzt.github.io/real-time-midi-call-response/live-ui/">open the player on GitHub Pages</a>.</p></aside>
+<script>if (location.protocol === "file:") document.getElementById("direct").hidden = false</script>
+</body></html>

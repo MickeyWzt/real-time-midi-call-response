@@ -23,7 +23,7 @@ HOST = "127.0.0.1"
 def candidates(project: Path, home: Path, env):
     hub = "models--" + MANIFEST["modelId"].replace("/", "--")
     local = project / "hf_cache"
-    roots = [local / "hub", local, HERE.parent / "hf_cache/hub"]
+    roots = [local / "hub", local, HERE.parent / "hf_cache/hub", project.parent / "hf_cache/hub"]
     for key in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE"):
         if env.get(key):
             roots.append(Path(env[key]))
@@ -71,7 +71,10 @@ class Player(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(data)
+            try:
+                self.wfile.write(data)
+            except ConnectionError:
+                self.close_connection = True
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -120,7 +123,7 @@ class Player(BaseHTTPRequestHandler):
                 return
             self.reply(data, "application/octet-stream")
             return
-        if re.fullmatch(r"/(assets|piano/grand)/[a-zA-Z0-9._-]+", path):
+        if re.fullmatch(r"/(assets|model|piano/grand)/[a-zA-Z0-9._-]+", path):
             target = (CLIENT / path[1:]).resolve()
             if target.is_relative_to(CLIENT.resolve()) and target.is_file():
                 kind = {".js":"text/javascript", ".mjs":"text/javascript",".wasm":"application/wasm",

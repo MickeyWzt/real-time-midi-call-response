@@ -27,6 +27,7 @@ ratings.csv
 *.pt
 *.pth
 *.onnx
+!docs/live-ui/assets/amt-variants-*.onnx
 *.wav
 !examples/guitar/call.wav
 !examples/guitar/dialogue.wav

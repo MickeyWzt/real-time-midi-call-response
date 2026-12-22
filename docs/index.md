@@ -1,5 +1,9 @@
 # Turn-Based MIDI Call-and-Response with a Frozen AMT
 
+**[打开新版钢琴 / Play Music Dialogue Live](./live-ui/)** · [使用说明 / Local playback](https://github.com/MickeyWzt/real-time-midi-call-response/tree/main/live-ui)
+
+Choose Original, Jazz or CRD in Settings. Load one shared AMT Small checkpoint to hear the V9 player answer your piano or MIDI part.
+
 Code, paper, and verified summary outputs for **Adapting a Frozen Anticipatory Music Transformer for Turn-Based MIDI Call-and-Response**.
 
 [GitHub repository](https://github.com/MickeyWzt/real-time-midi-call-response) | [Paper PDF](../paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf) | [GitHub release v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) | [Zenodo v1.2.0 DOI](https://doi.org/10.5281/zenodo.22241768)

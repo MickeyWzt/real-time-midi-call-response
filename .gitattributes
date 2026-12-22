@@ -15,6 +15,12 @@
 *.cff text eol=lf
 *.yml text eol=lf
 *.bin binary
+docs/live-ui/** linguist-generated
+docs/live-ui/assets/*.onnx binary
+docs/live-ui/assets/*.wasm binary
+# Preserve the executable module as distributed by ONNX Runtime.
+docs/live-ui/assets/ort-wasm-*.mjs -text -whitespace
+live-ui/start-live.cmd text eol=crlf
 *.jsonl text eol=lf
 启动浮音吉他.cmd text eol=crlf
 拖入吉他录音.cmd text eol=crlf

@@ -29,12 +29,12 @@ async function checksum(data: ArrayBuffer) {
   return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2, "0")).join("");
 }
 
-async function fetchPart(i: number, signal: AbortSignal) {
+async function fetchPart(i: number, signal: AbortSignal, useMirror: boolean) {
   const start = i * manifest.chunkSize;
   const end = start + chunkBytes(i) - 1;
   const mirror = `/api/model/chunks/${i}?v=${manifest.revision}`;
   const upstream = `https://huggingface.co/stanford-crfm/music-small-800k/resolve/${manifest.revision}/pytorch_model.bin?part=${i}`;
-  for (const url of [mirror, upstream]) {
+  for (const url of useMirror ? [mirror, upstream] : [upstream]) {
     signal.throwIfAborted();
     try {
       const direct = url === upstream;
@@ -59,7 +59,7 @@ async function fetchPart(i: number, signal: AbortSignal) {
   }
   throw new Error("模型下载失败");
 }
-export async function downloadWeights(onBytes: (bytes: number) => void, signal: AbortSignal) {
+export async function downloadWeights(onBytes: (bytes: number) => void, signal: AbortSignal, useMirror = true) {
   const simdProbe = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,8,1,6,0,65,0,253,15,11]);
   if (typeof Worker === "undefined" || !globalThis.WebAssembly?.validate(simdProbe) || !globalThis.crypto?.subtle) {
     throw new Error("此浏览器缺少本地推理支持，请更新浏览器后再试。");
@@ -85,7 +85,7 @@ export async function downloadWeights(onBytes: (bytes: number) => void, signal: 
         signal.throwIfAborted();
         group.signal.throwIfAborted();
         const i = missing.shift()!;
-        const data = await fetchPart(i, group.signal);
+        const data = await fetchPart(i, group.signal, useMirror);
         group.signal.throwIfAborted();
         await cache.put(cacheKey(i), new Response(data, {headers:{
           "content-type":"application/octet-stream", "content-length":String(data.byteLength), "x-amt-sha256":manifest.chunks[i],

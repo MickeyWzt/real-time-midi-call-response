@@ -24,7 +24,7 @@ function candidates() {
     paths.add(".cache/huggingface/" + segments.slice(1).join("/"));
     paths.add("hf_cache/" + segments.slice(2).join("/"));
   }
-  for (const folder of ["models", "model_weights", "downloads"]) paths.add(folder + "/pytorch_model.bin");
+  for (const folder of ["original", "models", "model_weights", "downloads"]) paths.add(folder + "/pytorch_model.bin");
   return [...paths];
 }
 

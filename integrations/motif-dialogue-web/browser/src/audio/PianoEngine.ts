@@ -10,6 +10,10 @@ export class PianoEngine {
   timbre: Timbre = "piano";
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
+  private replies: GainNode | null = null;
+  private output: GainNode | null = null;
+  private volume = 1;
+  private replyLevel = 1;
   private compressor: DynamicsCompressorNode | null = null;
   private readonly buffers = new Map<number, Map<number, AudioBuffer>>();
   private readonly loading = new Map<number, Promise<void>>();
@@ -19,31 +23,73 @@ export class PianoEngine {
   private readonly dampers = new Map<VoiceKey, number>();
   private sustainDown = false;
 
+  constructor(private readonly samplePath = "/piano/grand") {}
+
+  // Adjust levels without changing the velocity used to select a sample layer.
+  setLevels(volume: number, replyLevel: number) {
+    this.volume = volume;
+    this.replyLevel = replyLevel;
+    if (this.output && this.replies && this.context) {
+      this.output.gain.setTargetAtTime(volume, this.context.currentTime, .008);
+      this.replies.gain.setTargetAtTime(replyLevel, this.context.currentTime, .008);
+    }
+  }
+
+  async preload() {
+    const decoder = new OfflineAudioContext(2, 1, 48000);
+    this.prepareSamples(decoder);
+    await Promise.all(this.loading.values());
+    return this.buffers.size === 3;
+  }
+
   get ready() {
     return this.context?.state === "running";
+  }
+
+  click(accent: boolean) {
+    const ctx = this.context;
+    if (!ctx || !this.master || !this.ready) return;
+    const tone = ctx.createOscillator();
+    const gain = ctx.createGain();
+    tone.frequency.value = accent ? 1760 : 1174.66;
+    gain.gain.setValueAtTime(.11, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .065);
+    tone.connect(gain).connect(this.master);
+    tone.start();
+    tone.stop(ctx.currentTime + .07);
   }
 
   async unlock() {
     if (!this.context) {
       this.context = new AudioContext({ latencyHint: "interactive" });
       this.master = this.context.createGain();
+      this.replies = this.context.createGain();
+      this.replies.gain.value = this.replyLevel;
+      this.replies.connect(this.master);
+      this.output = this.context.createGain();
+      this.output.gain.value = this.volume;
       this.compressor = this.context.createDynamicsCompressor();
       this.master.gain.value = 0.72;
       this.compressor.threshold.value = -13;
       this.compressor.knee.value = 18;
       this.compressor.ratio.value = 5;
-      this.master.connect(this.compressor).connect(this.context.destination);
+      this.master.connect(this.compressor).connect(this.output).connect(this.context.destination);
     }
     if (this.context.state !== "running") await this.context.resume();
     if (this.timbre === "piano") this.prepareSamples();
   }
 
-  async noteOn(midi: number, velocity: number, key: VoiceKey) {
+  async noteOn(midi: number, velocity: number, key: VoiceKey, reply = false) {
     const timbre = this.timbre;
     const attack = { released: false };
     this.pending.set(key, attack);
     try {
       if (!this.ready) await this.unlock();
+      if (timbre === "piano" && this.buffers.size === 0 && this.loading.size) {
+        // Give the first attack a chance to use the same piano as subsequent notes.
+        const layer = sampleRegionFor(midi, velocity).layer;
+        await Promise.race([this.loading.get(layer), new Promise(resolve => setTimeout(resolve, 150))]);
+      }
     } finally {
       if (this.pending.get(key) === attack && !this.ready) this.pending.delete(key);
     }
@@ -54,9 +100,10 @@ export class PianoEngine {
     const region = sampleRegionFor(midi, velocity);
     const buffer = timbre === "piano" ? (this.buffers.get(region.layer)?.get(region.anchorMidi)
       ?? this.buffers.get(9)?.get(region.anchorMidi)) : undefined;
+    const bus = reply ? this.replies! : this.master!;
     const voice = buffer
-      ? this.createSampleVoice(midi, velocity, region.anchorMidi, buffer)
-      : this.createSynthVoice(midi, velocity, timbre);
+      ? this.createSampleVoice(midi, velocity, region.anchorMidi, buffer, bus)
+      : this.createSynthVoice(midi, velocity, timbre, bus);
     this.active.set(key, voice);
     if (attack.released) this.noteOff(key);
     if (!buffer && timbre === "piano") this.prepareSamples();
@@ -84,6 +131,12 @@ export class PianoEngine {
     this.sustained.clear();
   }
 
+  cancel(key: VoiceKey) {
+    this.pending.delete(key);
+    this.sustained.delete(key);
+    this.releaseVoice(key, true);
+  }
+
   panic() {
     this.sustainDown = false;
     this.pending.clear();
@@ -98,35 +151,35 @@ export class PianoEngine {
     this.active.delete(key);
   }
 
-  private prepareSamples() {
+  private prepareSamples(decoder: BaseAudioContext = this.context!) {
     for (const layer of [9, 13, 4]) {
       if (this.buffers.has(layer) || this.loading.has(layer)) continue;
-      const load = this.loadLayer(layer)
+      const load = this.loadLayer(layer, decoder)
         .catch(error => console.warn(error))
         .finally(() => this.loading.delete(layer));
       this.loading.set(layer, load);
     }
   }
 
-  private async loadLayer(layer: number) {
-    const response = await fetch(`/piano/grand/v${layer}.bin`);
+  private async loadLayer(layer: number, decoder: BaseAudioContext) {
+    const response = await fetch(`${this.samplePath}/v${layer}.bin`);
     if (!response.ok) throw new Error("钢琴采样暂时不可用");
     const samples = splitLayer(await response.arrayBuffer());
     const decoded = new Map<number, AudioBuffer>();
     await Promise.all([...samples].map(async ([anchor, bytes]) => {
-      decoded.set(anchor, await this.context!.decodeAudioData(bytes));
+      decoded.set(anchor, await decoder.decodeAudioData(bytes));
     }));
     this.buffers.set(layer, decoded);
   }
 
-  private createSampleVoice(midi: number, velocity: number, anchorMidi: number, buffer: AudioBuffer): Voice {
+  private createSampleVoice(midi: number, velocity: number, anchorMidi: number, buffer: AudioBuffer, bus: GainNode): Voice {
     const context = this.context!;
     const source = context.createBufferSource();
     const gain = context.createGain();
     source.buffer = buffer;
     source.playbackRate.value = 2 ** ((midi - anchorMidi) / 12);
     gain.gain.value = 0.07 + 0.97 * (velocity / 110) ** 1.65;
-    source.connect(gain).connect(this.master!);
+    source.connect(gain).connect(bus);
     source.start();
     return {
       release: (quick = false) => {
@@ -140,7 +193,7 @@ export class PianoEngine {
     };
   }
 
-  private createSynthVoice(midi: number, velocity: number, timbre: Timbre): Voice {
+  private createSynthVoice(midi: number, velocity: number, timbre: Timbre, bus: GainNode): Voice {
     const context = this.context!;
     const gain = context.createGain();
     const fundamental = 440 * 2 ** ((midi - 69) / 12);
@@ -178,7 +231,7 @@ export class PianoEngine {
     const decayEnd = now + (timbre === "musicbox" ? 2.2 : 2.8);
     gain.gain.exponentialRampToValueAtTime(peak, attackEnd);
     gain.gain.exponentialRampToValueAtTime(.001, decayEnd);
-    gain.connect(this.master!);
+    gain.connect(bus);
     return {
       release: (quick = false) => {
         const at = Math.max(context.currentTime, attackEnd);
