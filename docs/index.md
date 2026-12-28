@@ -6,7 +6,7 @@ title: Music Dialogue
 <div markdown="0"><main id="top" class="inner">
 <section class="intro">
 <h1>Music Dialogue<span class="period">.</span></h1>
-<div class="opening"><p><span lang="en">Play a phrase on piano and listen to the answer. Pick up a guitar and play together, then pause to let the second guitar take the lead.</span><span lang="zh-CN">在钢琴上弹一句，听 AI 怎么接。换成吉他，你们可以一起弹，也可以轮流担任主奏。</span></p>
+<div class="opening"><p><span lang="en">Play a phrase on a MIDI keyboard and hear the AI answer. On guitar, play together or pause to let the second guitar take the lead.</span><span lang="zh-CN">在钢琴上弹一句，听 AI 怎么接。换成吉他，你们可以一起弹，也可以轮流担任主奏。</span></p>
 <a class="action" href="https://mickeywzt.github.io/real-time-midi-call-response/live-ui/"><span lang="en">Play piano online</span><span lang="zh-CN">在线弹钢琴</span></a></div>
 </section>
 <section id="demos" aria-labelledby="watch-title">
