@@ -2,7 +2,7 @@
 
 **[打开新版钢琴 / Play Music Dialogue Live](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/)** · [使用说明与本机启动 / Local playback](live-ui/README.md)
 
-Use the sampled grand piano with the V9 player. Compare Original, Jazz and CRD on the same call with **Re-answer last call** in Settings. All three share one AMT Small checkpoint.
+Music Dialogue Live opens with **特调版**. Use the model menu next to the title to hear CRD V9, Jazz or Original answer the same call. All four use a single AMT Small checkpoint.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/MickeyWzt/real-time-midi-call-response)](https://github.com/MickeyWzt/real-time-midi-call-response/releases)

@@ -66,6 +66,28 @@ it("extends an unfinished call and cancels speculative output before the first a
 
 const demo = [60,64,67].map(midi => ({midi, start: 0, end: .3, velocity: 81}));
 
+it("holds model switching until the first audible note commits the new call", async () => {
+  const {session, played} = setup();
+  session.submit(demo);
+  await advance(1600);
+  expect(session.canReplay).toBe(true);
+  session.down(1, 48, 60);
+  session.down(2, 67, 90);
+  await advance(100);
+  session.up(1);
+  session.up(2);
+  expect(session.canSelect).toBe(false);
+  await advance(300);
+  expect(played).toHaveLength(3);
+  expect(session.canSelect || session.canReplay).toBe(false);
+  await advance(110);
+  expect(session.canSelect && session.canReplay).toBe(true);
+  session.replay();
+  expect(session.canSelect).toBe(false);
+  session.stop();
+  expect(session.canSelect).toBe(true);
+});
+
 it("reuses the same call and seed on a model switch and cancels the old voices", async () => {
   const {session, generate, cancel, played} = setup();
   session.submit(demo);
@@ -78,7 +100,7 @@ it("reuses the same call and seed on a model switch and cancels the old voices",
   await advance(1000);
   const [a,b] = generate.mock.calls;
   expect(b[0]).toEqual(a[0]);
-  expect(a[3].variant).toBe("crd");
+  expect(a[3].variant).toBe("peer");
   expect(b[3]).toEqual({seed:a[3].seed, variant:"jazz"});
   expect(played.map(([p])=>p)).toEqual([48,55,48,55,67]);
 });

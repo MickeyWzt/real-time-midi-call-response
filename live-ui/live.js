@@ -61,7 +61,7 @@ function syncTransport() {
   $("loop").classList.toggle("on", session.looping);
   $("loop").setAttribute("aria-pressed", String(session.looping));
   $("replay").disabled = !session.canReplay || held.size > 0 || demoing;
-  $("model").disabled = held.size > 0 || demoing;
+  $("quick").disabled = $("model").disabled = !session.canSelect || held.size > 0 || demoing;
 }
 function available() {
   return model.storage === "file" || model.storage === "launcher" || model.snapshot().bytes === modelBytes;
@@ -163,7 +163,7 @@ function start(demo = false, prompt = false) {
   const ai = modelReady();
   if (!ai && prompt) $("panel").hidden = false;
   if (demo) {
-    // Only the blue call is scripted. All audible red notes come from the V9 worker.
+    // Only the blue call is scripted. The selected model generates the reply.
     demoStart = last / 1000;
     const seconds = 60 / tempo();
     demoCall = example().filter(e => !e.ai).map(e => ({
@@ -280,9 +280,17 @@ $("loop").onclick = () => {
   if (!session.canLoop) return toast("Wait for a complete reply first");
   session.toggleLoop();
 };
-$("model").onchange = () => {
-  session.select($("model").value);
+function selectModel(variant) {
+  session.select(variant);
+  $("quick").value = $("model").value = variant;
   if (running) update(model.snapshot().phase === "ready" ? "Listening" : "Piano only");
+}
+$("quick").replaceChildren(...Array.from($("model").options, option => option.cloneNode(true)));
+selectModel(session.variant);
+$("model").onchange = () => selectModel($("model").value);
+$("quick").onchange = () => {
+  selectModel($("quick").value);
+  if (session.canReplay) $("replay").click();
 };
 $("delay").onchange = () => session.delayMs = Number($("delay").value) || null;
 $("replay").onclick = () => {

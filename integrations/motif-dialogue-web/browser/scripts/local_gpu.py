@@ -12,6 +12,10 @@ ADAPTERS = (
     ("crd","56e41471690fbdec937197ffe246fc87ddfe5e83ee743ad5187c7b9e38579a1e"),
     ("long","cc9adcd398ee6a6b2f0d85b82c16bb7c8dd76029adcc258eed7fea14decc8ec5"),
 )
+LIVE_ADAPTERS = (
+    ("peer","91967922e7bce837ac92d6d27d59eb8e389ee83c443cfa29e3b47bbd54ca9428"),
+    ("peer-long","140e621e8b3c8b2f175863b4e2c5a851a669bd17171c77b79398cc66aafc3f40"),
+)
 REST = 11000 + 129*128
 SLOTS = ((0,10000), (10000,11000), (11000,REST))
 
@@ -29,12 +33,12 @@ def available():
         return False
 
 
-def create(project: Path, verified_model: Path, digest: str):
+def create(project: Path, verified_model: Path, digest: str, *, live=False):
     """Use the launcher's hash-verified checkpoint and pinned release adapters."""
     if digest != BASE or not available():
         return None
     paths = []
-    for folder,expected in ADAPTERS:
+    for folder,expected in ADAPTERS + (LIVE_ADAPTERS if live else ()):
         path = Path(__file__).resolve().parents[1]/'adapters'/folder/'adapter_model.safetensors'
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             return None
@@ -76,10 +80,11 @@ class PianoForward:
         self.positions=torch.arange(1024,device='cuda')
         self.prefix=[]
         self.variant=-1
+        self.variant_count=1+len(adapters)
         self.slow=0
 
     def predict(self,variant,tokens,reset):
-        if variant not in (0,1,2,3) or not 1<=len(tokens)<=1024 or tokens[0]!=55026 or min(tokens)<0 or max(tokens)>=55028:
+        if not 0<=variant<self.variant_count or not 1<=len(tokens)<=1024 or tokens[0]!=55026 or min(tokens)<0 or max(tokens)>=55028:
             raise ValueError("Invalid token sequence")
         t=self.torch
         with self.lock,t.inference_mode():

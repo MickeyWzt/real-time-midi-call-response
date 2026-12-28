@@ -5,14 +5,23 @@ export const variants = {
 } as const;
 
 export type ModelVariant = keyof typeof variants;
-export interface GenerationChoice { variant: ModelVariant; seed: number }
+// Only Music Dialogue Live ships the six-row graph. The original V9 player
+// still exposes the three variants supported by its own model pack.
+export const liveVariants = {
+  ...variants,
+  peer: { label: "特调版", index: 4, role: 1 },
+} as const;
+export type LiveVariant = keyof typeof liveVariants;
+export interface GenerationChoice { variant: LiveVariant; seed: number }
 
 // Choose once from the captured duration, before generating any events. Both
 // CRD checkpoints answer on the same role and use the same seeded decoder.
-export function replyVariant(key: ModelVariant, notes: {start:number; end:number}[]) {
-  if (key !== "crd" || !notes.length) return variants[key];
+export function replyVariant(key: LiveVariant, notes: {start:number; end:number}[]) {
+  const short = liveVariants[key];
+  if ((key !== "crd" && key !== "peer") || !notes.length) return short;
   const seconds = Math.max(...notes.map(n=>n.end))-Math.min(...notes.map(n=>n.start));
-  return Math.round(100*seconds) >= 400 ? {...variants.crd,index:3 as const} : variants.crd;
+  if (Math.round(100*seconds) < 400) return short;
+  return { ...short, index: key === "peer" ? 5 : 3 };
 }
 
 // Mulberry32. Start each reply at its call's seed, including after a model switch.

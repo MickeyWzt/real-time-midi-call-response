@@ -4,7 +4,7 @@ import type { BrowserModel } from "../integrations/motif-dialogue-web/browser/sr
 import { pedalMs, maxPedalMs } from "../integrations/motif-dialogue-web/browser/src/model/pianoPedal";
 import { singleLine } from "../integrations/motif-dialogue-web/browser/src/model/texture";
 import type { GroupTiming } from "../integrations/motif-dialogue-web/browser/src/model/phraseDecoder";
-import type { ModelVariant } from "../integrations/motif-dialogue-web/browser/src/model/variants";
+import type { LiveVariant } from "../integrations/motif-dialogue-web/browser/src/model/variants";
 
 type Key = string | number;
 type Call = { notes: CapturedNote[]; seed: number };
@@ -20,7 +20,7 @@ const clock = () => performance.now() / 1000;
 // Captured notes use seconds, independently of tempo changes in the piano roll.
 // Until the first audible reply, a new strike belongs to the *same* call.
 export class LiveSession {
-  variant: ModelVariant = "crd";
+  variant: LiveVariant = "peer";
   delayMs: number | null = null;
   looping = false;
   private call: CapturedNote[] = [];
@@ -35,7 +35,10 @@ export class LiveSession {
   private sounding = false;
 
   constructor(private model: Pick<BrowserModel, "generate" | "prime">, private ui: Callbacks) {}
-  get canReplay() { return !!this.last && !this.keys.size; }
+  // Decoding may finish during the pause before the first audible note.
+  // Switching in that gap would discard this call or replay the previous one.
+  get canSelect() { return !this.keys.size && (this.sounding || (!this.job && this.call.length < 2)); }
+  get canReplay() { return !!this.last && this.canSelect; }
   get canLoop() { return !!this.answer && !this.keys.size; }
   get busy() { return !!this.job; }
 
@@ -137,7 +140,7 @@ export class LiveSession {
     this.ui.changed();
   }
 
-  select(variant: ModelVariant) {
+  select(variant: LiveVariant) {
     if (variant === this.variant) return;
     this.variant = variant;
     this.answer = undefined;

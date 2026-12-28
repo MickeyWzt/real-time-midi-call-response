@@ -103,7 +103,12 @@ class Player(BaseHTTPRequestHandler):
             self.reply(html.encode("utf-8"), "text/html; charset=utf-8")
             return
         if path == "/api/engine":
-            self.reply(b'{"engine":"browser_amt","status":"on_device","default_variant":"crd","variants":["original","jazz","crd"],"storage":"disk"}')
+            variants = ["original", "jazz", "crd"]
+            if self.server.live:
+                variants.append("peer")
+            self.reply(json.dumps(dict(engine="browser_amt", status="on_device", storage="disk",
+                                       default_variant="peer" if self.server.live else "crd",
+                                       variants=variants)).encode())
             return
         match = re.fullmatch(r"/api/local-weights/([0-9]{1,2})", path)
         if match:
@@ -168,7 +173,7 @@ class Player(BaseHTTPRequestHandler):
             self.close_connection=True
 
 
-def main():
+def main(*, live=False):
     p = argparse.ArgumentParser()
     p.add_argument("--check",action="store_true")
     p.add_argument("--no-browser",action="store_true")
@@ -185,7 +190,8 @@ def main():
     if not (CLIENT / "index.html").is_file():
         print("本地网页还未构建，请先在网站目录中运行 npm run build。", file=sys.stderr)
         return 1
-    print("底模校验通过。原版、爵士和 CRD 均可用。", flush=True)
+    names = "特调版、CRD V9、爵士和原版" if live else "原版、爵士和 CRD"
+    print(f"底模校验通过。{names}均可用。", flush=True)
     if args.check:
         return 0
     try:
@@ -194,11 +200,12 @@ def main():
         server = ThreadingHTTPServer((HOST, 0), Player)
     with server:
         server.model = model
+        server.live = live
         server.gpu = None
         if not args.cpu_only:
             try:
                 import local_gpu
-                server.gpu = local_gpu.create(project, model, MANIFEST["sha256"])
+                server.gpu = local_gpu.create(project, model, MANIFEST["sha256"], live=live)
             except Exception as exc:
                 print("本机加速不可用，使用浏览器推理。", type(exc).__name__, flush=True)
         print("本机 GPU 加速已就绪。" if server.gpu else "使用浏览器推理。",flush=True)

@@ -118,15 +118,19 @@ footer #main:active{transform:scale(.95)}
 #panel a:hover,#panel #activate{color:var(--b)}
 #direct{position:fixed;inset:0;z-index:10;background:var(--paper);padding:15vh 8%;text-align:center}
 #direct a{color:var(--b)}
-</style>  <script type="module" crossorigin src="./assets/index-PzxNznI0.js"></script>
+#quick{font-size:14px;color:var(--b);background:var(--deck);margin-left:6px}
+@media(max-width:580px){header>.row{gap:5px}#quick{margin:0;font-size:12px;max-width:104px}}
+@media(max-width:380px){.logo i{display:none}.logo strong{font-size:14px}}
+@media(max-width:360px){.bar.sub{gap:5px;font-size:12px}#fold svg:first-child{display:none}#sus{white-space:nowrap}}
+</style>  <script type="module" crossorigin src="./assets/index-ON7lRry8.js"></script>
 </head><body>
-<header><div class="row logo"><i><em></em><em></em><em></em><em></em><em></em><em></em></i><strong>Music Dialogue</strong></div><div class=row><button id=theme aria-label="Dark theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><button id=gear title=Settings aria-label=Settings><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M3 12h12m4 0h2 M8 3v6M19 9v6M12 15v6" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button></div></header>
+<header><div class="row logo"><i><em></em><em></em><em></em><em></em><em></em><em></em></i><strong>Music Dialogue</strong><select id=quick aria-label="接句模型" title="切换模型，重答上句"></select></div><div class=row><button id=theme aria-label="Dark theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><button id=gear title=Settings aria-label=Settings><svg viewBox="0 0 24 24"><g transform="translate(0 0) scale(1)"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M3 12h12m4 0h2 M8 3v6M19 9v6M12 15v6" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1.7" fill="none"/></g></svg></button></div></header>
 <div id=panel hidden>
-  <label>Model<select id=model><option value=original>Original</option><option value=jazz>Jazz</option><option value=crd selected>CRD · V9</option></select></label>
+  <label>Model<select id=model><option value=peer selected>特调版</option><option value=crd>CRD · V9</option><option value=jazz>Jazz</option><option value=original>Original</option></select></label>
   <label>Reply delay<select id=delay><option value=0>Auto</option><option value=400>0.4 s</option><option value=750>0.75 s</option><option value=1200>1.2 s</option></select></label>
   <label>Reply volume<input type=range id=level value=72></label>
   <div class=actions><button id=replay disabled title="Generate again with the same input and seed">Re-answer last call</button><button id=clear>Clear roll</button></div>
-  <div class=weights><b>AMT Small · V9</b><p id=storage role=status>Checking this device…</p>
+  <div class=weights><b>AMT Small</b><p id=storage role=status>Checking this device…</p>
     <div class=actions>
       <button id=folder hidden>Find folder</button><button id=pick>Open file</button><input id=weights hidden type=file>
       <button id=activate disabled>Download 512 MB</button><button id=forget hidden>Disconnect</button>

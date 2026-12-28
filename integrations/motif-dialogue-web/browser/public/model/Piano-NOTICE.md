@@ -5,6 +5,8 @@ Use the matching client revision for each graph. The original FP32 AMT checkpoin
 
 The ONNX graph takes int32 scalar variant and int32 vector rows in addition to the AMT inputs. Variant 0 is the frozen original, 1 is jazz and 2 is CRD. The V9 graph also has a fourth row, variant 3 for CRD calls that round to at least 400 centiseconds. Load only one standalone PEFT adapter at a time on top of the original base model. Each has rank 8 and alpha 16. The browser also uses learned dynamics and pedal parameters from its source revision.
 
+Music Dialogue Live adds 特调版 to the V9 choices. The Live graph uses variant 4 for short calls and variant 5 for calls that round to at least 400 centiseconds. These two additional adaptations of the piano CRD models share the same base checkpoint and noncommercial terms.
+
 ## Acknowledgements and terms
 
 - Original checkpoint by John Thickstun, David Hall, Chris Donahue and Percy Liang, Apache 2.0. See LICENSE-Upstream-AMT.txt. The exported graph adds cached decoding, selectable low-rank updates and output row selection. https://huggingface.co/stanford-crfm/music-small-800k

@@ -4,7 +4,7 @@ import { pedalMs } from "./pianoPedal";
 import { slotRows } from "./slotRows";
 import { singleLine } from "./texture";
 import { pianoTouch } from "./pianoTouch";
-import { replyVariant } from "./variants";
+import { liveVariants, replyVariant, variants } from "./variants";
 import { promptTokens } from "./phraseDecoder";
 
 it("matches the frozen Python touch network on a rolled chord and its following note", () => {
@@ -15,6 +15,17 @@ it("matches the frozen Python touch network on a rolled chord and its following 
   const final = {tick:28,durationTicks:24,midi:74};
   expect(attack.map(note=>touch(note,attack,28))).toEqual([65,70,95]);
   expect(touch(final,[final])).toBe(94);
+});
+
+it("routes 特调版 to its own two rows without changing the V9 player", () => {
+  expect(variants).not.toHaveProperty("peer");
+  expect(liveVariants.peer.label).toBe("特调版");
+  const short = [{start:1.1,end:1.5}, {start:0,end:3.994}];
+  const long = [...short, {start:1.5,end:3.996}];
+  expect(replyVariant("peer",short)).toMatchObject({index:4, role:1});
+  expect(replyVariant("peer",long)).toMatchObject({index:5, role:1});
+  expect(replyVariant("crd",short).index).toBe(2);
+  expect(replyVariant("crd",long).index).toBe(3);
 });
 
 it("routes complete long CRD calls consistently while retaining original and jazz", () => {

@@ -9,4 +9,4 @@ import local_piano
 
 if __name__ == "__main__":
     local_piano.CLIENT = ROOT / "docs/live-ui"
-    raise SystemExit(local_piano.main())
+    raise SystemExit(local_piano.main(live=True))
