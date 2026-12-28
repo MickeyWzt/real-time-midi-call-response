@@ -1,5 +1,6 @@
 """Duplex player. Use headphones or a direct guitar input. No recording to disk."""
 import argparse
+from contextlib import nullcontext
 import math
 import time
 import numpy as np
@@ -68,7 +69,8 @@ class Monitor:
                 f"声卡状态提示 {self.errors} 次，输入峰值 {20*np.log10(max(1e-6,self.peak)):.1f} dBFS")
 
 
-def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1,*,factory=Duet):
+def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1,*,factory=Duet,
+          monitor_factory=None):
     import sounddevice as sd
     if not 0<gain<=1 or channel<1:
         raise ValueError("音量取值 0 到 1，输入通道从 1 开始。")
@@ -87,14 +89,14 @@ def start(instrument='nylon',brush=False,gain=.55,device=(None,None),channel=1,*
     for rate in (48000,44100):
         for ch in dict.fromkeys([channel,max(channel,min(2,inp['max_input_channels']))]):
             for outs in dict.fromkeys([min(2,out['max_output_channels']),1]):
-                mon = Monitor(player,gain,rate,channel)
+                mon = (monitor_factory or Monitor)(player,gain,rate,channel)
                 try:
                     stream = sd.Stream(device=device,samplerate=rate,channels=(ch,outs),
                                        dtype='float32',blocksize=rate//HZ,callback=mon.callback,latency='low')
                 except sd.PortAudioError as exc:
                     last_error = exc
                     continue
-                with stream:
+                with (mon if monitor_factory else nullcontext()), stream:
                     print(f"已打开 {rate} Hz，驱动报告输入/输出缓冲 {stream.latency[0]*1000:.1f} / {stream.latency[1]*1000:.1f} ms。")
                     try:
                         input('可以开始弹了。按回车停止。\n')

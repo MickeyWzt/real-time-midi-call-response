@@ -1,0 +1,29 @@
+﻿浮音吉他 07 · 素材记录
+本页为本地研究试听，所有录音随文件保存。所有片段重采样为 48 kHz，做了边缘淡入淡出和整体响度匹配，左右声道相同。前五组的琴手与对应速度、调性组合均未用于 07 训练，第六组来自验证集。每组截取原录音 2.10–8.90 秒。
+“真人”是 GuitarSet 录音原声节选。A、B 为同一份自动扒谱的两个独立演奏版本。“练习”由原录音提取逐音演奏参数后再渲染。所有 AI 声部使用独立的乐器采样，没有混入原始独奏。现场组的两个版本共用相同的真人底轨，使用 GuitarDuets 公开分轨作合奏输入，并在接力组使用 GuitarSet 公开录音回归主奏。这里的现场回放指软件逐块演奏，没有打开实体声卡。
+
+examples/phrase.wav 取自 GuitarSet · 05_SS3-98-C 的独奏麦克风录音 2.1–8.9 秒。
+Fuyin-07.html 的其他单琴录音及 07 训练资料来自 GuitarSet。权重文件仅含数值数组。
+随包亦附旧版听感对照。下文保留旧版素材授权。
+
+浮音吉他 · Windows 试弹 06
+本包默认使用尼龙琴。自检示例来自 GuitarSet 的 04_SS3-84-Bb 演奏，按拍点交叉切换两条分轨，重采样并调整响度。
+盲听卡片的合奏取自 GuitarDuets 公开单轨，独奏和单听为程序生成的 AI 声音。内含示范学习得到的整体统计参数，不含私人录音。
+录音、演奏材料与标注
+GuitarDuets — Marios Glytsos, Christos Garoufis, Athanasia Zlatintsi, Petros Maragos.
+https://doi.org/10.5281/zenodo.12802440
+GuitarSet — Qingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.
+https://doi.org/10.5281/zenodo.3371780
+AG-PT-set — Domenico Stefani, Luca Turchet, Creative, Intelligent, and Multisensory Interactions Laboratory.
+https://doi.org/10.5281/zenodo.10159492
+EG-IPT — Marco Fiorini, Nicolas Brochec, Joakim Borg, Riccardo Pasini.
+https://doi.org/10.5281/zenodo.15205644
+上述四套材料采用 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+演奏材料经过剪短、调音、归一化、包络处理或轮廓建模，与尼龙琴混合渲染。上述作者未为本项目背书。
+Meta Nylon Guitar — Meta Creative Audio. CC0 1.0 https://github.com/facebookincubator/Meta-open-sound
+基于原始手指触弦采样，调整相对音高、指尖亮度、触弦动态和短混响。
+Shinyguitar — D. Smolken / Karoryfer Samples. CC0 1.0 https://github.com/sfzinstruments/karoryfer.shinyguitar
+从原声通道中取了 80 条离弦采样，经滤波、调音与轻量混合。延音和收音曲线根据 GuitarSet 麦克风录音中的相对音量训练。
+扫弦方向学习使用 Klangio GST-MM-2025 的时间与方向标注，不含对应曲目录音。
+Sebastian Murgul, Johannes Schimper, Michael Heizmann. Apache 2.0. See Klangio-LICENSE.txt.
+https://github.com/Klangio/guitar-strumming-transcription/tree/929e403f3256b055c1eea27064ae39f36905359e

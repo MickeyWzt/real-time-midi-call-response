@@ -1,8 +1,16 @@
 # 浮音吉他 V3 · 实时合奏
 
+## [浮音吉他 V3 · 真人对照与接力合奏预览 4（实验 07）](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4)
+
+**[下载 Windows x64 免安装包（137 MB）](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.4/Fuyin-07-Windows-x64.zip)** · [先听 29 秒 WAV](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.4/Fuyin-07-Compare.wav) · [下载九组离线盲听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.4/Fuyin-07.html)
+
+完整解压，双击 `启动浮音吉他.cmd`，按 **4** 自检。按 **1** 自动扒谱和重弹，**3** 用录音试合奏，**5** 现场跟停，**6** 接力独奏。预览 4 包含独立运行环境，无需安装旧版。[使用说明、听感对照和测试结果](PREVIEW-4.md)
+
+## 旧版下载
+
 **[浮音吉他 V3 · 示范学习预览 3](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.3)** · [扩展 ZIP](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.3/Fuyin-Guitar-V3-Study.zip) · [对照试听](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v3-preview.3/Fuyin-Guitar-V3-Study-AB.wav) · [安装与使用](duo_lab/README.md)
 
-当前扩展沿用预览 2 的琴与运行环境，加入对合奏密度、力度和余音的控制。初次使用请先解压下方对应系统的预览 2，运行一次，再装扩展。
+预览 3 扩展沿用预览 2 的琴与运行环境，加入对合奏密度、力度和余音的控制。仅使用预览 3 时，请先解压下方对应系统的预览 2，运行一次，再装扩展。
 
 ## 实时合奏预览 2
 
