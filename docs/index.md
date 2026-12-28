@@ -1,70 +1,49 @@
-# Turn-Based MIDI Call-and-Response with a Frozen AMT
+---
+layout: dialogue
+title: Music Dialogue
+---
 
-**[打开新版钢琴 / Play Music Dialogue Live](./live-ui/)** · [使用说明 / Local playback](https://github.com/MickeyWzt/real-time-midi-call-response/tree/main/live-ui)
-
-Music Dialogue Live opens with **特调版**. Use the model menu next to the title to hear CRD V9, Jazz or Original answer the same call. All four use a single AMT Small checkpoint.
-
-Code, paper, and verified summary outputs for **Adapting a Frozen Anticipatory Music Transformer for Turn-Based MIDI Call-and-Response**.
-
-[GitHub repository](https://github.com/MickeyWzt/real-time-midi-call-response) | [Paper PDF](../paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf) | [GitHub release v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) | [Zenodo v1.2.0 DOI](https://doi.org/10.5281/zenodo.22241768)
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22241768.svg)](https://doi.org/10.5281/zenodo.22241768)
-
-![System overview](../paper/System_overview.png)
-
-## Live Performance Demo
-
-<video controls preload="metadata" poster="assets/live-midi-call-response-demo.jpg" style="width: 100%; max-width: 960px; border-radius: 12px;">
-  <source src="assets/live-midi-call-response-demo.mp4" type="video/mp4">
-  Your browser does not support embedded video. <a href="assets/live-midi-call-response-demo.mp4">Open the MP4 directly.</a>
-</video>
-
-The 3:23 recording shows the local Live Studio, a MiniLab 3 physical MIDI keyboard, and Logic Pro routing. It documents a working performance setup; it is not additional paper-evaluation evidence.
-
-[Open or download the demonstration video](assets/live-midi-call-response-demo.mp4)
-
-## What This Project Does
-
-The system adapts an offline Anticipatory Music Transformer to live MIDI co-performance. It listens to a human call phrase, detects the phrase endpoint with MIDI-VAD logic, generates an AI response, applies phrase-level control, and schedules MIDI playback with a latency-aware buffer.
-
-## Evidence Included
-
-| Evidence layer | Scale | Main takeaway |
-| --- | ---: | --- |
-| Direct first-commit endpoint replay | 2,000 call-condition rows | Adaptive custom PS-F1 is `0.619` at the two-second deadline; fixed 800 ms is `0.500`, with 34 versus 50 premature commits. PS-F1 is premature-sensitive, not conventional event-detection F1. |
-| Harmonized Call100 comparison | 27,000 trials | Shared-batch controlled AMT improves raw AMT by `+0.171642`; the motif baseline remains `0.020072` higher. |
-| Call--response feature association | 27,000 matched rows | Bank-rebuilding Call and equal-source jackknives agree that control increases onset-profile association relative to raw AMT but decreases interval-2gram association; no uniform correspondence gain is claimed. |
-| A0-A6 module ablation | 63,000 rows | Composite rises from `0.560968` to `0.732610`; A4 motif fallback activates `0/9000` times. |
-| Preload scheduler replay | 18,000 rows | With `150 ms` of pre-commit overlap, the modeled first-generated-event readiness lower bound decreases from `101.543 ms` to `86.545 ms`; target misses decrease from `20.744%` to `5.244%`. MIDI-send and audio-onset times are not measured. |
-| Human evaluation | Excluded | No human-participant data are analyzed or reported; v1.2.0 retains only an ethics notice while historical aggregates remain in the prior immutable tag. |
-
-The combined evidence supports an engineering adaptation and measurable structural control. It does not establish universal endpoint accuracy, faster intrinsic decoding, or perceptual superiority.
-
-## Included Materials
-
-- realtime MIDI engine and local browser studio
-- Call100 dataset manifest and validation scripts
-- trial-level structural metrics, exact score specification, and integrity audits
-- endpoint, Call--response feature-association, ablation, and scheduler-replay summaries
-- ethics notice for the excluded formative listening exercise; aggregate outputs are removed from v1.2.0
-- paper PDF and LaTeX source
-- citation and Zenodo metadata
-
-Large model weights, generated MIDI responses, participant-level exports, exclusion identifiers, audio sample libraries, VST plugins, private answer keys, and deployment credentials are excluded.
-
-## Citation
-
-GitHub release [v1.2.0](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/v1.2.0) and immutable DOI [10.5281/zenodo.22241768](https://doi.org/10.5281/zenodo.22241768) identify this revision. The stable all-versions Zenodo concept DOI remains [10.5281/zenodo.20838083](https://doi.org/10.5281/zenodo.20838083).
-
-v1.2.0 citation using the stable all-versions DOI:
-
-```bibtex
-@software{wang_hu_2026_realtime_midi_call_response,
-  author = {Wang, Zitong and Hu, Sitong},
-  title = {Adapting a Frozen Anticipatory Music Transformer for Turn-Based MIDI Call-and-Response},
-  year = {2026},
-  version = {1.2.0},
-  doi = {10.5281/zenodo.22241768},
-  url = {https://doi.org/10.5281/zenodo.22241768}
-}
-```
+<div markdown="0"><main id="top" class="inner">
+<section class="intro">
+<h1>Music Dialogue<span class="period">.</span></h1>
+<div class="opening"><p><span lang="en">Play a phrase on piano and listen to the answer. Pick up a guitar and play together, then pause to let the second guitar take the lead.</span><span lang="zh-CN">在钢琴上弹一句，听 AI 怎么接。换成吉他，你们可以一起弹，也可以轮流担任主奏。</span></p>
+<a class="action" href="https://mickeywzt.github.io/real-time-midi-call-response/live-ui/"><span lang="en">Play piano online</span><span lang="zh-CN">在线弹钢琴</span></a></div>
+</section>
+<section id="demos" aria-labelledby="watch-title">
+<div class="kicker"><h2 id="watch-title"><span lang="en">Three performances</span><span lang="zh-CN">三段现场演奏</span></h2><a href="https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#demos"><span lang="en">View on Stone Hu’s portfolio</span><span lang="zh-CN">在胡思同的作品集上观看</span></a></div>
+<div class="movies"><a class="movie" target="_blank" rel="noopener noreferrer" href="https://youtu.be/P7T7Sh9p-Q0"><div class="still"><img width="1920" height="1080" src="assets/piano.jpg" alt="Piano · Stone Hu" /><span class="playmark" aria-hidden="true"></span></div><div class="caption"><strong>Piano</strong><span>1:37</span></div></a>
+<a class="movie" target="_blank" rel="noopener noreferrer" href="https://youtu.be/wkAhyt5hyMg"><div class="still"><img width="1920" height="1080" src="assets/electronic.jpg" alt="Electronic · Stone Hu" /><span class="playmark" aria-hidden="true"></span></div><div class="caption"><strong>Electronic</strong><span>1:36</span></div></a>
+<a class="movie" target="_blank" rel="noopener noreferrer" href="https://youtu.be/h6QqAbSacx8"><div class="still"><img width="1920" height="1080" src="assets/ethereal.jpg" alt="Ethereal · Stone Hu" /><span class="playmark" aria-hidden="true"></span></div><div class="caption"><strong>Ethereal</strong><span>2:36</span></div></a></div>
+<p class="small"><span lang="en">Stone Hu plays a MIDI keyboard in all three videos. Different instruments and effects in Logic Pro change the sound. Listen for an idea in the reply that finds its way into the next phrase.</span><span lang="zh-CN">三段演示都由胡思同用 MIDI 键盘演奏，在 Logic Pro 里换用不同的乐器和效果。可以留意 AI 回答中的哪个节奏或旋律，出现在琴手的下一句里。</span></p>
+<div class="links"><a href="https://youtu.be/iJXob3uRG1c"><span lang="en">Watch with reconstructed code</span><span lang="zh-CN">观看带重建代码的版本</span></a><a href="https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#playground"><span lang="en">See the notes on a piano roll</span><span lang="zh-CN">在钢琴卷帘上看两轮问答</span></a></div>
+</section>
+<section id="keyboard" class="recording" aria-labelledby="rec-title">
+<div class="kicker"><h2 id="rec-title"><span lang="en">Keyboard recording</span><span lang="zh-CN">键盘录音</span></h2><a download="Music-Dialogue-Keyboard.mp3" href="assets/session.mp3"><span lang="en">Download MP3</span><span lang="zh-CN">下载 MP3</span></a></div>
+<div class="player">
+<audio controls preload="metadata" src="assets/session.mp3" id="audio" aria-label="Keyboard recording"></audio>
+<button id="go" type="button" aria-label="Play or pause" class="transport" hidden><span></span></button>
+<div class="track" hidden>
+<svg viewBox="0 0 900 88" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars" d="M2 15v58M7 11v66M12 16v56M17 12v64M22 13v62M27 13v62M32 25v38M37 38v12M42 23v42M47 13v62M52 10v68M57 19v50M62 24v40M67 28v32M72 37v14M77 40v8M82 40v8M87 40v8M92 37v14M97 40v8M102 40v8M107 38v12M112 21v46M117 2v84M122 11v66M127 19v50M132 13v62M137 21v46M142 15v58M147 10v68M152 20v48M157 37v14M162 38v12M167 15v58M172 11v66M177 17v54M182 13v62M187 10v68M192 10v68M197 12v64M202 9v70M207 18v52M212 27v34M217 38v12M222 40v8M227 39v10M232 38v12M237 40v8M242 40v8M247 40v8M252 38v12M257 20v48M262 15v58M267 8v72M272 12v64M277 18v52M282 12v64M287 12v64M292 18v52M297 11v66M302 10v68M307 29v30M312 40v8M317 33v22M322 14v60M327 13v62M332 9v70M337 16v56M342 12v64M347 16v56M352 12v64M357 13v62M362 15v58M367 17v54M372 12v64M377 24v40M382 40v8M387 40v8M392 40v8M397 38v12M402 40v8M407 39v10M412 38v12M417 40v8M422 40v8M427 40v8M432 38v12M437 40v8M442 40v8M447 40v8M452 37v14M457 40v8M462 40v8M467 17v54M472 19v50M477 24v40M482 19v50M487 21v46M492 24v40M497 27v34M502 38v12M507 40v8M512 40v8M517 40v8M522 18v52M527 14v60M532 18v52M537 14v60M542 22v44M547 40v8M552 40v8M557 38v12M562 40v8M567 40v8M572 27v34M577 19v50M582 27v34M587 19v50M592 24v40M597 20v48M602 19v50M607 13v62M612 33v22M617 40v8M622 40v8M627 40v8M632 14v60M637 20v48M642 11v66M647 14v60M652 22v44M657 17v54M662 21v46M667 33v22M672 40v8M677 39v10M682 26v36M687 18v52M692 19v50M697 40v8M702 38v12M707 30v28M712 16v56M717 19v50M722 37v14M727 40v8M732 26v36M737 24v40M742 23v42M747 22v44M752 21v46M757 25v38M762 28v32M767 24v40M772 23v42M777 20v48M782 15v58M787 24v40M792 37v14M797 40v8M802 40v8M807 28v32M812 11v66M817 12v64M822 13v62M827 13v62M832 14v60M837 28v32M842 17v54M847 16v56M852 13v62M857 24v40M862 30v28M867 40v8M872 40v8M877 40v8M882 38v12M887 40v8M892 40v8M897 40v8"/><clipPath id="sofar"><rect id="elapsed" x="0" y="0" width="0" height="88"/></clipPath></defs><use href="#bars" stroke="#aebbc5" stroke-width="2.9"/><use href="#bars" clip-path="url(#sofar)" stroke="#135abe" stroke-width="2.9"/></svg>
+<input id="seek" type="range" min="0" max="171.429" step="0.01" value="0" aria-label="Seek in keyboard recording" />
+</div><span class="counter" hidden><span id="now">0:00</span> / 2:51</span>
+</div>
+<p class="small"><span lang="en">Follow the gaps between phrases. Then try moving the reply in a separate pair of recorded piano exchanges. How early can it enter before it sounds like an interruption?</span><span lang="zh-CN">听听乐句之间留了多少空隙。再用个人站另外两段钢琴问答试试，把回答逐渐提前，到什么时候你会觉得它打断了琴手？</span></p>
+<a class="textlink" href="https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#try-timing"><span lang="en">Adjust the reply timing</span><span lang="zh-CN">亲手调整 AI 的进入时间</span></a>
+</section>
+<section id="play" class="two">
+<div><h2><span lang="en">Play piano</span><span lang="zh-CN">在线钢琴</span></h2>
+<p><span lang="en">Hold a chord, add a melody and let go. The piano roll shows your phrase in blue and the reply in red. Keep the phrase and switch between four models to hear what each one picks up.</span><span lang="zh-CN">先按住一个和弦，加一小段旋律，再松手。蓝色是你弹的，红色是 AI 的回答。左上角可以切换四种模型，让它们轮流回答同一句。</span></p>
+<p class="small"><span lang="en">In Settings, download AMT Small once (512 MB) or open your local file. No keyboard? Press Demo for a four-bar input.</span><span lang="zh-CN">首次在 Settings 下载 AMT Small（512 MB），也可以直接打开本机模型。没有键盘时点 Demo，就能用预设的四小节试弹。</span></p>
+<div class="links"><a href="https://mickeywzt.github.io/real-time-midi-call-response/live-ui/"><span lang="en">Open the piano</span><span lang="zh-CN">打开演奏页</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v3/piano-listening.zip"><span lang="en">Listen offline · ZIP</span><span lang="zh-CN">离线对听包 · ZIP</span></a></div></div>
+<div><h2><span lang="en">Play guitar</span><span lang="zh-CN">吉他合奏</span></h2>
+<p><span lang="en">Strum a few bars, switch to single notes, then stop. You can ask the second guitar to rest with you or take a solo after about two seconds. Start playing again to rejoin the duet.</span><span lang="zh-CN">先扫几小节和弦，改弹单音，然后停下来。选择跟停，两把琴一起停。选择接力，停约两秒后，第二把琴会接过独奏，你可以再弹回来。</span></p>
+<p class="small"><span lang="en">Preview 4 for Windows includes nine examples. Open the HTML and listen to 7–9 for duet replays. The 29-second WAV compares different performances of one transcription.</span><span lang="zh-CN">Windows 版 Preview 4 附九组对听。下载 HTML 后先听第 7–9 组合奏回放。另有一段 29 秒的 WAV，对比同一份谱的不同弹法。</span></p>
+<div class="links"><a href="https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4"><span lang="en">Preview 4 · Windows</span><span lang="zh-CN">Windows 预览 4</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2"><span lang="en">Preview 2 · Mac</span><span lang="zh-CN">Mac 预览 2</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/PREVIEW-4.md"><span lang="en">Setup</span><span lang="zh-CN">使用说明</span></a></div></div>
+</section>
+<section id="research" class="note">
+<h2><span lang="en">When is a phrase over?</span><span lang="zh-CN">一句弹完了吗？</span></h2>
+<p><span lang="en">A pianist can stop for a breath or to hand over a turn. We replayed 100 MIDI phrases to see how often the system came in too soon. A fixed wait of 800 ms led to 50 premature decisions. Adjusting the wait to the player’s pace brought that count down to 34.</span><span lang="zh-CN">停一下，可能是乐句中的换气，也可能是让对方接手。我们回放了 100 条 MIDI 乐句。固定等待 800 毫秒时有 50 次过早判停，根据演奏速度调整等待后降到 34 次。</span></p>
+<p class="small"><span lang="en">Wang Zitong and Hu Sitong studied a frozen piano Transformer. Later work added piano fine-tuning and a separate guitar system that listens directly to audio.</span><span lang="zh-CN">Wang Zitong 与 Hu Sitong 的论文研究了保持权重不变的钢琴模型。后续工作包括钢琴微调，以及直接接收音频的独立吉他系统。</span></p>
+<div class="links"><a href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf"><span lang="en">Read the paper</span><span lang="zh-CN">阅读论文</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/RESEARCH.md"><span lang="en">Methods and results</span><span lang="zh-CN">训练与实验</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/LISTENING.md"><span lang="en">All demos</span><span lang="zh-CN">全部演示</span></a><a href="https://doi.org/10.5281/zenodo.22241768">Zenodo</a></div>
+</section>
+<footer><a href="https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue"><span lang="en">Stone Hu · Project story</span><span lang="zh-CN">胡思同 · 项目介绍</span></a><a href="https://github.com/MickeyWzt/real-time-midi-call-response">GitHub</a></footer></main></div>
