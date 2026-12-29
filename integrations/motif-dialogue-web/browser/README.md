@@ -1,4 +1,6 @@
-# 浮音钢琴 V9 · Motif Dialogue
+# Music Dialogue Piano V9
+
+此目录保留独立的 V9 三档播放器及其构建工具。[当前在线钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) 默认使用特调版（Custom），另外保留 CRD · V9、Jazz 和 Original。参阅 [Live 使用指南](../../../live-ui/README.md) 和[训练与评测记录](../../../RESEARCH.zh-CN.md#钢琴微调)。
 
 左手按住和弦，右手弹旋律，松开最后一个键后等钢琴回答。选择原版、爵士或 CRD，再点「重答上句」，即可用同一句和同一随机种子比较。重新演奏会产生新种子。默认选择 CRD。
 

@@ -45,7 +45,7 @@ export function Header({ feedback, timbre, onTimbre, demoPlaying, onDemo, childr
   }, []);
   return <header className="piano-header">
     <div className="identity">
-      <h1>浮音钢琴</h1>
+      <h1>Music Dialogue</h1>
       <PitchHint feedback={feedback} />
     </div>
     <div className="header-actions">

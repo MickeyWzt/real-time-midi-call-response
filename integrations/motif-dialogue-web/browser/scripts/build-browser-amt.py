@@ -181,7 +181,7 @@ def make_graph(weights, *, width=768, heads=12, layers=12, vocab=55028):
     logits = op("Gemm", "last_scores", norm, "wte.weight", transB=1)
     op("Squeeze", "logits", logits, "axis_zero")
     graph = helper.make_graph(nodes, "Stanford music-small-800k", inputs, outputs, initializers)
-    return helper.make_model(graph, producer_name="motif-dialogue", ir_version=9,
+    return helper.make_model(graph, producer_name="music-dialogue", ir_version=9,
                              opset_imports=[helper.make_opsetid("", 17)])
 
 

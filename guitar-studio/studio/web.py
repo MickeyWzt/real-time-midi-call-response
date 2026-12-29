@@ -117,7 +117,7 @@ class Studio:
 
 class LocalHandler(BaseHTTPRequestHandler):
     protocol_version="HTTP/1.1"
-    server_version="Fuyin"
+    server_version="MusicDialogue"
     sys_version=""
     def setup(self):
         super().setup()
@@ -221,7 +221,7 @@ def serve(port=0,launch=True):
     warmup()
     with make_server(port) as httpd:
         address=f'http://127.0.0.1:{httpd.server_port}/'
-        print('浮音吉他已就绪  '+address,flush=True)
+        print('Music Dialogue Guitar 已就绪  '+address,flush=True)
         print('仅在本机运行。按 Ctrl+C 退出。',flush=True)
         if launch:
             webbrowser.open(address)

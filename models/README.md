@@ -1,4 +1,6 @@
-# Motif Dialogue model downloads
+# Music Dialogue model downloads
+
+The [live piano](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) offers Custom, CRD · V9, Jazz and Original. It shares one AMT Small checkpoint across all four modes. The archived V9 player below has three modes. See the [Live guide](../live-ui/README.md) and [piano experiments](../RESEARCH.md).
 
 ## Piano V9
 
@@ -13,7 +15,7 @@ The new piano adaptations use MAESTRO v3 and CRD. See [research model credits an
 ## Archived V6 downloads
 
 
-These three checkpoints power the **原版**, **爵士** and **CRD** choices in Motif Dialogue v6. For local inference, download the original once and add the adapter for the version you want. [Accompaniment release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v2) · [Earlier melody-only CRD version](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1)
+These three checkpoints power the **原版**, **爵士** and **CRD** choices in Music Dialogue v6. For local inference, download the original once and add the adapter for the version you want. [Accompaniment release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v2) · [Earlier melody-only CRD version](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1)
 
 | Website choice | Download | Weights |
 | --- | --- | --- |

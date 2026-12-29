@@ -1,11 +1,11 @@
-# Motif Dialogue piano research models
+# Music Dialogue piano research models
 
-Play the three choices in the browser player at https://github.com/MickeyWzt/real-time-midi-call-response/tree/amt-models-v3/integrations/motif-dialogue-web/browser
+The archived V9 player offers three modes at https://github.com/MickeyWzt/real-time-midi-call-response/tree/amt-models-v3/integrations/motif-dialogue-web/browser
 Use the matching client revision for each graph. The original FP32 AMT checkpoint is external and is shared by all versions. Obtain amt-original.zip from https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1 and extract original/pytorch_model.bin. Its SHA-256 is 45af5006d529a19af3654c729192c072f3aeb9e7e13e9eaf92c19bfd7c87e4d8.
 
 The ONNX graph takes int32 scalar variant and int32 vector rows in addition to the AMT inputs. Variant 0 is the frozen original, 1 is jazz and 2 is CRD. The V9 graph also has a fourth row, variant 3 for CRD calls that round to at least 400 centiseconds. Load only one standalone PEFT adapter at a time on top of the original base model. Each has rank 8 and alpha 16. The browser also uses learned dynamics and pedal parameters from its source revision.
 
-Music Dialogue Live adds 特调版 to the V9 choices. The Live graph uses variant 4 for short calls and variant 5 for calls that round to at least 400 centiseconds. These two additional adaptations of the piano CRD models share the same base checkpoint and noncommercial terms.
+Music Dialogue Live adds Custom to the V9 choices. The Live graph uses variant 4 for short calls and variant 5 for calls that round to at least 400 centiseconds. These two additional adaptations of the piano CRD models share the same base checkpoint and noncommercial terms.
 
 ## Acknowledgements and terms
 

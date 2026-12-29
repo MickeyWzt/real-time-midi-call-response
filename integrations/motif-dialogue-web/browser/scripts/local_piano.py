@@ -210,7 +210,7 @@ def main(*, live=False):
                 print("本机加速不可用，使用浏览器推理。", type(exc).__name__, flush=True)
         print("本机 GPU 加速已就绪。" if server.gpu else "使用浏览器推理。",flush=True)
         url = f"http://{HOST}:{server.server_port}/"
-        print(f"浮音钢琴  {url}\n演奏时请保留此窗口。关闭窗口即可停止本机服务。", flush=True)
+        print(f"Music Dialogue Piano  {url}\n演奏时请保留此窗口。关闭窗口即可停止本机服务。", flush=True)
         if not args.no_browser:
             webbrowser.open(url)
         try:

@@ -16,7 +16,7 @@ models by John Thickstun, David Hall, Chris Donahue, and Percy Liang.
 Install the upstream package separately or vendor it according to the upstream
 license terms.
 
-The [AMT model release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1) distributes the original Stanford checkpoint under Apache 2.0 and the two adapters used in Motif Dialogue. Upstream notices accompany the downloads. [Model and training-data credits](models/README.md)
+The [AMT model release](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/amt-models-v1) distributes the original Stanford checkpoint under Apache 2.0 and the two adapters used in Music Dialogue. Upstream notices accompany the downloads. [Model and training-data credits](models/README.md)
 
 ## Aria
 
