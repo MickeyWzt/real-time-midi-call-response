@@ -1,6 +1,8 @@
 # 用普通电吉他和 AI 对话
 
-吉他接声卡的 **Instrument / Hi-Z** 输入。吉他桥一边将拨弦转换成 MIDI 音符，一边在内存里保留这句演奏的拨弦波形。Live Studio 和 Motif Dialogue 继续使用原来的 AMT 生成回应音符，再由吉他桥用这把琴的采样演奏回应。
+本文记录的是将吉他转为 MIDI 并接入钢琴引擎的早期方案。[当前吉他 V3](../RESEARCH.zh-CN.md#吉他系统) 直接处理音频，支持实时合奏、跟停与接力。
+
+吉他接声卡的 **Instrument / Hi-Z** 输入。吉他桥一边将拨弦转换成 MIDI 音符，一边在内存里保留这句演奏的拨弦波形。Live Studio 和 Music Dialogue 继续使用原来的 AMT 生成回应音符，再由吉他桥用这把琴的采样演奏回应。
 
 **听同一把吉他先弹再答。** 前半段是 8 个直录电吉他单音，后半段是现场版返回的 8 个音，由刚才的吉他采样发声。原句保留录音电平，回应使用默认的 0 dB 相对增益，中间留半秒便于对照。[同音色试听（6.6 秒）](../examples/guitar/same-guitar.wav) · [单独的吉他原句](../examples/guitar/call.wav) · [旧版钢琴回应对照](../examples/guitar/dialogue.wav)
 
@@ -26,7 +28,7 @@ python -m venv .venv
 
 4. 网页版打开「演奏设置 → 连接 MIDI」，选 `MFP Guitar`，再点「开启 AI 对话」。现场版同样在 MIDI 输入选择 `MFP Guitar`。两端会自动把吉他回应送到 `MFP Guitar Reply`。如果需要指定耳机或声卡输出，在吉他桥命令后加 `--output-device` 和设备编号。切回普通 MIDI 键盘即可使用钢琴音源。
 
-如需在已有的 Motif Dialogue 网页工程中加入这项功能，可以使用随仓库发布的接入代码和测试。[网页版接入说明](../integrations/motif-dialogue-web/README.md)
+如需在已有的 Music Dialogue 网页工程中加入这项功能，可以使用随仓库发布的接入代码和测试。[网页版接入说明](../integrations/motif-dialogue-web/README.md)
 
 现场输入支持 44.1 和 48 kHz。双输入声卡插在第二路时用 `--channel 2`。默认门限为 −58 dBFS。空弦已消音仍频繁触发时可以试 `--gate-db -50`，轻拨进不来时可调低门限或提高声卡输入增益。`Ctrl+C` 会释放当前音符。声卡停止送样时，程序释放音符并退出，接回声卡后重新运行。
 

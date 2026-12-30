@@ -1,6 +1,8 @@
-# 浮音钢琴对照记录
+# Music Dialogue Piano · 钢琴对照记录
 
-[下载离线对听包](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v3/piano-listening.zip) · [训练流程](../../models/piano-training/README.md) · [运行钢琴](../../integrations/motif-dialogue-web/browser/README.md)
+下列结果对应 V6 至 V9，未测量[当前网页钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/)的默认特调版（Custom）。[版本说明与完整测试范围](../../RESEARCH.zh-CN.md#钢琴微调)
+
+[下载离线对听包](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/amt-models-v3/piano-listening.zip) · [训练流程](../../models/piano-training/README.md) · [运行 V9 播放器](../../integrations/motif-dialogue-web/browser/README.md)
 
 ## 从 V6 到 V7
 

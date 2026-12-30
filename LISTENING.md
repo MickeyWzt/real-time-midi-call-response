@@ -4,7 +4,7 @@
 
 ## Keyboard performances · 键盘实演
 
-All three recordings use MIDI input and instruments in Logic Pro. Listen to how the performer picks up an idea from the reply. You can also [watch the performances on Stone’s website](https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#demos).
+All three recordings use MIDI input and instruments in Logic Pro. Listen to how the performer picks up an idea from the reply. You can also [watch the performances on the product website](https://mickeywzt.github.io/real-time-midi-call-response/#demos).
 
 | Performance | A detail to follow |
 | --- | --- |
@@ -13,16 +13,16 @@ All three recordings use MIDI input and instruments in Logic Pro. Listen to how 
 | [Ethereal · 2:36](https://youtu.be/h6QqAbSacx8) | Notice how a lingering sound can fill the gap before the next phrase. |
 | [Reconstructed code overlay](https://youtu.be/iJXob3uRG1c) | Watch a visual explanation synchronized with the performance. The code is reconstructed for the demonstration. |
 
-**[Keyboard audio · 2:51](https://mickeywzt.github.io/real-time-midi-call-response/#keyboard)** · [MP3](https://mickeywzt.github.io/real-time-midi-call-response/assets/session.mp3)
+**[Keyboard audio · 2:51](https://mickeywzt.github.io/real-time-midi-call-response/#keyboard-recording)** · [MP3](https://mickeywzt.github.io/real-time-midi-call-response/assets/session.mp3)
 
-Listen without a video. Follow the spaces between phrases, then [adjust reply timing](https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#try-timing) in the separate Piano examples. The [piano roll](https://stone-hu-music-design.hstonell709.chatgpt.site/music-dialogue#playground) shows approximate note positions reconstructed from two exchanges. Blue notes belong to the performer and red notes to the AI.
+Listen without a video. Follow the spaces between phrases, then [adjust reply timing](https://mickeywzt.github.io/real-time-midi-call-response/#try-timing) in the separate Piano examples. The [piano roll](https://mickeywzt.github.io/real-time-midi-call-response/#playground) shows approximate note positions reconstructed from two exchanges. Blue notes belong to the performer and red notes to the AI.
 
-先听键盘录音，留意每一句之间的空隙。再打开个人作品集里的两段钢琴问答，把回答的位置前后移动，听节奏在哪里被打断，什么时候又衔接起来。互动演示使用单独的钢琴录像片段。
+先听键盘录音，留意每一句之间的空隙。再打开产品网站里的钢琴问答演示，把回答的位置前后移动，听节奏在哪里被打断，什么时候又衔接起来。互动演示使用单独的钢琴录像片段。
 
 ## Piano · 同一句换一个模型
 
 **[Try the current browser piano](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/)**  
-After loading the model, press **Demo**. The four blue bars are the same each time. The selected model generates the red part. Switch from **特调版** to **Original** and listen for a rhythm or a chord that survives the change.
+After loading the model, press **Demo**. The four blue bars are the same each time. The selected model generates the red part. Switch from **Custom** to **Original** and listen for a rhythm or a chord that survives the change.
 
 蓝色乐句是预先写好的，红色回答由所选模型生成。切换模型可以重答同一句。想把一个细节听清楚，点 **Loop reply**，它会重复刚才的回答。
 
@@ -38,6 +38,8 @@ After loading the model, press **Demo**. The four blue bars are the same each ti
 想听双手声部是否保留下来，先打开 V7 对听页。想听旋律和伴奏的力度关系，打开 V9 对听页。想感受回答前要等多久，单独听 `live-v9.wav`。这一次模拟输入的等待时间不能代表所有设备。
 
 ## Guitar V3 · 谁接手，谁留白？
+
+[Play three examples in your browser · 在线试听三组吉他合奏](https://mickeywzt.github.io/real-time-midi-call-response/#guitar)
 
 **[Preview 4 · Open the release and choose the HTML or WAV](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4)**
 

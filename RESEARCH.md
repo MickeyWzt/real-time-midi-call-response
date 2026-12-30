@@ -1,8 +1,8 @@
 # Music Dialogue · Research and reproduction
 
-[Home](README.md) · [中文首页](README.zh-CN.md) · [Listening guide](LISTENING.md) · [Paper PDF](paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf)
+[Home](README.md) · [中文版](RESEARCH.zh-CN.md) · [Piano](#piano-adaptation) · [Guitar](#guitar-audio) · [Reproduction](#reproduce-the-original-study) · [Paper PDF](paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf)
 
-Three questions guide the work. When should a piano answer? What should it carry over from the phrase it heard? How can two guitars share the same beat? Each question needs a different test.
+Music Dialogue uses MIDI for piano exchanges and continuous audio for guitar duets. The original study tested when a piano reply should begin and how to shape it. Later experiments trained piano adapters and a separate network for duet decisions. Each section below identifies the software version, test inputs and limits of the results.
 
 ## The frozen piano model
 
@@ -11,17 +11,17 @@ Wang Zitong and Hu Sitong · [Source](paper/) · [Release v1.2.0](https://github
 
 A pianist can pause in the middle of a phrase. Answer too early and the system interrupts. Wait too long and the musical turn can fall apart. We kept the weights of the Anticipatory Music Transformer (AMT) fixed and changed how the surrounding software listens, generates and plays the reply.
 
-The system estimates an endpoint from MIDI activity. It can start decoding before that decision is final. It applies phrase constraints and schedules MIDI playback once the turn is committed.
+The system estimates the end of a phrase from the timing of MIDI events. During a pause it can start generating a reply and discard that candidate if the pianist resumes. It constrains pitch range and phrase length, then schedules MIDI playback once it commits to the turn.
 
 ### What the paper measured
 
 | Question | Evidence | Result |
 | --- | --- | --- |
 | Did controls change the structure of the answer? | 27,000 harmonized Call100 trials | Mean structural compliance rose from 0.560968 to 0.732610. The motif baseline scored 0.020072 higher than controlled AMT. |
-| Did the system interrupt less often? | 2,000 endpoint replay rows, two-second deadline | The adaptive method made 34 premature commitments, compared with 50 for a fixed 800 ms wait. The last Note Off served as a proxy for the phrase ending. |
+| Did the system interrupt less often? | 2,000 endpoint replay rows across conditions. Each method used the same 100 calls with a two-second deadline. | The adaptive method made 34 premature commitments, compared with 50 for a fixed 800 ms wait. The last Note Off served as a proxy for the phrase ending. |
 | Could the first generated event be ready sooner? | 18,000 scheduler replay rows | With 150 ms of overlap, the modeled lower bound fell from 101.543 ms to 86.545 ms. This replay stops before MIDI delivery and audible sound. |
 
-The published study contains no listener preference evaluation. These experiments cover the frozen model. They do not evaluate the later piano adapters or the audio guitar system.
+The paper evaluates the frozen model only. Listener preferences, later piano adapters and the guitar system fall outside its scope.
 
 <details>
 <summary><strong>Statistics, ablations and measurement definitions</strong></summary>
@@ -36,36 +36,76 @@ The published study contains no listener preference evaluation. These experiment
 
 ## Piano adaptation
 
-The next step was to change what the model learned from a phrase. Low-rank adaptation (LoRA) adds small trainable matrices while leaving the underlying AMT weights fixed.
+Low-rank adaptation (LoRA) trains a small set of additional weights while keeping AMT Small fixed. The [Call-Response Dataset (CRD)](https://github.com/hu-music/Call-Response) provides annotated exchanges drawn from [POP909](https://github.com/music-x-lab/POP909-Dataset). [MAESTRO v3](https://magenta.tensorflow.org/datasets/maestro) provides piano performances. Adjacent excerpts give examples of how a phrase continues. The performers did not label these excerpts as exchanges.
 
-**CRD** supplies annotated calls and responses. **MAESTRO** supplies real piano performances. Adjacent MAESTRO excerpts serve as examples of continuation. The performer did not label them as conversations.
+### From a single melody to accompaniment
 
-| Version | What changed |
-| --- | --- |
-| V7 | Starting from the V6 accompaniment adapter, training used 6,107 response examples, 1,664 comparisons with synthetic copies and 1,120 comparisons with timing perturbations, plus regularization examples. The comparisons were constructed in software. |
-| V8 | The V7 graph and playing parameters stayed the same. The launcher could reuse a cached local checkpoint. |
-| CRD · V9 | A further 2,040 training pairs and 1,280 synthetic comparisons informed the long-phrase adapter. V9 kept the previous short-phrase adapter and updated velocity and pause handling. |
-| 特调版 | The default Live mode adapts both short and long variants further with paired piano exchanges. |
+The first CRD adapter used melody alone. V6 preserved simultaneous notes, individual durations and the overlap between bass and upper voices at 10 ms resolution. Both runs used the same 512 training songs, data splits, role IDs and 256 optimizer steps. The adapters used rank 8 and alpha 16 on the 12 attention QKV projections. Adding accompaniment increased the number of training tokens.
 
-In the last two modes the player rounds the call duration to 10 ms. At four seconds or longer it uses the long adapter. Jazz and Original remain separate options. The four modes share one AMT Small checkpoint.
+On 60 held-out full-score answers, per-token negative log likelihood fell from 2.135 to 1.984. On melody-only references it rose from 2.146 to 2.441. A lower value means that the model assigned more probability to the reference notes. These two sets favor different adapters. [V6 models and evaluation](models/README.md)
+
+### V7 and V8
+
+V7 started with the V6 accompaniment adapter. The last two stages used comparisons generated in software, with additional examples to retain earlier skills. No listener votes entered the loss.
+
+| Training step | Data | Objective |
+| --- | --- | --- |
+| [Learn continuations](models/piano-training/train_piano_response.py) | 6,107 examples | Predict the reference answer given the opening phrase. |
+| [Reduce unchanged echoes](models/piano-training/train_piano_dialogue.py) | 1,664 comparisons | Favor the reference over a copy of the input, allowing repeated bass or inner voices. |
+| [Vary the input timing](models/piano-training/train_piano_timing.py) | 1,120 comparisons | Stagger note onsets and vary key durations in the input to simulate small differences between fingers. Keep the reference answer. |
+
+V8 retained the V7 ONNX graph and performance parameters. The local launcher could find, verify and reuse a cached AMT checkpoint.
+
+### CRD · V9 and the current Live default
+
+A candidate trained for longer calls sometimes dropped accompaniment or the upper voice on short inputs. V9 kept the V8 short-call adapter and used another 2,040 training pairs and 1,280 synthetic comparisons for the long-call path. The deployed long adapter averages corresponding LoRA tensors from three checkpoints on the same training path. V9 also changed velocity and pause handling and kept the V7 pedal model.
+
+The default Live mode (**Custom**) further adapts both variants with paired piano examples. Both this mode and CRD · V9 round call duration to the nearest 10 ms and use the long adapter at **4 seconds or more**. Shorter calls use the short adapter. Jazz and Original remain selectable. All four modes share one AMT Small checkpoint and run locally in the browser.
 
 ### What changed in the tests?
 
-**Timing.** With simulated MIDI in Edge on one computer, median time from the last key release to the first Web Audio playback call was **1,088 ms for V8** and **607 ms for V9**, across 18 runs each. Load varied. These measurements exclude initial model loading, physical MIDI input, the audio interface and the speakers. They do not measure the current default mode.
+**V6 to V7.** With nine development inputs and six seeds per input, the moving upper voice over sustained bass check went from 22/24 to 24/24. On six additional held-out performance excerpts both versions passed the two-voice check only twice. These are structural checks.
 
-**Playing dynamics.** On held-out MAESTRO excerpts, velocity mean absolute error fell from 10.60 to 10.39. On CRD multitrack examples it rose from 7.91 to 8.27. The change did not help every source equally.
+**V8 to V9 timing.** On the same computer in Edge, 18 simulated MIDI trials per version gave a median of **1,088 ms for V8** and **607 ms for V9**. The clock ran from the last key release to the first Web Audio playback call. Load varied. The timing includes endpoint detection and inference but excludes initial loading, physical MIDI input, the audio interface and speakers. The current default mode was outside this comparison.
+
+**Notes and dynamics.** Across 78 matched calls, all 53 short calls retained their pitches, onsets and durations after 10 ms alignment. All 25 long calls changed. On held-out MAESTRO excerpts, velocity mean absolute error fell from 10.60 to 10.39. On CRD multitrack examples it rose from 7.91 to 8.27. Independent listener preferences remain unmeasured.
 
 [Training recipe](models/piano-training/README.md) · [Model files](models/README.md) · [Evaluation notes](results/piano-dialogue/README.md) · [Timing log](results/piano-dialogue/latency.csv) · [Matched calls](results/piano-dialogue/comparison.csv) · [Live source](live-ui/)
 
 ## Guitar audio
 
-The duet engine and transcription test answer different questions. One concerns the next sound a second guitarist might play. The other concerns identifying notes that a guitarist has already played.
+A guitar supplies continuous audio. The system must estimate musical events before it can decide how to respond. Three tasks have separate evaluations here. A duet model predicts what to play next, transcription estimates the notes in a recording, and two renderers play the same estimated score.
 
-**Playing together.** The V3 interaction network learned from 100 GuitarSet pairs and 21 GuitarDuets pairs, about 98 minutes of aligned parts. A unidirectional GRU processes the player's audio and the system's own past output in 40 ms blocks. The interaction network predicts upcoming attacks, density, dynamics, duration and pitch class. Rhythm estimates, phrase modeling and playing constraints help select the next pluck. A block duration alone cannot tell us when a guitarist will hear the result.
+| Stage | Change |
+| --- | --- |
+| [V1](guitar-studio/) | Group near-simultaneous notes in a strum as one gesture. Rearrange sounds from a recording into a reply after the player finishes. |
+| [V2 archive](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v2-final) | Added optional synchronized accompaniment, drum patterns and a local practice library alongside turn-taking. The archive preserves this separate Mac prototype and its test history. |
+| [V3 Previews 1–2](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2) | Play while listening. The second part can carry a melody over chords or move to lower accompaniment under a solo. Preview 2 adjusted the playback mix. |
+| [V3 Preview 3](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.3) | Use demonstrations to guide note density, dynamics and decay. |
+| [V3 Preview 4](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) | Combine two live modes with offline transcription and replay. The second guitar can stop with the player or take over after about two seconds of silence. A long rest can trigger an unintended handoff. |
 
-**Transcription.** In the Preview 4 offline test, one held-out guitarist contributed 30 recordings. A prediction could match one annotated note with the same pitch and an onset within 50 ms. The system matched 2,036 notes, missed 143 and added 125. That gives **93.82% note F1**. The 50 ms window is a scoring tolerance. Quiet notes and dense strums remain difficult.
+### Playing together
 
-**Playing from the same score.** Versions 06 and 07 received identical transcriptions. The mean loudness error in active audio fell from 6.43 to 6.05 dB. It improved on 27 recordings and worsened on three. This comparison used one held-out player. End-to-end latency through a physical guitar interface and headphones remains unmeasured.
+The V3 interaction network has **211,010 parameters**. Training used 100 GuitarSet pairs and 21 GuitarDuets pairs, about 98 minutes of aligned parts. GuitarSet players overdubbed their own parts. GuitarDuets contains human duets with approximate onset labels estimated from audio.
+
+A unidirectional GRU reads the player's audio and the system's previous output in 40 ms blocks. The interaction network predicts onsets, density, dynamics, duration and pitch class 40–120 ms ahead. Rhythm estimates, phrase modeling and fingering constraints help choose the next pluck.
+
+The [duet test](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/reports/test.json) kept each part's own history fixed to recorded audio. The table reports mean onset average precision (AP) across pairs. Higher scores indicate better ranking of likely onsets.
+
+| Test set | Both parts | Own part only | Other part delayed by 1.6 s |
+| --- | ---: | ---: | ---: |
+| GuitarDuets, 8 pairs | 0.543 | 0.506 | 0.452 |
+| GuitarSet, player 05, 30 pairs | 0.428 | 0.442 | 0.406 |
+
+Access to the other part helped on average in GuitarDuets and slightly hurt on GuitarSet. AP excludes the final playing constraints. Some test examples informed later adjustments to waiting thresholds, so a fresh end-to-end evaluation needs new material.
+
+### Transcription and replay
+
+**Offline transcription.** One held-out GuitarSet player contributed 30 solo recordings. A prediction could match one annotated note with the same pitch and an onset within 50 ms. Of 2,179 annotated notes, 2,036 matched and 143 were missed. There were 125 extra detections. This gives **93.82% note F1**. The 50 ms window is a scoring tolerance. Quiet notes and dense strums remain difficult.
+
+**Playing the same score.** Renderers 06 and 07 received identical transcriptions. Mean loudness error in active audio fell from 6.43 to 6.05 dB. It improved on 27 recordings and worsened on three. This comparison excludes the practice mode that also receives dynamics extracted from the target recording. The main test covered one new player and included no listener ratings.
+
+**Timing.** In a paced software replay, the buffer covered 5 late blocks out of 12,773 in low-latency mode. The stable setting added 40 ms of waiting and delivered all 4,598 blocks on time. The 40 ms processing block and the prediction window describe the software. Latency from a physical pluck through an audio interface to the headphones still needs measurement.
 
 [V3 code](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [Architecture and training](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/README.md) · [Duet corpus](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/reports/corpus.json) · [Duet tests](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/reports/test.json) · [Preview 4 results](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/PREVIEW-4.md) · [Instrument and data credits](https://github.com/MickeyWzt/real-time-midi-call-response/blob/guitar-studio-v3-preview.4/guitar-studio-v3/credits-07.txt)
 
@@ -144,16 +184,10 @@ python code/test_evaluation_integrity.py
 python code/test_endpoint_benchmark.py
 ```
 
-To inspect the other analysis commands and run the targeted tests, use the following commands.
+For the call-response association analysis, also run the following.
 
 ```powershell
-python -m compileall code
-python code/run_call100_ablation_latency.py --help
-python code/build_harmonized_call100_evaluation.py --help
-python code/run_endpoint_benchmark.py --help
 python code/analyze_call_response_association.py --help
-python code/test_evaluation_integrity.py
-python code/test_endpoint_benchmark.py
 python code/test_call_response_association.py
 ```
 
@@ -186,4 +220,4 @@ Cite the archived software version for the frozen-AMT study. The [series DOI](ht
 }
 ```
 
-Code and documentation use the [MIT License](LICENSE). Check the [third-party terms](THIRD_PARTY.md) and [piano model notice](docs/live-ui/model/Piano-NOTICE.txt) before reusing weights or recordings.
+Code and documentation use the [MIT License](LICENSE). MAESTRO-based piano adaptations use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Check the [third-party terms](THIRD_PARTY.md) and [piano model notice](docs/live-ui/model/Piano-NOTICE.txt) before reusing weights or recordings.

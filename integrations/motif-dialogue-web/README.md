@@ -1,4 +1,4 @@
-# Motif Dialogue 网页版吉他接入
+# Music Dialogue 网页版吉他接入
 
 键盘演奏者可以直接运行支持双手和弦与旋律的浏览器版本。[双手和弦接句](browser/README.md)
 
@@ -8,7 +8,7 @@
 
 ## 应用到现有网页版
 
-在 Motif Dialogue 网页工程根目录运行。下面假设两个仓库放在相邻目录，可将第一行替换为本机的实际路径。
+在 Music Dialogue 网页工程根目录运行。下面假设两个仓库放在相邻目录，可将第一行替换为本机的实际路径。
 
 ```powershell
 $integration = Resolve-Path '..\real-time-midi-call-response\integrations\motif-dialogue-web'

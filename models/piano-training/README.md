@@ -1,5 +1,7 @@
 # Piano fine-tuning experiments
 
+The [current piano](../../live-ui/README.md) adds a Custom mode that further adapts the short and long variants. The recipe below covers the published training stages through V9. See the [research notes](../../RESEARCH.md) for the scope of each evaluation.
+
 This directory covers the piano work after the V6 accompaniment pilot. For playback, use the [browser instrument](../../integrations/motif-dialogue-web/browser/README.md). The paper's frozen baseline is unchanged.
 
 ## Inputs

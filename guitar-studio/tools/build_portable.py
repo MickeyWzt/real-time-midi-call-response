@@ -21,10 +21,10 @@ BASE = Path(__file__).resolve().parents[1]
 INTERPRETER = BASE/'data/python-3.12.10-embed-amd64.zip'
 EXPECTED = '4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3'
 RUNTIME = BASE/'data/windows-x64-runtime'
-LAUNCHERS = ('启动浮音吉他.cmd','拖入吉他录音.cmd')
+LAUNCHERS = ('启动吉他.cmd','拖入吉他录音.cmd')
 PACKAGES = {'numpy':'2.5.5','scipy':'1.18.1','soundfile':'0.14.0','sounddevice':'0.5.6',
             'cffi':'2.1.1','pycparser':'3.12','typing_extensions':'4.16.0'}
-ROOT = '浮音吉他'
+ROOT = 'Music-Dialogue-Guitar'
 DEFAULT = BASE.parent/'deliverables'/f'{ROOT}-Windows-x64.zip'
 APP = 'guitar-studio'
 FILES = ('studio/*.py','models/*.npz','ui/*.css','ui/*.js','ui/*.html','examples/pedals.wav',
@@ -113,11 +113,11 @@ def bundle(target):
         for launcher in LAUNCHERS:
             raw = (BASE.parent/launcher).read_text(encoding='utf-8')
             raw = raw.replace('.venv\\Scripts\\python.exe','runtime\\python.exe').replace(' -X utf8',' -B -X utf8')
-            raw = raw.replace('请先运行 guitar-studio 里的 setup.cmd 安装独立环境。','请先将整个浮音吉他压缩包解压，再双击启动。')
+            raw = raw.replace('请先运行 guitar-studio 里的 setup.cmd 安装独立环境。','请先将整个吉他程序压缩包解压，再双击启动。')
             if '.venv' in raw or 'setup.cmd' in raw or 'runtime\\python.exe' not in raw:
                 raise ValueError(launcher)
             add(launcher, raw.replace('\n','\r\n').encode('utf-8'))
-        add('先读我.txt',('完整解压到可写文件夹，再双击「启动浮音吉他.cmd」。\r\n'
+        add('先读我.txt',('完整解压到可写文件夹，再双击「启动吉他.cmd」。\r\n'
                          '无需安装 Python、钢琴版或 MIDI 端口。按空格试听。用耳机接琴，先调低音量。\r\n'
                          '把音频拖到「拖入吉他录音.cmd」也可直接生成。保存位置为 guitar-studio\\takes。\r\n'
                          '详见 guitar-studio\\README.md。演奏和示例来源见 guitar-studio\\examples\\SOURCES.md。\r\n').encode('utf-8-sig'))

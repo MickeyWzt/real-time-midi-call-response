@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Music Dialogue · AI improvisation for piano and guitar</title>
+  <meta name="description" content="Trade phrases on a MIDI keyboard or pass the lead to a second guitar. Hear recordings, adjust reply timing and try Music Dialogue in your browser.">
+  <link rel="canonical" href="https://mickeywzt.github.io/real-time-midi-call-response/">
+  <meta property="og:title" content="Music Dialogue · AI improvisation for piano and guitar">
+  <meta property="og:description" content="Trade phrases on piano, share the lead on guitar and try the live piano.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mickeywzt.github.io/real-time-midi-call-response/">
+  <meta property="og:image" content="https://mickeywzt.github.io/real-time-midi-call-response/product/setup.webp">
+  <link rel="stylesheet" href="product/site.css">
+  <script src="product/site.js" defer></script>
+</head>
+<body class="home" id="top">
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="name" href="#top">Music Dialogue</a>
+      <div class="links">
+        <a class="tablet-link" href="#demos">Demos</a>
+        <a href="#playground">Piano</a>
+        <a href="#guitar">Guitar</a>
+        <a class="desktop-link" href="#system">How it works</a>
+        <a class="desktop-link" href="#research">Research</a>
+        <a class="compact-link" href="#live">Play live</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap"><article class="instrument dialogue">
+    <section id="motivation" class="opening" aria-label="Music Dialogue overview">
+      <div>
+        <div class="eyebrow"><b>Live improvisation</b> <span>/</span> <b>Piano &amp; guitar</b></div>
+        <h1>Music<br>Dialogue<span>.</span></h1>
+        <p class="subhead">Trade phrases with AI.</p>
+        <p>Play a few notes on a keyboard and let go. Music Dialogue picks up your rhythm and melody, then plays a phrase of its own. What would you play back?</p>
+        <p>On guitar, strum a chord and hear a second guitar join in. Pause to pass the lead, then come back in whenever you like.</p>
+        <div class="shortcuts"><a class="jump" href="#demos">Watch demos</a><a class="text-link" href="#guitar">Hear guitar</a><a class="text-link" href="#try-timing">Try the timing</a></div>
+      </div>
+      <a class="print setup" href="product/setup.webp" aria-haspopup="dialog"><img src="product/setup.webp" alt="The Music Dialogue setup with a MIDI keyboard, laptop, display and speaker" width="1671" height="941" fetchpriority="high"></a>
+    </section>
+
+    <section class="part performances" id="demos" aria-labelledby="demos-title">
+      <div class="spread-copy">
+        <h2 id="demos-title">At the keyboard</h2>
+        <div class="words">
+          <p>Listen for the end of the player’s phrase, then for the AI’s reply. Does the player borrow a rhythm from that reply on the next turn? These three performances use a MIDI keyboard with sounds and effects from Logic Pro.</p>
+        </div>
+      </div>
+      <div class="videos">
+        <div class="demo">
+          <h3>Piano <span>1:37</span></h3>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1920" height="1080"
+              aria-label="Piano performance with reconstructed code" aria-describedby="overlay-note"
+              src="product/piano.mp4" poster="product/piano.jpg"></video>
+          </div>
+          <a aria-label="Watch Piano on YouTube" class="text-link yt" target="_blank" rel="noopener noreferrer" href="https://youtu.be/P7T7Sh9p-Q0">Watch on YouTube ↗</a>
+        </div>
+        <div class="demo">
+          <h3>Electronic <span>1:36</span></h3>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1920" height="1080"
+              aria-label="Electronic performance with reconstructed code" aria-describedby="overlay-note"
+              src="product/electronic.mp4" poster="product/electronic.jpg"></video>
+          </div>
+          <a aria-label="Watch Electronic on YouTube" class="text-link yt" target="_blank" rel="noopener noreferrer" href="https://youtu.be/wkAhyt5hyMg">Watch on YouTube ↗</a>
+        </div>
+        <div class="demo">
+          <h3>Ethereal <span>2:36</span></h3>
+          <div class="screen">
+            <video controls playsinline preload="none" width="1920" height="1080"
+              aria-label="Ethereal performance with reconstructed code" aria-describedby="overlay-note"
+              src="product/ethereal.mp4" poster="product/ethereal.jpg"></video>
+          </div>
+          <a aria-label="Watch Ethereal on YouTube" class="text-link yt" target="_blank" rel="noopener noreferrer" href="https://youtu.be/h6QqAbSacx8">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div class="video-tools">
+        <span class="overlay-note" id="overlay-note">The code shown alongside each performance was reconstructed for the video. <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://youtu.be/iJXob3uRG1c">Watch the code demo ↗</a></span>
+        <a href="#local-demo" class="text-link" id="show-recording" aria-controls="local-demo" aria-expanded="false">Watch another piano take (1:32)</a>
+      </div>
+      <video controls playsinline hidden preload="none" id="local-demo" aria-label="Alternate piano performance, 1 minute 32 seconds" src="product/original.mp4"></video>
+      <div id="keyboard" aria-hidden="true"></div>
+      <div class="audioStrip" id="keyboard-recording">
+        <h3>Full keyboard recording <span>2:51</span></h3>
+        <audio controls preload="none" id="full" aria-label="Full keyboard recording" src="product/session.mp3"></audio>
+      </div>
+    </section>
+
+    <section id="guitar" class="part guitarSection" aria-labelledby="g-title">
+      <div class="spread-copy">
+        <h2 id="g-title">Two guitars, one player</h2>
+        <div class="words"><p>Start with chords, then switch to a single-note melody. The second guitar can move into a lower register to accompany you. In Follow mode, it stops when you do. In Relay mode, a pause of about two seconds hands it the lead.</p>
+        <p>These three clips come from software replays in Guitar V3. The system generated a second guitar part in response to recorded performances.</p></div>
+      </div>
+      <div class="guitarRows"><article class="track" id="row-duet">
+<div class="trackLabel"><span aria-hidden="true">01</span><h3>Playing together</h3><small>10.8 s</small></div>
+<p>Listen for the higher melody as it comes in over the rhythm guitar.</p>
+<audio id="duet" controls preload="metadata" aria-label="Playing together" src="product/duet.mp3"></audio>
+<div class="waveControl" id="bar-duet" hidden>
+<button type="button" aria-label="Play Playing together" id="btn-duet"><span aria-hidden="true"></span></button>
+<div class="waveView" id="view-duet">
+<svg viewBox="0 0 432 42" preserveAspectRatio="none" aria-hidden="true"><defs><path id="path-duet" d="M2 15.5v11M6 13.0v16M10 12.0v18M14 14.0v14M18 15.5v11M22 16.0v10M26 16.0v10M30 13.0v16M34 14.5v13M38 11.5v19M42 6.5v29M46 9.5v23M50 5.0v32M54 7.0v28M58 7.0v28M62 11.5v19M66 7.5v27M70 6.5v29M74 7.5v27M78 9.0v24M82 9.5v23M86 9.5v23M90 3.5v35M94 6.5v29M98 8.5v25M102 11.0v20M106 13.0v16M110 10.5v21M114 12.5v17M118 14.0v14M122 13.0v16M126 13.0v16M130 2.5v37M134 5.0v32M138 7.5v27M142 9.5v23M146 10.5v21M150 8.0v26M154 4.5v33M158 8.5v25M162 9.0v24M166 8.0v26M170 10.0v22M174 8.5v25M178 11.0v20M182 10.5v21M186 11.5v19M190 12.0v18M194 11.5v19M198 13.5v15M202 15.0v12M206 11.5v19M210 12.5v17M214 9.5v23M218 12.0v18M222 13.5v15M226 14.5v13M230 15.5v11M234 17.0v8M238 11.0v20M242 13.0v16M246 12.5v17M250 13.0v16M254 13.0v16M258 7.0v28M262 11.5v19M266 7.5v27M270 7.5v27M274 11.5v19M278 8.5v25M282 8.5v25M286 9.5v23M290 7.5v27M294 10.5v21M298 7.5v27M302 9.5v23M306 9.5v23M310 5.5v31M314 6.0v30M318 2.5v37M322 4.0v34M326 8.0v26M330 17.0v8M334 18.5v5M338 2.0v38M342 5.5v31M346 6.5v29M350 2.0v38M354 10.0v22M358 12.0v18M362 12.0v18M366 10.0v22M370 8.0v26M374 13.5v15M378 16.0v10M382 7.5v27M386 11.0v20M390 9.5v23M394 13.0v16M398 16.5v9M402 14.0v14M406 15.0v12M410 8.0v26M414 9.0v24M418 10.5v21M422 10.5v21M426 14.5v13M430 16.0v10"/><clipPath id="clip-duet"><rect id="done-duet" x="0" y="0" width="0" height="42"/></clipPath></defs><use href="#path-duet" stroke="#87908f"/><use href="#path-duet" stroke="#da3b25" clip-path="url(#clip-duet)"/></svg>
+<input type="range" id="range-duet" min="0" max="10.8" value="0" step="0.01" aria-label="Playback position for Playing together">
+</div>
+<output id="pos-duet" for="range-duet">0:00</output></div>
+</article>
+<article class="track" id="row-solo">
+<div class="trackLabel"><span aria-hidden="true">02</span><h3>AI takes the lead</h3><small>11 s</small></div>
+<p>The player stops. Listen to how the AI balances the melody against the bass notes.</p>
+<audio id="solo" controls preload="metadata" aria-label="AI takes the lead" src="product/solo.mp3"></audio>
+<div class="waveControl" id="bar-solo" hidden>
+<button type="button" aria-label="Play AI takes the lead" id="btn-solo"><span aria-hidden="true"></span></button>
+<div class="waveView" id="view-solo">
+<svg viewBox="0 0 432 42" preserveAspectRatio="none" aria-hidden="true"><defs><path id="path-solo" d="M2 9.5v23M6 11.0v20M10 12.0v18M14 13.0v16M18 16.0v10M22 8.0v26M26 11.5v19M30 14.0v14M34 12.0v18M38 12.5v17M42 13.5v15M46 16.0v10M50 7.5v27M54 13.0v16M58 14.0v14M62 18.0v6M66 19.0v4M70 8.0v26M74 10.0v22M78 12.5v17M82 14.0v14M86 8.5v25M90 9.0v24M94 12.0v18M98 14.5v13M102 12.5v17M106 12.0v18M110 12.5v17M114 14.5v13M118 15.5v11M122 9.5v23M126 12.5v17M130 15.5v11M134 16.0v10M138 14.0v14M142 9.0v24M146 11.5v19M150 12.0v18M154 12.5v17M158 13.5v15M162 14.5v13M166 14.5v13M170 15.5v11M174 7.0v28M178 11.0v20M182 12.0v18M186 13.5v15M190 10.5v21M194 11.5v19M198 14.5v13M202 4.5v33M206 7.0v28M210 9.0v24M214 11.5v19M218 14.0v14M222 7.5v27M226 9.0v24M230 11.0v20M234 13.0v16M238 15.0v12M242 5.0v32M246 12.0v18M250 9.5v23M254 11.5v19M258 13.5v15M262 16.0v10M266 17.0v8M270 17.5v7M274 18.5v5M278 19.5v3M282 19.5v3M286 19.5v3M290 19.5v3M294 19.5v3M298 19.5v3M302 7.5v27M306 8.5v25M310 10.0v22M314 13.0v16M318 2.0v38M322 5.5v31M326 7.5v27M330 10.5v21M334 9.5v23M338 9.5v23M342 13.5v15M346 8.5v25M350 10.0v22M354 14.5v13M358 17.0v8M362 18.5v5M366 19.0v4M370 19.5v3M374 19.5v3M378 7.5v27M382 9.5v23M386 10.5v21M390 13.5v15M394 3.5v35M398 4.5v33M402 8.0v26M406 11.5v19M410 13.5v15M414 3.0v36M418 6.0v30M422 11.5v19M426 11.0v20M430 16.5v9"/><clipPath id="clip-solo"><rect id="done-solo" x="0" y="0" width="0" height="42"/></clipPath></defs><use href="#path-solo" stroke="#87908f"/><use href="#path-solo" stroke="#da3b25" clip-path="url(#clip-solo)"/></svg>
+<input type="range" id="range-solo" min="0" max="11" value="0" step="0.01" aria-label="Playback position for AI takes the lead">
+</div>
+<output id="pos-solo" for="range-solo">0:00</output></div>
+</article>
+<article class="track" id="row-rejoin">
+<div class="trackLabel"><span aria-hidden="true">03</span><h3>The player returns</h3><small>12 s</small></div>
+<p>The player comes back in around six seconds. Listen to how the AI finishes its phrase.</p>
+<audio id="rejoin" controls preload="metadata" aria-label="The player returns" src="product/rejoin.mp3"></audio>
+<div class="waveControl" id="bar-rejoin" hidden>
+<button type="button" aria-label="Play The player returns" id="btn-rejoin"><span aria-hidden="true"></span></button>
+<div class="waveView" id="view-rejoin">
+<svg viewBox="0 0 432 42" preserveAspectRatio="none" aria-hidden="true"><defs><path id="path-rejoin" d="M2 13.5v15M6 14.5v13M10 15.5v11M14 15.5v11M18 16.5v9M22 16.5v9M26 17.0v8M30 18.0v6M34 18.5v5M38 19.0v4M42 15.0v12M46 7.5v27M50 11.5v19M54 14.0v14M58 15.0v12M62 12.0v18M66 13.5v15M70 14.5v13M74 16.0v10M78 6.0v30M82 6.5v29M86 9.5v23M90 12.5v17M94 14.0v14M98 7.5v27M102 11.0v20M106 16.0v10M110 17.5v7M114 8.0v26M118 8.5v25M122 13.0v16M126 14.5v13M130 15.5v11M134 18.0v6M138 7.5v27M142 9.0v24M146 12.0v18M150 12.0v18M154 14.0v14M158 15.0v12M162 10.5v21M166 12.0v18M170 14.0v14M174 17.0v8M178 11.0v20M182 13.0v16M186 11.5v19M190 12.5v17M194 14.5v13M198 15.0v12M202 16.0v10M206 16.5v9M210 10.5v21M214 11.5v19M218 8.5v25M222 12.0v18M226 14.5v13M230 14.5v13M234 15.0v12M238 16.0v10M242 17.0v8M246 16.5v9M250 15.0v12M254 15.0v12M258 16.0v10M262 17.0v8M266 17.0v8M270 13.5v15M274 18.5v5M278 18.5v5M282 18.5v5M286 12.0v18M290 11.5v19M294 14.5v13M298 15.5v11M302 17.5v7M306 14.0v14M310 14.5v13M314 16.5v9M318 17.0v8M322 17.5v7M326 18.5v5M330 19.0v4M334 19.5v3M338 19.5v3M342 19.5v3M346 19.5v3M350 18.5v5M354 19.5v3M358 16.5v9M362 10.5v21M366 12.5v17M370 2.0v38M374 6.5v29M378 8.0v26M382 7.0v28M386 8.5v25M390 16.5v9M394 11.0v20M398 13.0v16M402 14.0v14M406 13.5v15M410 14.5v13M414 15.0v12M418 16.0v10M422 16.5v9M426 17.0v8M430 19.0v4"/><clipPath id="clip-rejoin"><rect id="done-rejoin" x="0" y="0" width="0" height="42"/></clipPath></defs><use href="#path-rejoin" stroke="#87908f"/><use href="#path-rejoin" stroke="#da3b25" clip-path="url(#clip-rejoin)"/></svg>
+<span class="marker" title="The guitarist returns around six seconds"></span><input type="range" id="range-rejoin" min="0" max="12" value="0" step="0.01" aria-label="Playback position for The player returns">
+</div>
+<output id="pos-rejoin" for="range-rejoin">0:00</output></div>
+</article>
+</div>
+      <div class="compare spread-copy">
+        <div><span class="eyebrow">Transcription and playback</span><h3>One solo, four takes</h3>
+          <p>Start with the guitarist’s recording. Renderers 06 and 07 then play the same transcription. For the last take, 07 also uses the dynamics and pitch changes of individual notes from the original recording.</p>
+        </div>
+        <div class="listenCompare">
+          <div class="chapterLabel"><strong>Compare takes</strong><span>29 s</span></div>
+          <audio id="compare" aria-label="Guitar recording and three renderings" controls preload="metadata" src="product/compare.mp3"></audio>
+          <div id="jumps" class="jumps" role="group" aria-label="Play from a selected take" hidden>
+            <button type="button" data-at="0">Original</button><button type="button" data-at="7.38">06</button><button type="button" data-at="14.76">07</button><button type="button" data-at="22.14">07 guided</button>
+          </div>
+          <p id="compareHelp" role="status">Compare the accents and note endings in the middle two takes.</p>
+        </div>
+      </div>
+      <details class="credits"><summary>Recording sources and licenses</summary>
+        <p>The three guitar clips are from examples 7–9, renderer 07, in V3 Preview 4. They use GuitarDuets (Real / test / demo3 / guitar2, 21–44 seconds) and GuitarSet. The software read recorded inputs directly, bypassing a physical audio interface. These excerpts are encoded as 192 kbps MP3s. The comparison uses 2.10–8.90 seconds of GuitarSet’s 05_SS3-98-C. Identical left and right channels were combined before MP3 conversion.</p>
+        <p class="creditList">GuitarDuets — Marios Glytsos, Christos Garoufis, Athanasia Zlatintsi, Petros Maragos.
+<a href="https://doi.org/10.5281/zenodo.12802440">10.5281/zenodo.12802440</a>
+GuitarSet — Qingyang Xi, Rachel M. Bittner, Johan Pauwels, Xuzhou Ye, Juan P. Bello.
+<a href="https://doi.org/10.5281/zenodo.3371780">10.5281/zenodo.3371780</a>
+AG-PT-set — Domenico Stefani, Luca Turchet, Creative, Intelligent, and Multisensory Interactions Laboratory.
+<a href="https://doi.org/10.5281/zenodo.10159492">10.5281/zenodo.10159492</a>
+EG-IPT — Marco Fiorini, Nicolas Brochec, Joakim Borg, Riccardo Pasini.
+<a href="https://doi.org/10.5281/zenodo.15205644">10.5281/zenodo.15205644</a>
+The four datasets above are licensed under CC BY 4.0. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a>
+The material was trimmed, tuned, normalized, shaped with envelopes or modeled from performance contours, then mixed with nylon guitar. The authors do not endorse this project.
+Meta Nylon Guitar — Meta Creative Audio. CC0 1.0 <a href="https://github.com/facebookincubator/Meta-open-sound">Source on GitHub</a>
+Fingerstyle samples were adapted for relative pitch, attack brightness, dynamics and short reverb.
+Shinyguitar — D. Smolken / Karoryfer Samples. CC0 1.0 <a href="https://github.com/sfzinstruments/karoryfer.shinyguitar">Source on GitHub</a>
+The mix includes 80 filtered and tuned release samples from the acoustic channel. Sustain and release envelopes were learned from relative levels in GuitarSet microphone recordings.
+Strumming direction training used only the timing and direction annotations from Klangio GST-MM-2025. No recordings from that collection are included.
+Sebastian Murgul, Johannes Schimper, Michael Heizmann. Apache 2.0.
+<a href="https://github.com/Klangio/guitar-strumming-transcription/tree/929e403f3256b055c1eea27064ae39f36905359e">Source on GitHub</a></p>
+      </details>
+      <div class="guitarLinks">
+        <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4">Windows x64 · V3 Preview 4 ↗</a>
+        <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2">macOS · V3 Preview 2 ↗</a>
+      </div>
+      <details class="model-help"><summary>How do I connect my guitar?</summary><p>Plug your guitar into an audio interface and use wired headphones. On Windows, extract the unsigned Preview 4 package. Press <b>4</b> to run the self-test and <b>8</b> to select your interface. Choose <b>5</b> for Follow or <b>6</b> for Relay, then press <b>1</b> to open the device. Long rests can trigger a handoff. From the main menu, press <b>1</b> to transcribe and replay a solo from a WAV or FLAC file. Preview 2 for Apple silicon and Intel Macs offers an earlier version of live accompaniment.</p></details>
+    </section>
+
+    <section id="playground" class="part" aria-labelledby="playground-title">
+      <div class="spread-copy">
+        <h2 id="playground-title">The piano exchange</h2>
+        <div class="words"><p>In these two recorded exchanges from the Piano demo, the pianist’s notes appear in <span class="blue-note">blue</span> and the AI’s replies in <span class="red-note">red</span>. You can also <a class="text-link" href="#try-timing">move the reply earlier or later</a> to hear how the timing feels.</p></div>
+      </div>
+      <figure class="exchange">
+        <video id="exchange" width="1600" height="680" autoplay muted loop playsinline controls preload="metadata" poster="product/piano-still.png" aria-label="Two recorded piano exchanges. Blue notes show the pianist. Red notes show the AI." aria-describedby="exchange-caption">
+          <source src="product/piano-exchange.mp4" type="video/mp4">
+
+          <a href="product/piano-exchange.mp4">Watch the piano animation</a>
+        </video>
+        <figcaption id="exchange-caption">
+          <span class="exchange-controls" hidden>
+            <button type="button" id="motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="start" d="M5 2l12 8-12 8z"/></svg><span>Play</span></button>
+            <button type="button" id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/><path class="audible" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Unmute</span></button>
+          </span>
+          <span>Note positions are approximate, reconstructed from the recording.</span>
+        </figcaption>
+      </figure>
+      <details class="timing-study" id="try-timing" open>
+        <summary>Hear how timing changes the exchange</summary>
+        <p>Play one of three excerpts from the Piano demo. Move the recorded reply earlier to hear the parts overlap, or later to leave a longer pause. Note positions and gaps are approximate.</p>
+      <div class="deck" hidden>
+        <div class="transport">
+          <button class="listen" type="button" id="listen"><span aria-hidden="true"></span><b>Play</b></button>
+          <button id="loop" type="button" aria-label="Repeat exchange" aria-pressed="false" title="Repeat exchange">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V9a4 4 0 0 1 4-4h12l-3-3m3 3-3 3m5 4v3a4 4 0 0 1-4 4H5l3 3m-3-3 3-3"/></svg>
+          </button>
+          <div class="take-pick" role="group" aria-label="Recorded exchanges">
+            <button type="button" aria-pressed="true">Phrase 1</button>
+            <button type="button" aria-pressed="false">Phrase 2</button>
+            <button type="button" aria-pressed="false">Phrase 3</button>
+          </div>
+          <div class="legend"><span>Pianist</span><span>AI reply</span></div>
+        </div>
+        <div class="chart-area">
+          <div class="roll" aria-hidden="true"><div id="roll-notes"></div><div class="cursor"></div></div>
+          <div id="ruler" aria-hidden="true"></div>
+          <input id="seek" type="range" min="0" value="0" step="0.01" aria-label="Playback position in seconds">
+        </div>
+        <div class="timing">
+          <div><label for="timing">Reply timing</label> <output id="difference" for="timing">Original</output></div>
+          <div class="slide"><span>Earlier</span><input type="range" id="timing" min="-1250" max="1250" step="25" value="0"><span>Later</span></div>
+          <button id="reset" type="button">Reset timing</button>
+        </div>
+        <div class="below-keys"><span>Recorded piano</span><span id="spacing"></span></div>
+        <p id="error" role="status" hidden></p>
+      </div>
+      <noscript><p><a href="#keyboard-recording" class="text-link">Play the original recording</a>. Enable JavaScript to adjust the timing.</p></noscript>
+      </details>
+      <div id="play" aria-hidden="true"></div>
+      <div class="download" id="live">
+        <a class="jump" target="_blank" rel="noopener noreferrer" href="https://mickeywzt.github.io/real-time-midi-call-response/live-ui/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>Open live piano
+        </a>
+        <p>Open settings in the upper right. Under <b>AMT Small</b>, choose <b>Download 512 MB</b> or use <b>Open file</b> to select your own <b>pytorch_model.bin</b>. Once the model shows <b>Ready</b>, press <b>Demo</b> for a four-bar phrase and a freshly generated reply.</p>
+      </div>
+      <details class="model-help" id="reply-help" open><summary>Can you hear the keyboard but no reply?</summary><p><b>Piano only</b> means the model hasn’t loaded yet. Check that <b>AMT Small</b> is ready, then start a session. When you see <b>Listening</b>, play a short phrase on your MIDI keyboard or computer keyboard. Release every key and pause. The red notes show the AI’s reply.</p></details>
+    </section>
+
+    <section class="part system" id="system" aria-labelledby="system-title">
+      <div class="system-copy">
+        <div class="words">
+          <h2 id="system-title">When should the AI come in?</h2>
+          <p>A pause could be a rest in the middle of a phrase or an invitation to play. Even the same player may leave longer gaps between notes in a slow melody.</p>
+          <p>After an early LSTM prototype, the first study used AMT Small, a pretrained Anticipatory Music Transformer with about 128 million parameters. The model weights stayed fixed. A separate program adjusted the waiting time to match the player’s pace.</p>
+          <p>When the player paused, the model began preparing a reply. If the player continued, the system discarded it. The diagram below shows the MIDI path in that first study.</p>
+        </div>
+        <figure>
+          <a class="print" aria-haspopup="dialog" href="product/interface.webp">
+            <img src="product/interface.webp" loading="lazy" fetchpriority="low" width="2880" height="1624" alt="Music Dialogue control interface showing MIDI input, two performance lanes and a virtual keyboard">
+          </a>
+          <figcaption>The original piano interface <a class="text-link bigImage" href="#system">Full size</a></figcaption>
+        </figure>
+      </div>
+      <ol class="signal-flow" aria-label="Signal path from keyboard to speakers">
+        <li>
+          <svg viewBox="0 0 54 36"><rect x="2" y="4" width="50" height="28" rx="2"/><path d="M12 4v28m10-28v28M32 4v28M42 4v28"/><path stroke-width="5" d="M12 5v15m10-15v15M42 5v15"/></svg>
+          <strong>MIDI input</strong><span>Logic Pro routes the notes from a MIDI keyboard to Music Dialogue.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 54 36"><path d="M3 18h5l3-10 5 21 5-25 5 28 5-20 3 6h5M45 2v32" stroke-linejoin="round"/><path d="M37 6h15" stroke-dasharray="2 3"/></svg>
+          <strong>Phrase detection</strong><span>The system adjusts how long it waits for another note based on the player’s tempo.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 54 36"><path d="M2 28h9m-2-9h12m-6-9h8m4-4h14m-11 9h8m1 9h13" stroke-width="4.5"/></svg>
+          <strong>Early generation</strong><span>AMT Small starts a reply during a pause. If the player continues, the system discards that reply.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 54 36"><circle cx="27" cy="18" r="15"/><path d="M27 7v11l7 4M5 12H1m4 6H0m5 6H1"/></svg>
+          <strong>Musical constraints</strong><span>The system limits the pitch range and length of the reply so it fits the exchange.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 54 36"><rect x="3" y="3" width="19" height="30" rx="2"/><circle cx="12.5" cy="23" r="5"/><circle cx="12.5" cy="10" r="2"/><rect x="32" y="3" width="19" height="30" rx="2"/><circle cx="41.5" cy="23" r="5"/><circle cx="41.5" cy="10" r="2"/></svg>
+          <strong>Playback in sync</strong><span>The reply returns to Logic Pro as timed MIDI notes. Virtual instruments and effects give them their sound.</span>
+        </li>
+      </ol>
+      <div class="role-note words">
+        <h3>One phrase, four replies</h3>
+        <div>
+          <p>Later versions used LoRA to learn from pairs of musical phrases. The live piano has four modes that share the same AMT Small model. Try Custom (the default), CRD · V9, Jazz and Original.</p>
+          <p>Play a phrase, then change modes in the upper left. The piano keeps the phrase and random seed so you can hear how each mode answers the same input. Choose <b>Loop reply</b> to hear one answer again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part research" id="research" aria-labelledby="research-title">
+      <div class="spread-copy">
+        <h2 id="research-title">The first piano study</h2>
+        <div class="words"><p>The first study tested phrase endings, preparation time and musical structure on the same 100 MIDI phrases. These results apply to the original system with frozen weights. The four current modes have since evolved.</p></div>
+      </div>
+      <div class="study-grid">
+        <div class="words">
+          <h3>When is a phrase over?</h3>
+          <p>We replayed 100 MIDI phrases. With a fixed wait of 800 ms, the system called 50 endings too early. When the wait adapted to the player’s pace, that number fell to 34. Of the remaining 66 decisions, 60 fell within the target window and six came late.</p>
+          <p class="note">We counted a decision as on time if it fell between 0.1 seconds before the final key release and 2 seconds after it.</p>
+        </div>
+        <div class="results" hidden>
+          <div class="chart-header"><h3>100 MIDI phrases</h3>
+            <div class="comparison" role="group" aria-label="Phrase detection method">
+              <button aria-pressed="false" type="button" data-method="fixed_800ms">Fixed 800 ms</button>
+              <button aria-pressed="true" type="button" data-method="adaptive_full">Adaptive</button>
+            </div>
+          </div>
+          <div class="counts" aria-live="polite"></div>
+          <div id="points" role="group" aria-label="One square per phrase. Use arrow keys to explore."></div>
+          <div id="point-value" aria-live="polite"></div>
+          <p>Switch between methods and select a square to inspect the same phrase.</p>
+          <a class="text-link" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf#page=20" target="_blank" rel="noopener">Table 12</a>
+        </div>
+      </div>
+      <div class="study-grid">
+        <div class="words">
+          <h3>How soon could a reply be ready?</h3>
+          <p>We simulated two ways to time a reply, using 9,000 timing records from the same 100 phrases for each condition. Starting generation 150 ms before confirming the phrase ending reduced the share of first events that missed the 80 ms target from 20.7% to 5.2%.</p>
+          <p class="note">We counted a miss if the first event wasn’t ready within 80 ms of confirmation. The simulation excluded MIDI transmission and audio playback.</p>
+        </div>
+        <figure class="latency">
+          <h3>Simulated replies missing the 80 ms target</h3>
+          <div class="bar-row"><span>Start at confirmation</span><strong>20.7%</strong><div aria-hidden="true"><i style="width:82.8%"></i></div></div>
+          <div class="bar-row"><span>Start 150 ms early</span><strong>5.2%</strong><div aria-hidden="true"><i style="width:20.8%"></i></div></div>
+          <div class="scale" aria-hidden="true"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div>
+          <figcaption>Simulated first-event readiness <a class="text-link" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf#page=22" target="_blank" rel="noopener">Table 14</a></figcaption>
+        </figure>
+      </div>
+      <div class="study-grid">
+        <div class="words">
+          <h3>Did the replies follow our musical rules?</h3>
+          <p>We checked features such as where notes fell against the beat and how phrases ended. Adding our controls raised the model’s average score from 0.561 to 0.733. A simple set of rules for varying a short motif scored slightly higher at 0.753.</p>
+          <p class="note">We ran each method 9,000 times across the 100 phrases. This score measures how closely a reply follows the rules we chose. It leaves open which reply a musician would prefer.</p>
+        </div>
+        <figure class="latency structure-results">
+          <h3>Mean structural score</h3>
+          <div class="bar-row"><span>AMT alone</span><strong>0.561</strong><div aria-hidden="true"><i style="width:56.1%"></i></div></div>
+          <div class="bar-row"><span>AMT with our controls</span><strong>0.733</strong><div aria-hidden="true"><i style="width:73.3%"></i></div></div>
+          <div class="bar-row"><span>Rule-based variation</span><strong>0.753</strong><div aria-hidden="true"><i style="width:75.3%"></i></div></div>
+          <div class="scale" aria-hidden="true"><span>0</span><span>0.2</span><span>0.4</span><span>0.6</span><span>0.8</span><span>1</span></div>
+          <figcaption>Structural compliance, 0 to 1 <a class="text-link" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf#page=15" target="_blank" rel="noopener">Table 5</a></figcaption>
+        </figure>
+      </div>
+      <div class="role-note words">
+        <h3>How much space feels right?</h3>
+        <div>
+          <p>A reply can follow every rule and still come in too soon. The first paper <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf#page=24">excluded the early listening data</a>.</p>
+          <p>Try <a class="text-link" href="#try-timing">moving the recorded reply</a> to hear how an overlap or a longer pause changes the rhythm.</p>
+        </div>
+      </div>
+      <div class="shortcuts">
+        <a class="jump" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/paper/Real_Time_MIDI_Call_and_Response_Generation_Using_Autoregressive_Transformers.pdf">Read the paper ↗</a>
+        <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response/blob/main/RESEARCH.md">Later experiments</a>
+        <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response">Source code</a>
+      </div>
+    </section>
+
+    <section class="part future" id="future" aria-labelledby="future-title">
+      <div class="future-copy">
+        <figure>
+          <a class="print" aria-haspopup="dialog" href="product/pedal-concept.webp">
+            <img src="product/pedal-concept.webp" width="1536" height="1024" loading="lazy" fetchpriority="low" alt="Concept for a Music Dialogue guitar pedal with volume, density and mode knobs and two footswitches">
+          </a>
+          <figcaption>Proposed guitar pedal · AI-generated concept render</figcaption>
+        </figure>
+        <div class="words">
+          <h2 id="future-title">A pedal for live playing</h2>
+          <p>Both hands are busy when you play guitar. If you want to hand off the lead on the next downbeat, a footswitch lets you keep playing right up to it.</p>
+          <p>The proposed pedal uses two footswitches for accompaniment and solo handoffs, with knobs for volume, note density and mode. The desktop software is available now. The hardware is still a concept.</p>
+        </div>
+      </div>
+      <figure class="hardware">
+        <h3>Proposed pedal signal path</h3>
+        <div class="pathway">
+          <div><strong>Electric guitar</strong><span>Audio input</span></div>
+          <div><strong>Audio interface</strong><span>Analog to digital</span></div>
+          <div class="split">
+            <div><strong>Notes</strong><span>Pitch and rhythm</span></div>
+            <div><strong>Expression</strong><span>Dynamics, bends and vibrato</span></div>
+          </div>
+          <div><strong>Onboard processing</strong><span>Guitar models and playback controls</span></div>
+          <div><strong>Output</strong><span>Audio to an amp or MIDI to another instrument</span></div>
+        </div>
+      </figure>
+    </section>
+  </article></main>
+  <dialog class="photo-view" aria-label="Enlarged image" aria-describedby="photo-description">
+    <button type="button" aria-label="Close image" autofocus>×</button>
+    <img alt=""><p id="photo-description"></p>
+  </dialog>
+  <footer class="wrap"><div class="foot">
+    <small>Music Dialogue<br>By Wang Zitong and Hu Sitong</small>
+    <div class="links">
+      <a href="#live">Piano setup</a><a href="#guitar">Guitar demos</a>
+      <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/MickeyWzt/real-time-midi-call-response">GitHub ↗</a><a href="#top">Back to top ↑</a>
+    </div>
+  </div></footer>
+</body>
+</html>

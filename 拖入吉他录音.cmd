@@ -2,7 +2,7 @@
 setlocal
 chcp 65001 >nul
 if "%~1"=="" (
-  call "%~dp0启动浮音吉他.cmd"
+  call "%~dp0启动吉他.cmd"
   exit /b
 )
 cd /d "%~dp0guitar-studio"

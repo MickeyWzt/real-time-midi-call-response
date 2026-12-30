@@ -1,19 +1,21 @@
-# 浮音吉他工作室
+# Music Dialogue · 吉他工作室
+
+这里保存的是 **V1 录音问答**。实时合奏、接力独奏与离线扒谱的开发过程见[吉他技术文档](../RESEARCH.zh-CN.md#吉他系统)。[V3 源码与报告](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [网页试听](https://mickeywzt.github.io/real-time-midi-call-response/#guitar)
 
 [下载 Windows x64 独立包](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v1/guitar-studio-windows-x64.zip) · [发行说明与校验值](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v1) · [从源码启动](#源码版) · [训练与复测](training/README.md)
 
-Guitar Studio v1 is a local audio-in, audio-out guitar instrument. On Windows x64, extract the complete ZIP and open **启动浮音吉他.cmd**. Choose an example, press Space to listen, or drop in a solo recording. No MIDI routing or piano model is required.
+Guitar Studio v1 is a local audio-in, audio-out guitar instrument. On Windows x64, extract the complete ZIP and run the `.cmd` launcher whose name starts with `启动`. Choose an example, press Space to listen, or drop in a solo recording. No MIDI routing or piano model is required.
 
 先听[连续扫弦](https://github.com/MickeyWzt/real-time-midi-call-response/releases/download/guitar-studio-v1/groove.wav)，7.60 秒处开始回应。原句 G → C → D，共 33 扫。回应重新安排成 D → C → G，共 29 扫。大部分相邻动作沿用录音里原有的扫弦节奏和余音。
 
 ## 从这里开始
 
-1. 双击上一级的 **启动浮音吉他.cmd**。独立压缩包请先完整解压到自己有写入权限的短路径。保留启动窗口，工作室会在浏览器中打开本机页面。没有自动打开时，可以复制窗口里的 127.0.0.1 地址。
+1. 使用源码时，双击仓库根目录的 **启动吉他.cmd**。使用已发布的独立包时，先完整解压到自己有写入权限的短路径，再双击包内以 `启动` 开头的 `.cmd` 文件。保留启动窗口，工作室会在浏览器中打开本机页面。没有自动打开时，可以复制窗口里的 127.0.0.1 地址。
 2. 按空格试听。也可以把一段吉他独奏拖进页面，选「呼应」「留白」或「展开」。点击波形跳转，切换「原句」「回应」看六弦图，点击「换一句」生成另一种接法。
 3. 点击「保存这一轮」后，工作室在 guitar-studio/takes 下为这轮创建独立目录。input.wav、reply.wav 和 dialogue.wav 分别是输入、回应和连听版，performance.json 记录了分组、弦号、音高变化、使用过的声音片段和耗时。网页只保留最近一轮可供保存。
 4. 也可以把文件拖到上一级 **拖入吉他录音.cmd**，直接输出这四个文件。多个文件会逐个处理。关闭页面会停止监听，按启动窗口中的 Ctrl+C 可彻底退出服务。
 
-**两套入口独立。** 用吉他时无需启动浮音钢琴、原来的吉他桥或虚拟 MIDI 端口。原有钢琴继续使用原入口。吉他运行时只读取这里的六个模型，在 CPU 上推理。网页与本机进程通信，程序没有上传音频、自动重训或后台联网下载的步骤。若同时开启两个程序，仍会共享电脑算力和物理声卡，独占设备的驱动可能限制并用。
+**两套入口独立。** 用吉他时无需启动钢琴程序、原来的吉他桥或虚拟 MIDI 端口。原有钢琴继续使用原入口。吉他运行时只读取这里的六个模型，在 CPU 上推理。网页与本机进程通信，程序没有上传音频、自动重训或后台联网下载的步骤。若同时开启两个程序，仍会共享电脑算力和物理声卡，独占设备的驱动可能限制并用。
 
 ## 录音和现场
 

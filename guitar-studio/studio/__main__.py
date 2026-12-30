@@ -14,7 +14,7 @@ from .compose import MODES
 
 
 def main():
-    cli=argparse.ArgumentParser(description="浮音吉他 · 独立音频接句")
+    cli=argparse.ArgumentParser(description="Music Dialogue Guitar · 独立音频接句")
     sub=cli.add_subparsers(dest='command',required=True)
     f=sub.add_parser('take',help="从文件接句")
     f.add_argument('inputs',type=Path,nargs='+')
