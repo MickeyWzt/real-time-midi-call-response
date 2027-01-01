@@ -2,7 +2,7 @@
 
 **Real-time AI improvisation for piano and guitar**
 
-[中文](README.zh-CN.md) · [Product website](https://mickeywzt.github.io/real-time-midi-call-response/) · [Play the piano](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [Download Guitar](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [Technical documentation](RESEARCH.md)
+[中文](README.zh-CN.md) · [Product website](https://mickeywzt.github.io/real-time-midi-call-response/) · [Piano Studio 1.0](https://music-dialogue-piano.hstonell709.chatgpt.site) · [Original piano](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [Download Guitar](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [Technical documentation](RESEARCH.md)
 
 ## 01 Overview
 
@@ -151,11 +151,14 @@ When renderers 06 and 07 played the same scores, mean loudness error during acti
 
 | Product | Platform | Access |
 | --- | --- | --- |
-| Music Dialogue Piano | Browser | [Play online](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) |
+| Piano Studio 1.0 | Browser | [Open studio](https://music-dialogue-piano.hstonell709.chatgpt.site/studio) · [My library](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) |
+| Original piano | Browser | [Play online](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) |
 | Guitar V3 Preview 4 | Windows x64 | [Download](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) |
 | Guitar V3 Preview 2 | macOS, Apple silicon and Intel | [Download the earlier duet player](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2) |
 
-The piano needs the AMT Small base model, about 512 MB. Open **Settings** in the top right and choose **Download 512 MB** or use **Open file** to select a local `pytorch_model.bin`. The model and your playing stay on your device.
+The piano needs the AMT Small base model, about 512 MB. Open **Settings** in the top right and choose **Download 512 MB** or use **Open file** to select a local `pytorch_model.bin`. The model runs on your device in both versions.
+
+In **Piano Studio 1.0**, play as a guest and choose **Save** to download both parts as MIDI. To keep a take across devices, sign in with ChatGPT, create your profile and choose **Save privately**. Only that action uploads the performance and its settings. Open **My library** to replay, rename, favorite, export or delete a take. [Privacy and credits](https://music-dialogue-piano.hstonell709.chatgpt.site/privacy)
 
 If you see **Piano only**, the AI model has yet to load. Once it loads, press **Demo** to hear a preset phrase in blue and a freshly generated reply in red. To play your own phrase, press **Start**, wait for **Listening**, play a MIDI or computer keyboard and release all keys to hear the answer.
 
@@ -163,7 +166,7 @@ The Windows launcher for Guitar Preview 4 is unsigned. Connect an audio interfac
 
 ## 07 Source and research
 
-[Piano source](live-ui/) · [Model training and reproduction](models/piano-training/README.md) · [Piano evaluation](results/piano-dialogue/README.md) · [Guitar V3 source](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [Technical documentation](RESEARCH.md)
+[Piano Studio 1.1 source and sign-in setup](piano-studio/) · [Original piano source](live-ui/) · [Model training and reproduction](models/piano-training/README.md) · [Piano evaluation](results/piano-dialogue/README.md) · [Guitar V3 source](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [Technical documentation](RESEARCH.md)
 
 The `guitar-studio/` directory on the main branch contains V1. For V3, use the Preview 4 source link above.
 

@@ -1,0 +1,68 @@
+# Music Dialogue Piano Studio
+
+[Open the hosted 1.0 studio](https://music-dialogue-piano.hstonell709.chatgpt.site/studio) · [Hosted library](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) · [Privacy and credits](https://music-dialogue-piano.hstonell709.chatgpt.site/privacy)
+
+This directory contains the 1.1 application. The original 1.0 site uses ChatGPT sign-in. The independent Worker supports Google OpenID Connect, WeChat website QR login and international phone verification through Twilio Verify. Each method stays hidden until configured. A source release does not activate provider services.
+
+The original site and independent deployment have separate databases. Use the original site to access existing takes. Identity linking works within the independent studio only. Sign in with an existing method, open **Account** and choose **Link** within 15 minutes. Verify the new method to use the same library. Signing up separately with another identity creates a separate library. Accounts are never merged by email or name.
+
+## Local checks
+
+Clone the repository and run these commands in `piano-studio/` with Node 22.13+ or Node 24 and npm.
+
+```sh
+npm ci
+npm run build
+npm test
+node_modules/.bin/tsc --noEmit
+npm run test:global
+```
+
+The global integration test runs a local Worker, temporary D1 database and synthetic providers. It checks sign-in, cancellation, one-time state, account creation, explicit linking, ownership, SMS consent, throttling, deletion and sign-out. It sends no messages. Use `npm start -- --port 8796` for a guest-only preview.
+
+To check the original hosted identity adapter on loopback, initialize a fresh local database once and start a local Worker.
+
+```sh
+npm run cf -- d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_naive_doorman.sql
+npm run start:sites
+```
+
+Run `node tests/check-api.mjs` in another terminal. This test uses synthetic Sites identity headers. **Never expose the development server or the Sites test adapter directly to the Internet.** Only the Sites dispatch service strips untrusted headers and provides authenticated ones. Use `MD_AUTH=sites` exclusively behind that service or on loopback. Site IDs, service credentials and production data are excluded.
+
+## Independent deployment
+
+Use a separate Cloudflare Worker and D1 database. The following commands create cloud resources when run against a signed-in Cloudflare account. Confirm your account and plan before deploying. Skip database creation on upgrades. Set the exact HTTPS origin from the Worker name and the account’s [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) or a configured custom domain.
+
+```sh
+npm run cf -- login --scopes account:read user:read workers_scripts:write d1:write
+npm run cf -- d1 create music-dialogue-global
+export MD_DB_ID='<D1 UUID>'
+export MD_ORIGIN='https://music-dialogue-studio.<account-subdomain>.workers.dev'
+npm run build
+npm run global:config
+npm run cf -- deploy --dry-run --config dist/server/global.json
+npm run cf -- d1 migrations apply DB --remote --config dist/server/global.json
+npm run cf -- deploy --config dist/server/global.json --secrets-file .env.production
+```
+
+Regenerate the config after each build. It contains public settings only. A deploy without the secrets file preserves previously uploaded secrets. Keep the local secrets file out of Git and limit file access to the operator. Store secrets in an approved secret manager. Never paste them into support requests or publish them with the application.
+
+| Server secret | Configuration |
+| --- | --- |
+| MD_IDENTITY_KEY | Generate once with a secure random generator, 32 bytes encoded as 64 hex characters. Keep a secure backup. Replacing it changes every identity digest and prevents sign-in to existing libraries. |
+| GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET | [Google web client](https://developers.google.com/identity/openid-connect/openid-connect) with the exact redirect URI `$MD_ORIGIN/api/auth/callback/google`. Request only `openid`. Configure the intended audience and publish the OAuth application before inviting users. |
+| WECHAT_APP_ID, WECHAT_APP_SECRET | Approved website application at [WeChat Open Platform](https://open.weixin.qq.com/). Authorize the site domain for `$MD_ORIGIN/api/auth/callback/wechat`. This integration uses website QR login and an app-scoped OpenID. |
+| TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SERVICE_SID | [Twilio Verify](https://www.twilio.com/docs/verify/api/verification) with SMS enabled. Use a dedicated account or subaccount. Review [supported destinations and template requirements](https://www.twilio.com/docs/verify/verify-countries-and-regions-deliverability) and configure geographic permissions and spending alerts first. SMS incurs provider charges. |
+| TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY | [Turnstile](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) for the exact hostname. Only the site key goes to the browser. SMS requires both sets of credentials. |
+
+Set `SMS_COUNTRIES` to a comma-separated list of enabled two-letter country codes before generating the config to limit service to those markets. An empty list allows all supported numbers subject to provider restrictions. Set `SMS_DAILY_LIMIT` before generating the config to cap attempts across the application. The default is 50 per 24-hour window. This limits sends and cannot guarantee a monetary ceiling. SMS opt-in is required for each request. Review [provider consent requirements](https://www.twilio.com/docs/verify/consent-opt-in) and the privacy page before turning SMS on.
+
+Check `/api/session` for the configured provider names, then run a real redirect and private save/reopen for each enabled method. Confirm sign-out and regional delivery before announcing availability. The Worker schedules hourly expiry cleanup. Keep OAuth codes, phone numbers, cookies and provider responses out of logs. Independent requests use opaque, revocable cookies. The database stores keyed provider identifiers, display names and saved works. Profile deletion removes linked identities, sessions and works. Pseudonymous SMS consent records expire after 90 days.
+
+## Instrument and data
+
+The build uses the browser modules from `../integrations/motif-dialogue-web/browser/src` and the original assets from `../docs/live-ui`. Edit `instrument/live-ui`. The build runs `scripts/instrument.mjs` to assemble the player, matching ONNX worker, piano samples and notices. The 512 MB AMT Small base model stays on the player's device. The studio records MIDI events, pedal changes and settings. It never records the microphone. Each library holds 100 takes, with up to 30 minutes, 20,000 notes and 4,000 pedal changes per take.
+
+Keep existing database migrations immutable. After edits to `db/schema.ts`, run `npm run db:generate`, inspect the new migration, test on a fresh database and apply only pending changes.
+
+Original instrument copyright Wang Zitong and Hu Sitong. Integrated from MickeyWzt/real-time-midi-call-response at baeff929c15d66377e7fa2cde0dc56f9bc3cd7ff. See the [source license](../LICENSE), [model terms](../docs/live-ui/model/) and [piano credits](../docs/live-ui/piano/grand/credits.txt). This is a noncommercial research preview.

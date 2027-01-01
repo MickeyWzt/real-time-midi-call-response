@@ -2,7 +2,7 @@
 
 **面向钢琴与吉他的实时 AI 即兴演奏系统**
 
-[English](README.md) · [产品网站](https://mickeywzt.github.io/real-time-midi-call-response/) · [在线钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [吉他版本下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [技术文档](RESEARCH.zh-CN.md)
+[English](README.md) · [产品网站](https://mickeywzt.github.io/real-time-midi-call-response/) · [钢琴工作室 1.0](https://music-dialogue-piano.hstonell709.chatgpt.site) · [原版在线钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [吉他版本下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [技术文档](RESEARCH.zh-CN.md)
 
 ## 01 产品介绍
 
@@ -151,11 +151,14 @@ V3 将交互方式扩展到同时演奏。系统引入单向门控循环单元�
 
 | 产品 | 平台 | 入口 |
 | --- | --- | --- |
-| Music Dialogue Piano | 浏览器 | [在线使用](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) |
+| 钢琴工作室 1.0 | 浏览器 | [进入工作室](https://music-dialogue-piano.hstonell709.chatgpt.site/studio) · [我的作品库](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) |
+| 原版在线钢琴 | 浏览器 | [在线使用](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) |
 | Guitar V3 Preview 4 | Windows x64 | [下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) |
 | Guitar V3 Preview 2 | macOS，支持 Apple 芯片和 Intel | [下载早期合奏版](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2) |
 
-钢琴首次使用需要加载约 512 MB 的 AMT Small 基础模型。打开右上角设置，选择 **Download 512 MB**，或用 **Open file** 打开本机的 `pytorch_model.bin`。模型与演奏数据均保留在本机。
+钢琴首次使用需要加载约 512 MB 的 AMT Small 基础模型。打开右上角设置，选择 **Download 512 MB**，或用 **Open file** 打开本机的 `pytorch_model.bin`。两个版本的模型都在本机运行。
+
+在**钢琴工作室 1.0**，游客演奏后可点击 **Save**，下载包含本人和 AI 两条演奏轨道的 MIDI 文件。需要跨设备保存时，使用 ChatGPT 登录，创建个人资料，点击 **Save privately** 才会上传本次演奏及设置。在 **My library** 中可以回放、重命名、收藏、导出和删除作品。[隐私与授权说明](https://music-dialogue-piano.hstonell709.chatgpt.site/privacy)
 
 如果看到 **Piano only**，说明 AI 模型尚未加载。完成加载后，点击 **Demo** 可听到预设的蓝色乐句和模型现场生成的红色回答。自己演奏时，点击 **Start**，等状态变为 **Listening**，用 MIDI 键盘或电脑键盘弹一句，松开所有琴键后等待回答。
 
@@ -163,7 +166,7 @@ V3 将交互方式扩展到同时演奏。系统引入单向门控循环单元�
 
 ## 07 开源与研究
 
-[钢琴源码](live-ui/) · [模型训练与复现](models/piano-training/README.md) · [钢琴实验结果](results/piano-dialogue/README.md) · [吉他 V3 源码](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [完整技术文档](RESEARCH.zh-CN.md)
+[钢琴工作室 1.1 源码及登录配置](piano-studio/) · [原版钢琴源码](live-ui/) · [模型训练与复现](models/piano-training/README.md) · [钢琴实验结果](results/piano-dialogue/README.md) · [吉他 V3 源码](https://github.com/MickeyWzt/real-time-midi-call-response/tree/guitar-studio-v3-preview.4/guitar-studio-v3) · [完整技术文档](RESEARCH.zh-CN.md)
 
 主分支的 `guitar-studio/` 目录保留 V1。查看 V3 实现，请使用上方 Preview 4 标签中的源码。
 

@@ -1,0 +1,32 @@
+import {env} from 'cloudflare:workers';
+export const dynamic='force-dynamic';
+
+const project='https://github.com/MickeyWzt/real-time-midi-call-response';
+export default function Privacy(){
+ const sites=env.MD_AUTH==='sites';
+ return <div className="shell">
+ <header><a className="brand" href="/">Music Dialogue</a><nav><a href="/studio">Studio</a><a href="/studio?open=library">My library</a></nav></header>
+ <main className="policy">
+ <h1>Privacy &amp; credits</h1>
+ <p>Music Dialogue Piano · Version {sites?'1.0':'1.1'} · Noncommercial research preview</p>
+ <h2>Playing locally</h2>
+ <p>The instrument and its AI run in your browser. We keep the last stopped performance as a draft in this tab during sign-in. Signing out clears this tab’s draft. Your theme, keyboard size and downloaded model can remain in browser storage. Model downloads connect to Hugging Face. You can also open a model file on your device.</p>
+ <h2>Signing in</h2>
+ {sites ? <p>ChatGPT handles sign-in and supplies a site-specific user ID and account details. We display your email to you. When you create a profile, we store your site ID, display name and creation time. We never ask for your ChatGPT password.</p> : <>
+ <p>You can play without a profile. If you sign in, the method you choose identifies you. Google or WeChat receives an authorization request when you select it. We use a keyed digest of your provider ID or verified phone number to recognize you. We do not store provider passwords, access tokens or plain phone numbers in your library.</p>
+ <p>We set essential cookies to complete sign-in and keep you signed in for up to seven days. Verification requests expire after ten minutes. Finish creating your profile within 15 minutes. We save your display name, account ID, sign-in methods and creation time. You can link another method from Account shortly after signing in. Each method can belong to just one profile. Your library on the original ChatGPT site stays separate.</p>
+ <h2 id="sms">SMS terms and privacy</h2>
+ <p>Each time you opt in and request a code, Music Dialogue uses Twilio Verify to send one transactional sign-in text to your number. Standard message and data rates may apply. Delivery depends on your region and carrier. Carriers are not liable for delayed or undelivered messages. No marketing texts. Stop by making no further requests. Where supported, reply STOP to opt out or HELP for help.</p>
+ <p>Cloudflare Turnstile processes browser and network signals when you open phone sign-in. Twilio and your carrier process your number and verification request. We record a keyed digest of the number, the consent version and time for 90 days, including after profile deletion. We use short-lived counters for abuse prevention. Mobile opt-in details are not shared for marketing.</p>
+ <p>For SMS help, contact the maintainers through <a href={project+'/issues'}>project support</a>. Never post a phone number, verification code or personal details there. See <a href="https://www.twilio.com/en-us/legal/privacy">Twilio privacy</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a>.</p>
+ </>}
+ <h2>Saving privately</h2>
+ <p>Only Save privately sends a performance to our library. We store its title, time, MIDI file, note and pedal events, piano settings and favorites. No microphone recordings are collected. We do not use your takes to train models, run advertising or publish them. Other players cannot browse your library. Authorized site operators may need access for support and service maintenance.</p>
+ <h2>Storage and controls</h2>
+ <p>The site uses {sites?'OpenAI Sites and ':''}Cloudflare infrastructure. Service providers may process requests and retain logs outside your country. Each library holds up to 100 takes. A take may last up to 30 minutes with 20,000 notes and 4,000 pedal events. Keep a downloaded copy of important work.</p>
+ <h2>Export or delete</h2>
+ <p>Open My library and select a take to download its MIDI or delete it from the live database. We keep saved takes until you delete them or your Music Dialogue account. Account settings let you rename or delete your profile and its takes without deleting your identity provider account. Infrastructure backups may have a separate retention period. For support, use the <a href={project}>project page</a>. Keep personal details and private music out of public issues.</p>
+ <h2>Credits</h2>
+ <p>Music Dialogue by Wang Zitong and Hu Sitong. <a href="/model/Source-LICENSE.txt">Source license</a> · <a href="/model/Piano-NOTICE.txt">Model terms and training credits</a> · <a href="/piano/grand/credits.txt">Salamander Grand Piano by Alexander Holm</a> · <a href="/model/onnxruntime-LICENSE.txt">ONNX Runtime</a> · <a href="/model/onnxruntime-ThirdPartyNotices.txt">Notices</a>. MAESTRO-based adaptations are subject to CC BY-NC-SA 4.0.</p>
+ </main></div>
+}
