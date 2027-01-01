@@ -1,8 +1,8 @@
 # Music Dialogue Piano Studio
 
-[Open the hosted 1.0 studio](https://music-dialogue-piano.hstonell709.chatgpt.site/studio) · [Hosted library](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) · [Privacy and credits](https://music-dialogue-piano.hstonell709.chatgpt.site/privacy)
+[Open Piano Studio 1.1](https://music-dialogue-studio.hstonell709.workers.dev/studio) · [My library](https://music-dialogue-studio.hstonell709.workers.dev/studio?open=library) · [Privacy and credits](https://music-dialogue-studio.hstonell709.workers.dev/privacy)
 
-This directory contains the 1.1 application. The original 1.0 site uses ChatGPT sign-in. The independent Worker supports Google OpenID Connect, WeChat website QR login and international phone verification through Twilio Verify. Each method stays hidden until configured. A source release does not activate provider services.
+The live 1.1 studio uses Google sign-in. The [original 1.0 library](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) uses ChatGPT sign-in. The independent Worker supports Google OpenID Connect, WeChat website QR login and international phone verification through Twilio Verify. Each method stays hidden until configured. A source release does not activate provider services.
 
 The original site and independent deployment have separate databases. Use the original site to access existing takes. Identity linking works within the independent studio only. Sign in with an existing method, open **Account** and choose **Link** within 15 minutes. Verify the new method to use the same library. Signing up separately with another identity creates a separate library. Accounts are never merged by email or name.
 

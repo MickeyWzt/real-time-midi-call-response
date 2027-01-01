@@ -2,7 +2,7 @@
 
 **面向钢琴与吉他的实时 AI 即兴演奏系统**
 
-[English](README.md) · [产品网站](https://mickeywzt.github.io/real-time-midi-call-response/) · [钢琴工作室 1.0](https://music-dialogue-piano.hstonell709.chatgpt.site) · [原版在线钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [吉他版本下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [技术文档](RESEARCH.zh-CN.md)
+[English](README.md) · [产品网站](https://mickeywzt.github.io/real-time-midi-call-response/) · [钢琴工作室 1.1](https://music-dialogue-studio.hstonell709.workers.dev) · [原版在线钢琴](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) · [吉他版本下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) · [技术文档](RESEARCH.zh-CN.md)
 
 ## 01 产品介绍
 
@@ -151,14 +151,15 @@ V3 将交互方式扩展到同时演奏。系统引入单向门控循环单元�
 
 | 产品 | 平台 | 入口 |
 | --- | --- | --- |
-| 钢琴工作室 1.0 | 浏览器 | [进入工作室](https://music-dialogue-piano.hstonell709.chatgpt.site/studio) · [我的作品库](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) |
+| 钢琴工作室 1.1 | 浏览器 | [进入工作室](https://music-dialogue-studio.hstonell709.workers.dev/studio) · [我的作品库](https://music-dialogue-studio.hstonell709.workers.dev/studio?open=library) |
+| 钢琴工作室 1.0 | 浏览器 | [用 ChatGPT 登录查看旧版作品库](https://music-dialogue-piano.hstonell709.chatgpt.site/studio?open=library) |
 | 原版在线钢琴 | 浏览器 | [在线使用](https://mickeywzt.github.io/real-time-midi-call-response/live-ui/) |
 | Guitar V3 Preview 4 | Windows x64 | [下载](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.4) |
 | Guitar V3 Preview 2 | macOS，支持 Apple 芯片和 Intel | [下载早期合奏版](https://github.com/MickeyWzt/real-time-midi-call-response/releases/tag/guitar-studio-v3-preview.2) |
 
 钢琴首次使用需要加载约 512 MB 的 AMT Small 基础模型。打开右上角设置，选择 **Download 512 MB**，或用 **Open file** 打开本机的 `pytorch_model.bin`。两个版本的模型都在本机运行。
 
-在**钢琴工作室 1.0**，游客演奏后可点击 **Save**，下载包含本人和 AI 两条演奏轨道的 MIDI 文件。需要跨设备保存时，使用 ChatGPT 登录，创建个人资料，点击 **Save privately** 才会上传本次演奏及设置。在 **My library** 中可以回放、重命名、收藏、导出和删除作品。[隐私与授权说明](https://music-dialogue-piano.hstonell709.chatgpt.site/privacy)
+在**钢琴工作室 1.1**，游客演奏后可点击 **Save**，下载包含本人和 AI 两条演奏轨道的 MIDI 文件。需要跨设备保存时，使用 Google 登录，创建个人资料，点击 **Save privately** 才会上传本次演奏及设置。在 **My library** 中可以回放、重命名、收藏、导出和删除作品。[隐私与授权说明](https://music-dialogue-studio.hstonell709.workers.dev/privacy)
 
 如果看到 **Piano only**，说明 AI 模型尚未加载。完成加载后，点击 **Demo** 可听到预设的蓝色乐句和模型现场生成的红色回答。自己演奏时，点击 **Start**，等状态变为 **Listening**，用 MIDI 键盘或电脑键盘弹一句，松开所有琴键后等待回答。
 
