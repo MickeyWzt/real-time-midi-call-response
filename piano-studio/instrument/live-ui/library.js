@@ -59,7 +59,7 @@ function loadTurnstile(){
 export function createLibrary(player){
   const modal=$('library'),body=$('library-content'),error=$('lib-error');
   let me=null,draft=null,active=null,intent='library',stopPlaying=null,formHandler=null;
-  let busy=false,removeChallenge=null;
+  let busy=false,removeChallenge=null,sessionRequest=0;
   function cache(){
     try {
       if(draft)sessionStorage.setItem(cacheKey,JSON.stringify(draft));else sessionStorage.removeItem(cacheKey);
@@ -81,7 +81,7 @@ export function createLibrary(player){
     const res=await fetch('/api/'+path,{method,headers,body:JSON.stringify(value),cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(20000)});
     if(res.ok&&path.endsWith('/midi'))return res.arrayBuffer();
     const data=await res.json();
-    if(!res.ok)throw Error(data.error||'Please try again.');
+    if(!res.ok)throw Object.assign(Error(data.error||'Please try again.'),{status:res.status});
     return data;
   }
   function fail(e){
@@ -123,12 +123,18 @@ export function createLibrary(player){
     $('account').setAttribute('aria-label',$('account').title);
   }
   async function session(){
+    const request=++sessionRequest;
     const fresh=await api('session');
-    if(draft?.owner&&draft.owner!==fresh.scope)forget();
+    if(request!==sessionRequest)return;
+    // An expired session has no scope. Only a confirmed account switch discards the take.
+    if(draft?.owner&&fresh.scope&&draft.owner!==fresh.scope)forget();
     me=fresh;refreshHeader();
   }
+  function canUseDraft(){
+    return draft&&(!draft.owner||draft.owner===me?.scope);
+  }
   function local(){
-    return draft?button('local','Download MIDI'):'';
+    return canUseDraft()?button('local','Download MIDI'):'';
   }
   function signOut(){
     return me.signOut?'<a href="'+escape(me.signOut)+'" target="_top" data-out>Sign out</a>':button('logout','Sign out');
@@ -153,7 +159,7 @@ export function createLibrary(player){
       if(draft&&!cache())throw Error();
       sessionStorage.setItem('md-intent',intent);
     }catch{
-      if(draft)throw Error('Download your take first. This browser cannot keep the draft during sign-in.');
+      if(draft)throw Error('This browser cannot keep the draft during sign-in. '+(canUseDraft()?'Download your take first.':'Enable tab storage and try again.'));
     }
   }
   async function start(provider){
@@ -232,14 +238,16 @@ export function createLibrary(player){
     $('md-code').focus();
   }
   function auth(){
-    const msg=intent==='save'&&draft?'Your take stays in this tab while you sign in. Confirm its name before uploading.':'Keep a private library and open your performances on any device.';
+    const locked=draft&&!canUseDraft();
+    const msg=locked?'Your session expired. Sign in with the same account in this tab to recover your take before recording another one.':
+      intent==='save'&&draft?'Your take stays in this tab while you sign in. Confirm its name before uploading.':'Keep a private library and open your performances on any device.';
     if(!me.signedIn){
       if(!me.signIn){
         const options=providers(false);
-        if(!options)return show('Play as a guest','<p>Account sign-in is unavailable right now. You can still play and download MIDI on this device.</p>'+
+        if(!options)return show('Play as a guest','<p>Account sign-in is unavailable right now. '+(locked?msg:'You can still play and download MIDI on this device.')+'</p>'+
           actions(button('close','Return to piano','primary'),local(),button('retry','Try again'))+'<p class="md-small">'+privacy+'</p>');
         return show('Sign in or register','<p>'+msg+'</p>'+options+
-          (draft?actions(local()):'')+'<p class="md-small">New here? Choose a display name after signing in. You can also play and export MIDI as a guest. '+privacy+'</p>');
+          (canUseDraft()?actions(local()):'')+'<p class="md-small">New here? Choose a display name after signing in. You can also play and export MIDI as a guest. '+privacy+'</p>');
       }
       return show('Sign in or register','<p>'+msg+'</p><p>Use your ChatGPT account. On your first visit, choose a name for Music Dialogue.</p>'+
         actions('<a id="md-login" class="primary" target="_top" href="'+escape(me.signIn)+'">Continue with ChatGPT</a>',local())+
@@ -274,29 +282,46 @@ export function createLibrary(player){
     if(what==='save'&&!draft){
       return show('Save a take','<p>Play a few notes on the piano, your computer keyboard or a MIDI controller. Choose Save to finish the take.</p><p class="md-small">The opening piano roll is a preview. Your first note starts a fresh take.</p>'+actions(button('close','Start playing','primary'),button('library','My library')));
     }
-    show('Music Dialogue','<p>Opening your library…</p>'+actions(local()));
+    show('Music Dialogue','<p>Opening your library…</p>');
     try{await session()}catch(e){
       show('Library unavailable','<p>Your performance stays on this device.</p>'+actions(local(),button('retry','Try again')));throw e;
     }
     return route();
   }
   function save(){
-    if(!draft)return list();
+    if(!canUseDraft())return list();
     const t=details(draft.take);
     show('Save to my library',summary(t)+input('Title',draft.title,80)+
       '<p>Only you can open this take. Both MIDI parts, pedal events and studio settings will sync to your account.</p>'+
       actions(submit('Save privately'),local())+'<p class="md-small">No audio or model files are uploaded. '+privacy+'</p>',async()=>{
         const title=$('md-name').value.trim();
-        const saved=await api('works','POST',{title,id:draft.id,take:draft.take});
-        forget();intent='library';await list(saved.id);
+        draft.title=title;draft.owner=me.scope;cache();
+        try{
+          await api('works','POST',{title,id:draft.id,take:draft.take});
+        }catch(e){
+          if(e.status!==401)throw e;
+          me=null;refreshHeader();
+          return open('save');
+        }
+        forget();
+        await list(true);
       });
   }
-  async function list(saved){
+  async function list(saved=false){
     intent='library';active=null;
-    const {works,limit}=await api('works');
+    let result;
+    try{result=await api('works')}catch(e){
+      // A failed read must never invite another write or act on a cleared draft.
+      show(saved?'Take saved':'Library unavailable',
+        (saved?'<p class="md-success" role="status">Saved to your private library.</p><p>Could not refresh your library.</p>':'')+
+        actions(button('library','Retry library','primary'),button('close','Return to piano')));
+      if(!saved)throw e;
+      return;
+    }
+    const {works,limit}=result;
     show('My library','<div class="md-line"><span>'+escape(me.profile.alias)+' · '+works.length+' / '+limit+' private takes</span>'+button('account','Account')+'</div>'+
       (saved?'<p class="md-success" role="status">Saved to your private library.</p>':'')+
-      (draft?'<div class="md-draft"><div>Unsaved take <small> · This tab</small></div>'+button('save','Save','primary')+'</div>':'')+
+      (canUseDraft()?'<div class="md-draft"><div>Unsaved take <small> · This tab</small></div>'+button('save','Save','primary')+'</div>':'')+
       (!works.length?'<div class="md-empty"><strong>Your first take starts at the keys.</strong><p>Play the piano, then choose Save. Both parts will appear here together.</p>'+button('close','Open the piano','primary')+'</div>':
       '<div class="md-list">'+works.map(w=>'<div class="md-line md-item">'+
       '<button data-work="'+w.id+'"><span class="md-title">'+(w.starred?'★ &nbsp;':'')+escape(w.title)+'</span><small>'+new Date(w.created).toLocaleDateString()+' · '+clock(w.duration)+' · '+variants[w.variant]+' · '+w.bpm+' BPM</small></button>'+
@@ -358,7 +383,7 @@ export function createLibrary(player){
     close,account:()=>open('account'),library:()=>open('library'),save:()=>open('save'),retry:()=>open(intent),
     google:()=>start('google'),wechat:()=>start('wechat'),phone:()=>phoneForm(),backToAuth:route,
     logout:async()=>{await api('auth/logout','POST',{});forget();location.replace('/')},
-    local:()=>download(encodeMidi(draft.take),draft.title),
+    local:()=>{if(canUseDraft())download(encodeMidi(draft.take),draft.title)},
     play:playback,detail,
     restore:()=>{
       stopPlaying?.();player.settings(active.take);player.display(active.take);
