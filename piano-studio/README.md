@@ -61,7 +61,9 @@ Check `/api/session` for the configured provider names, then run a real redirect
 
 ## Instrument and data
 
-The build uses the browser modules from `../integrations/motif-dialogue-web/browser/src` and the original assets from `../docs/live-ui`. Edit `instrument/live-ui`. The build runs `scripts/instrument.mjs` to assemble the player, matching ONNX worker, piano samples and notices. The 512 MB AMT Small base model stays on the player's device. The studio records MIDI events, pedal changes and settings. It never records the microphone. Each library holds 100 takes, with up to 30 minutes, 20,000 notes and 4,000 pedal changes per take.
+The first visit to the homepage or studio prompts the player to download AMT Small (512 MB), open an existing model, or use the piano alone. A complete browser cache skips the prompt. The download starts only on request, supports pause and resume, and stays on the player's device. After dismissing the prompt, use **Enable AI** in the studio to reopen it. The prompt and language choice are saved in this browser, independently of sign-in.
+
+The build uses the browser modules from `../integrations/motif-dialogue-web/browser/src` and the original assets from `../docs/live-ui`. Edit `instrument/live-ui`. The build runs `scripts/instrument.mjs` to assemble the player, matching ONNX worker, piano samples and notices. The studio records MIDI events, pedal changes and settings. It never records the microphone. Each library holds 100 takes, with up to 30 minutes, 20,000 notes and 4,000 pedal changes per take.
 
 Keep existing database migrations immutable. After edits to `db/schema.ts`, run `npm run db:generate`, inspect the new migration, test on a fresh database and apply only pending changes.
 
