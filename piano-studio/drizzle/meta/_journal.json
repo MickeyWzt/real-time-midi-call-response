@@ -15,6 +15,13 @@
       "when": 1798797603439,
       "tag": "0001_global_sign_in",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798867545848,
+      "tag": "0002_studio_analytics",
+      "breakpoints": true
     }
   ]
 }

@@ -55,7 +55,7 @@ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 // Both the homepage and deep links use this dialog. Only the Studio owns
 // model activation, the audio engine, file selection and the download.
-export function createSetup({home=false,inspect,activate,connect,openFile,finish,trigger}){
+export function createSetup({home=false,metrics,inspect,activate,connect,openFile,finish,trigger}){
   let lang=setupLanguage(navigator.language), fileMode=false, invalid=false, dismissed=false;
   const dialog=document.createElement('dialog');
   dialog.id='md-setup';
@@ -98,6 +98,7 @@ export function createSetup({home=false,inspect,activate,connect,openFile,finish
     }
     if(!dialog.open)return;
     dialog.lang=lang;
+    metrics?.place?.(dialog,lang);
     el('close').setAttribute('aria-label',t.close);
     label(el('lang'),t.change);
     let heading=t.title,body=t.message,action=t.download;
@@ -149,6 +150,7 @@ export function createSetup({home=false,inspect,activate,connect,openFile,finish
     dialog.close();
     location.assign('/studio');
   }
+  dialog.addEventListener('close',()=>metrics?.place?.(null,lang));
   dialog.addEventListener('cancel',event=>{event.preventDefault();close()});
   el('close').onclick=later.onclick=close;
   el('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';save(langKey,lang);render()};

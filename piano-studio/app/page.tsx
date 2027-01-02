@@ -1,4 +1,5 @@
 import {env} from 'cloudflare:workers';
+import {AfterMount} from './after-mount';
 import {getChatGPTUser,chatGPTSignInPath} from './chatgpt-auth';
 export const dynamic='force-dynamic';
 const project="https://mickeywzt.github.io/real-time-midi-call-response/";
@@ -19,9 +20,10 @@ function Roll(){
 export default async function Page(){
  const sites=env.MD_AUTH==='sites';
  const user=sites?await getChatGPTUser():null;
- return <div className="shell">
+ return <div className="shell" data-md-analytics={env.MD_AUTH==='global'?'':undefined}>
   <link rel="stylesheet" href="/model-setup.css"/>
-  <script type="module" src="/assets/home-setup.js"></script>
+  <link rel="stylesheet" href="/metrics.css"/>
+  <AfterMount src="/assets/home-setup.js"/>
   <header><Mark/><nav><a href="/studio?open=library">My library</a><a className="account" href={!sites||user?'/studio?open=account':chatGPTSignInPath('/studio?open=account')} target="_top">{user||!sites?'Account':'Sign in'}</a></nav></header>
   <main>
    <div className="intro"><div><p className="kicker">Piano studio &nbsp; / &nbsp; {sites?'1.0':'1.1'}</p>
@@ -35,6 +37,6 @@ export default async function Page(){
     <div><h2>Keep both parts</h2><p>Choose Save to finish the take. Download a MIDI file as a guest or sign in{sites?' with ChatGPT':''} to save privately and replay on another device.</p></div>
    </div>
   </main>
-  <footer><a href={project}>Music Dialogue project</a><a href={project+'#guitar'}>Guitar</a><a href="/privacy">Privacy &amp; credits</a></footer>
+  <footer><a href={project}>Music Dialogue project</a><a href={project+'#guitar'}>Guitar</a><a href="/privacy">Privacy &amp; credits</a>{env.MD_AUTH==='global'&&<a href="/privacy#analytics">Analytics choices</a>}</footer>
  </div>
 }

@@ -35,6 +35,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);f
 footer a:first-child{margin-right:auto}
 .policy{padding:56px 0;width:min(100%,740px)}.policy h1{font-size:clamp(42px,5vw,68px);letter-spacing:-.05em}
 .policy h2{margin:28px 0 7px}.policy p{max-width:80ch}.policy a{text-decoration:underline;text-underline-offset:3px}
+#analytics{scroll-margin-top:24px}
+#analytics-options{margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+#analytics-options button{border:1px solid var(--line);color:var(--ink);background:var(--paper);border-radius:22px;padding:8px 22px;font:inherit;margin:10px 10px 0 0;cursor:pointer}
+#analytics-options button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#analytics-options button:disabled{opacity:.5;cursor:default}
 @media(max-width:850px){
  .intro,.setup{grid-template-columns:1fr}
  .intro{gap:38px;padding:48px 0}.copy{max-width:50ch}h1{font-size:clamp(50px,10vw,78px)}

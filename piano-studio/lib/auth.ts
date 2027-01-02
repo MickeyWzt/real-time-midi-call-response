@@ -47,7 +47,7 @@ export async function getSession(req:Request, cfg:Config):Promise<Session|null> 
   if(!ready(cfg,new URL(req.url))) return null;
   const id=cookieId(req,'session');
   if(!id) return null;
-  return cfg.DB!.prepare('SELECT digest,owner,provider,subject,created FROM sessions WHERE digest=? AND expires>?')
+  return cfg.DB!.prepare("SELECT digest,owner,provider,subject,created FROM sessions WHERE digest=? AND expires>? AND provider IN ('google','wechat','phone')")
     .bind(id,Date.now()).first<Session>();
 }
 
@@ -62,7 +62,7 @@ export async function prune(db:D1Database){
     db.prepare('DELETE FROM sms_consent WHERE created<=?').bind(now-90*day),
   ]);
 }
-async function allow(db:D1Database,bucket:string,limit:number,ttl:number) {
+export async function allow(db:D1Database,bucket:string,limit:number,ttl:number) {
   const now=Date.now();
   const result=await db.prepare(
     'INSERT INTO limits(bucket,count,expires) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET '+
@@ -142,6 +142,67 @@ const verifyInput=phoneInput.extend({code:z.string().regex(/^\d{4,10}$/)}).stric
 const limitError=()=>fail('Too many requests. Please wait before trying again.',429);
 const changed=()=>fail('Sign out and sign in again before connecting another method.',409);
 
+// An independent, short-lived operator session. The allowlist contains
+// a keyed Google subject, never a name, email or client-provided account ID.
+function adminConfigured(cfg:Config,url:URL){
+  return ready(cfg,url) && !!cfg.DB && oauthEnabled(cfg,'google') &&
+    /^[a-f0-9]{64}$/.test(cfg.MD_ADMIN_SUBJECT??'');
+}
+export async function isAdmin(req:Request,cfg:Config){
+  const digest=cookieId(req,'admin');
+  if(!digest || !adminConfigured(cfg,new URL(req.url)))return false;
+  const row=await cfg.DB!.prepare(
+    "SELECT 1 FROM sessions WHERE digest=? AND provider='admin-google' AND subject=? AND expires>?"
+  ).bind(digest,cfg.MD_ADMIN_SUBJECT!,Date.now()).first();
+  return !!row;
+}
+
+export async function adminAuth(req:Request,cfg:Config,path:string){
+  const url=new URL(req.url),db=cfg.DB!;
+  if(req.method!=='POST' || !['admin/login','admin/logout'].includes(path))return fail('Not found.',404);
+  if(req.headers.get('origin')!==url.origin || !['same-origin',null].includes(req.headers.get('sec-fetch-site')) ||
+    req.headers.get('content-type')?.split(';')[0]!=='application/json')return fail('Open the dashboard first.',403);
+  if(!adminConfigured(cfg,url))return fail('Admin login is unavailable.',503);
+  z.object({}).strict().parse(await read(req,128));
+  if(path==='admin/logout'){
+    await db.batch([
+      db.prepare("DELETE FROM sessions WHERE provider='admin-google' AND digest=?").bind(cookieId(req,'admin')),
+      db.prepare("DELETE FROM flows WHERE provider='admin-google' AND digest=?").bind(cookieId(req,'admin-flow'))
+    ]);
+    return setCookie(setCookie(new Response(null,{status:204,headers}),url,'admin'),url,'admin-flow');
+  }
+  const bucket=keyed(cfg,'admin-login',req.headers.get('cf-connecting-ip')??'');
+  if(!await allow(db,'admin:'+bucket,20,10*minute))return limitError();
+  const token=random(),state='ops_'+random(),verifier=random(),nonce=random();
+  const location=await authorizeUrl(cfg,'google',url.origin+'/api/auth/callback/google',state,verifier,nonce);
+  await db.prepare("INSERT INTO flows(digest,provider,session,state,verifier,nonce,expires) VALUES(?,'admin-google','',?,?,?,?)")
+    .bind(digest(token),state,verifier,nonce,Date.now()+flowSeconds*1000).run();
+  return setCookie(json({url:location}),url,'admin-flow',token,flowSeconds);
+}
+
+async function adminCallback(req:Request,cfg:Config,url:URL,state:string,code:string|null){
+  const done=(error?:'expired'|'denied'|'cancelled'|'failed')=>setCookie(
+    new Response(null,{status:303,headers:{...headers,Location:'/admin'+(error?'?error='+error:'')}}),url,'admin-flow');
+  const db=cfg.DB!,flow=cookieId(req,'admin-flow');
+  if(!flow || !adminConfigured(cfg,url) || !/^ops_[a-f0-9]{64}$/.test(state))return done('expired');
+  const saved=await db.prepare("DELETE FROM flows WHERE digest=? AND provider='admin-google' AND state=? AND expires>? RETURNING verifier,nonce")
+    .bind(flow,state,Date.now()).first<Pick<Flow,'verifier'|'nonce'>>();
+  if(!saved)return done('expired');
+  if(!code || url.searchParams.has('error'))return done('cancelled');
+  try {
+    const id=await exchangeCode(cfg,'google',url.origin+'/api/auth/callback/google',code,saved.verifier,saved.nonce);
+    const subject=keyed(cfg,'google','accounts.google.com',id);
+    if(subject!==cfg.MD_ADMIN_SUBJECT)return done('denied');
+    const now=Date.now(),token=random(),seconds=4*3600;
+    await db.batch([
+      db.prepare("DELETE FROM sessions WHERE provider='admin-google' AND digest=?").bind(cookieId(req,'admin')),
+      db.prepare("INSERT INTO sessions(digest,owner,provider,subject,created,expires) VALUES(?,'operator','admin-google',?,?,?)")
+        .bind(digest(token),subject,now,now+seconds*1000)
+    ]);
+    return setCookie(done(),url,'admin',token,seconds);
+  }catch{return done('failed')}
+}
+
 export async function auth(req:Request,cfg:Config,path:string,s:Session|null){
   const db=cfg.DB!,url=new URL(req.url);
   if(!ready(cfg,url)) return fail('Sign-in is unavailable.',503);
@@ -152,6 +213,7 @@ export async function auth(req:Request,cfg:Config,path:string,s:Session|null){
   if(req.method==='GET' && (path==='auth/callback/google' || path==='auth/callback/wechat')){
     const p=path.endsWith('/google')?'google':'wechat';
     const state=url.searchParams.get('state'),code=url.searchParams.get('code');
+    if(p==='google' && state?.startsWith('ops_'))return adminCallback(req,cfg,url,state,code);
     if(!providers.includes(p) || !flow || !state || !/^[a-f0-9]{64}$/.test(state)) return returnToStudio('expired');
     // DELETE RETURNING consumes the state exactly once before code exchange.
     const saved=await db.prepare('DELETE FROM flows WHERE digest=? AND provider=? AND state=? AND session=? AND expires>? RETURNING verifier,nonce,session')

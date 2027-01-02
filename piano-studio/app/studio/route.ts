@@ -3,7 +3,8 @@ import page from '../../instrument/studio.html?raw';
 export const dynamic = 'force-dynamic';
 export function GET() {
   const challenge=env.MD_AUTH==='global' && env.TURNSTILE_SITE_KEY ? ' https://challenges.cloudflare.com' : '';
-  return new Response(page, {headers:{
+  const html=env.MD_AUTH==='global' ? page.replace('<body>', '<body data-md-analytics>') : page;
+  return new Response(html, {headers:{
     'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache',
     'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin',
     'Permissions-Policy':'camera=(), microphone=(), geolocation=(), midi=(self)',

@@ -48,3 +48,14 @@ export const smsConsent=sqliteTable('sms_consent',{
   id:text('id').primaryKey().notNull(), subject:text('subject').notNull(),
   version:text('version').notNull(), created:integer('created').notNull(),
 },t=>[index('consent_time').on(t.created)]);
+
+// UTC day numbers. No account, session, location or work joins on the
+// optional browser measurements. Traffic counters have no visitor column.
+export const analyticsViews=sqliteTable('analytics_views',{
+  day:integer('day').notNull(),country:text('country').notNull(),
+  views:integer('views').notNull(),
+},t=>[primaryKey({columns:[t.day,t.country]})]);
+export const analyticsDaily=sqliteTable('analytics_daily',{
+  day:integer('day').notNull(),visitor:text('visitor').notNull(),
+  flags:integer('flags').notNull(),
+},t=>[primaryKey({columns:[t.day,t.visitor]})]);

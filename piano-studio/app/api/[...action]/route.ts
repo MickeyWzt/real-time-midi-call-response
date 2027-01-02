@@ -5,7 +5,8 @@ import {z} from 'zod';
 export const dynamic='force-dynamic';
 
 import {headers,json,fail,read} from '../../../lib/http';
-import {auth, getSession, methods, register, removeAccount} from '../../../lib/auth';
+import {adminAuth, auth, getSession, methods, register, removeAccount} from '../../../lib/auth';
+import {overview,recordMetric} from '../../../lib/analytics';
 const clean=(limit:number)=>z.string().trim().min(1).max(limit).regex(/^[^\x00-\x1F\x7F\u202A-\u202E\u2066-\u2069]+$/);
 const title=clean(80), alias=clean(32), uuid=z.string().uuid();
 const ms=z.number().int().min(0).max(1800000);
@@ -27,6 +28,9 @@ async function api(req:Request){
   const url=new URL(req.url),path=url.pathname.replace(/\/$/,'').slice(5),method=req.method;
   const db=env.DB;
   if(!db)return fail('Library unavailable. Keep your draft or download MIDI.',503);
+  if(path==='metrics')return recordMetric(req,env);
+  if(path==='admin/overview')return overview(req,env);
+  if(path.startsWith('admin/'))return adminAuth(req,env,path);
   // Sites is opt-in and requires a trusted dispatch proxy. An independent
   // Worker never accepts identity from a visitor-provided HTTP header.
   const sites=env.MD_AUTH==='sites';
