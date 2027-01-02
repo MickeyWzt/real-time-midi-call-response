@@ -7,9 +7,11 @@ const worker = {
     if (env.MD_AUTH === 'global' && env.DB) {
       const {prune} = await import('../lib/auth');
       await prune(env.DB);
+      const {clearOldMetrics} = await import('../lib/analytics');
+      await clearOldMetrics(env.DB);
     }
   },
-  fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
@@ -29,7 +31,17 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const response=await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const url=new URL(request.url);
+    if(env.MD_AUTH==='global' && env.DB && url.origin===env.MD_ORIGIN &&
+      request.method==='GET' && ['/', '/studio','/studio/'].includes(url.pathname) &&
+      response.status===200 && response.headers.get('content-type')?.includes('text/html') &&
+      !request.headers.has('rsc') && !request.headers.has('next-router-prefetch') &&
+      !/prefetch/i.test([request.headers.get('purpose'),request.headers.get('sec-purpose')].join(' '))){
+      const db=env.DB;
+      ctx.waitUntil(import('../lib/analytics').then(({recordView})=>recordView(db,request)).catch(()=>{}));
+    }
+    return response;
   },
 };
 

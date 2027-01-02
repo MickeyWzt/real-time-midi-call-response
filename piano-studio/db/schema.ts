@@ -48,3 +48,24 @@ export const smsConsent=sqliteTable('sms_consent',{
   id:text('id').primaryKey().notNull(), subject:text('subject').notNull(),
   version:text('version').notNull(), created:integer('created').notNull(),
 },t=>[index('consent_time').on(t.created)]);
+
+// UTC day numbers. No account, session, location or work joins on the
+// optional browser measurements. Traffic counters have no visitor column.
+export const analyticsViews=sqliteTable('analytics_views',{
+  day:integer('day').notNull(),country:text('country').notNull(),
+  views:integer('views').notNull(),
+},t=>[primaryKey({columns:[t.day,t.country]})]);
+export const analyticsDaily=sqliteTable('analytics_daily',{
+  day:integer('day').notNull(),visitor:text('visitor').notNull(),
+  flags:integer('flags').notNull(),
+},t=>[primaryKey({columns:[t.day,t.visitor]})]);
+
+// The operator is configured separately. A pending request never gives
+// read access. A revoked viewer must obtain a new code and a fresh approval.
+export const dashboardAccess=sqliteTable('dashboard_access',{
+  subject:text('subject').primaryKey().notNull(),
+  code:text('code').notNull().unique(),
+  requested:integer('requested').notNull(),
+  approved:integer('approved'),
+  label:text('label'),
+});

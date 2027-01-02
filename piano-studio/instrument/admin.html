@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>运营后台 · Music Dialogue</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin.css?v=access1">
+  <script src="/admin.js?v=access1" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img src="/favicon.svg" width="32" height="32" alt="">Music Dialogue</div>
+      <span class="brand-section">运营后台</span>
+      <button id="manage" aria-haspopup="dialog" hidden>访问管理</button>
+      <span id="read-only" hidden>只读</span>
+      <button id="logout" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg>
+        退出后台
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main" aria-busy="true">
+    <section class="center" role="status">
+      <noscript>请启用 JavaScript 来登录运营后台。</noscript>
+    </section>
+  </main>
+  <p id="notice" class="sr" role="status"></p>
+  <template id="login-view">
+    <section class="center">
+      <div class="gate">
+        <div class="roll" aria-hidden="true">
+          <svg viewBox="0 0 400 95" preserveAspectRatio="none">
+            <path stroke="#719aff" d="M6 62h41M6 79h41M19 45h43M52 54h26M72 28h48M86 62h34M86 79h34M125 18h21M151 32h32M151 49h32M151 70h32"/>
+            <path stroke="#ff836f" d="M218 34h27M218 51h40M218 76h40M250 19h18M273 28h28M273 62h28M273 79h28M306 45h20M331 32h24M360 45h34M360 62h34M360 79h34"/>
+          </svg>
+        </div>
+        <div class="gate-copy">
+          <h1 id="login-title">登录运营后台</h1>
+          <p id="login-info">请使用网站所有者或已获批准的 Google 账号查看统计。</p>
+          <p role="alert" id="error" hidden></p>
+          <button id="login" class="primary">
+            <span id="login-label">使用 Google 账号登录</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template id="pending-view">
+    <section class="center">
+      <div class="gate gate-copy">
+        <h1>等待站主批准</h1>
+        <p>请把申请编号私发给站主核对。无需提供 Google 密码或登录验证码。</p>
+        <div class="share">
+          <input id="code" aria-label="申请编号" readonly>
+          <button class="outline" id="copy-code">复制编号</button>
+        </div>
+        <p id="expires" class="muted"></p>
+        <p id="pending-note" role="status"></p>
+        <button id="check" class="primary">检查审批状态</button>
+      </div>
+    </section>
+  </template>
+  <dialog id="access" aria-labelledby="access-title">
+    <div class="heading">
+      <h2 id="access-title">访问管理</h2>
+      <button id="close-access" aria-label="关闭访问管理">×</button>
+    </div>
+    <p>把申请链接私发给协作者。对方用自己的 Google 账号登录后，请让对方把申请编号发给你。</p>
+    <div class="share">
+      <input id="invite" aria-label="申请链接" readonly>
+      <button id="copy-link" class="outline">复制申请链接</button>
+    </div>
+    <div class="heading">
+      <h3>待批准</h3>
+      <button id="reload-access">刷新列表</button>
+    </div>
+    <p class="muted">任何拿到链接的人都能申请。请通过熟悉的联系方式核对完整编号，只批准确认过身份的申请。</p>
+    <p id="access-note" role="status"></p>
+    <div id="requests"></div>
+    <h3>已授权查看</h3>
+    <div id="approved"></div>
+  </dialog>
+  <template id="fail-view">
+    <section class="center">
+      <div class="gate gate-copy">
+        <h1>暂时无法查看数据</h1>
+        <p id="problem" role="alert"></p>
+        <button id="retry" class="primary">重新加载</button>
+      </div>
+    </section>
+  </template>
+  <template id="report-view">
+    <section class="titlebar">
+      <div><h1>运营概览</h1><p id="updated"></p></div>
+      <div class="tools">
+        <div class="ranges" role="group" aria-label="统计时间范围">
+          <button data-range="1">今天</button>
+          <button data-range="7">近 7 天</button>
+          <button data-range="30">近 30 天</button>
+        </div>
+        <button class="square" id="refresh" title="刷新数据" aria-label="刷新数据">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9a9 9 0 0 0-16-3L3 9m0-5v5h5m-5 6a9 9 0 0 0 16 3l2-3m0 5v-5h-5"/></svg>
+        </button>
+        <button class="outline" id="csv" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          导出 CSV
+        </button>
+      </div>
+    </section>
+    <section class="summary" aria-label="主要指标">
+      <article>
+        <h2>页面浏览量
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </h2>
+        <strong id="views"></strong>
+        <p>首页与工作室，含刷新</p>
+      </article>
+      <article>
+        <h2>参与统计的访客
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m3 3q3 1 3 5"/></svg>
+        </h2>
+        <strong id="visit"></strong>
+        <p>所选时段内按浏览器去重</p>
+      </article>
+      <article>
+        <h2>新增注册
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-2c0-6 14-6 14 0v2M17 9h6m-3-3v6"/></svg>
+        </h2>
+        <strong id="signups"></strong>
+        <p>现有 <b id="accounts"></b> 个账号</p>
+      </article>
+      <article>
+        <h2>次日留存率
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg>
+        </h2>
+        <strong id="retention"></strong>
+        <p id="return-note"></p>
+      </article>
+    </section>
+    <div class="report-grid">
+      <section class="panel trend">
+        <div class="heading">
+          <h2>每日趋势</h2>
+          <select id="metric" aria-label="趋势指标">
+            <option value="reach">浏览与注册</option>
+            <option value="activity">访客与演奏</option>
+            <option value="model">模型下载</option>
+            <option value="reply">AI 回应</option>
+          </select>
+        </div>
+        <div class="readout" aria-live="polite">
+          <b id="day"></b>
+          <span><i></i><span id="a-name"></span> <b id="a-count"></b></span>
+          <span><i></i><span id="b-name"></span> <b id="b-count"></b></span>
+        </div>
+        <div class="plot" id="plot">
+          <svg id="chart" aria-hidden="true"></svg>
+          <input type="range" aria-label="选择趋势日期" id="cursor" min="0" step="1">
+          <span id="no-data" hidden>所选时段暂无可用数据</span>
+        </div>
+        <p class="muted" id="coverage"></p>
+      </section>
+      <section class="panel regions">
+        <div class="heading"><h2>国家和地区</h2><span class="muted">按浏览量排序</span></div>
+        <div id="ranking"></div>
+      </section>
+    </div>
+    <div class="section-label">
+      <h2>工作室使用情况</h2>
+      <p class="muted">仅统计同意分享使用情况的浏览器，各项独立去重。</p>
+    </div>
+    <section class="usage" aria-label="工作室各阶段的浏览器数量">
+      <div><h3>进入工作室</h3><b id="studio"></b></div>
+      <div><h3>实际弹奏</h3><b id="play"></b></div>
+      <div><h3>模型就绪</h3><b id="ready"></b></div>
+      <div><h3>遇到错误</h3><b id="errors"></b></div>
+    </section>
+    <div class="pair">
+      <section class="panel ratio">
+        <h3>模型下载完成率</h3>
+        <strong id="completion"></strong>
+        <progress id="completion-bar" aria-label="下载完成率" max="1"></progress>
+        <p id="completion-note"></p>
+      </section>
+      <section class="panel ratio coral">
+        <h3>AI 回应成功率</h3>
+        <strong id="response"></strong>
+        <progress id="response-bar" aria-label="AI 回应成功率" max="1"></progress>
+        <p id="response-note"></p>
+      </section>
+    </div>
+    <footer>
+      <div class="inventory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4v14H3zM10 5h3v14h-3zm6 1 3-1 3 13-3 1z"/></svg>
+        <span>所有私人作品库共保存 <b id="works"></b> 份作品</span>
+      </div>
+      <details>
+        <summary>统计口径与隐私</summary>
+        <dl>
+          <dt>日期与计数</dt><dd>按 UTC 自然日统计，最近一天为截至刷新时的部分数据。浏览量包含重复访问。国家和地区按页面请求来源估算，访问量可能包含自动化请求。新增注册按现有账号的创建时间计算，删除的账号不计入。</dd>
+          <dt>访客与留存</dt><dd>同一时段内同一浏览器只计一次，跨设备或清除站点数据可能重复计数。依据最近 35 天的访问记录判断首次出现时间。次日留存率统计在所选时段内首次出现、且已有完整次日的访客中，次日再次访问的比例。今天和昨天首次出现的访客暂不纳入。</dd>
+          <dt>下载与就绪</dt><dd>下载完成率统计所选时段内开始或继续下载的浏览器中，在该时段完成下载的比例。模型就绪还包括直接加载本机文件或缓存的浏览器。</dd>
+          <dt>演奏与回应</dt><dd>回应成功率统计所选时段内触发 AI 回应的浏览器中，收到至少一次实际回应的比例。遇到错误包括下载、模型加载和 AI 回应失败。各环节按浏览器分别统计，无法推断单次请求的成功率。</dd>
+          <dt>隐私与导出</dt><dd>协作者仅可查看统计汇总。站主可导出按日统计的 CSV，不含用户身份或演奏内容。空白表示没有采集数据，0 表示该日未记录到对应活动。</dd>
+        </dl>
+      </details>
+    </footer>
+  </template>
+</body>
+</html>

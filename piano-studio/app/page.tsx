@@ -1,4 +1,5 @@
 import {env} from 'cloudflare:workers';
+import {AfterMount} from './after-mount';
 import {getChatGPTUser,chatGPTSignInPath} from './chatgpt-auth';
 export const dynamic='force-dynamic';
 const project="https://mickeywzt.github.io/real-time-midi-call-response/";
@@ -19,7 +20,10 @@ function Roll(){
 export default async function Page(){
  const sites=env.MD_AUTH==='sites';
  const user=sites?await getChatGPTUser():null;
- return <div className="shell">
+ return <div className="shell" data-md-analytics={env.MD_AUTH==='global'?'':undefined}>
+  <link rel="stylesheet" href="/model-setup.css"/>
+  <link rel="stylesheet" href="/metrics.css"/>
+  <AfterMount src="/assets/home-setup.js"/>
   <header><Mark/><nav><a href="/studio?open=library">My library</a><a className="account" href={!sites||user?'/studio?open=account':chatGPTSignInPath('/studio?open=account')} target="_top">{user||!sites?'Account':'Sign in'}</a></nav></header>
   <main>
    <div className="intro"><div><p className="kicker">Piano studio &nbsp; / &nbsp; {sites?'1.0':'1.1'}</p>
@@ -29,10 +33,10 @@ export default async function Page(){
     </div><Roll/></div>
    <div id="setup" className="setup">
     <div><h2>Play as a guest</h2><p>Use the on-screen keys, your computer keyboard or a MIDI controller. Your first note starts a take.</p></div>
-    <div><h2>Hear an AI reply</h2><p>In Studio settings, download AMT Small once (512 MB) or open your local model. When it’s ready, play a phrase and release the keys.</p></div>
+    <div><h2>Hear an AI reply</h2><p>AI replies require AMT Small. Download it once (512 MB) or open your local file. Play at least two notes, then release the keys.</p></div>
     <div><h2>Keep both parts</h2><p>Choose Save to finish the take. Download a MIDI file as a guest or sign in{sites?' with ChatGPT':''} to save privately and replay on another device.</p></div>
    </div>
   </main>
-  <footer><a href={project}>Music Dialogue project</a><a href={project+'#guitar'}>Guitar</a><a href="/privacy">Privacy &amp; credits</a></footer>
+  <footer><a href={project}>Music Dialogue project</a><a href={project+'#guitar'}>Guitar</a><a href="/privacy">Privacy &amp; credits</a>{env.MD_AUTH==='global'&&<a href="/privacy#analytics">Analytics choices</a>}</footer>
  </div>
 }

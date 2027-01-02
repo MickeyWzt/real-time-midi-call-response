@@ -1,4 +1,5 @@
 import {env} from 'cloudflare:workers';
+import {AfterMount} from '../after-mount';
 export const dynamic='force-dynamic';
 
 const project='https://github.com/MickeyWzt/real-time-midi-call-response';
@@ -11,6 +12,20 @@ export default function Privacy(){
  <p>Music Dialogue Piano · Version {sites?'1.0':'1.1'} · Noncommercial research preview</p>
  <h2>Playing locally</h2>
  <p>The instrument and its AI run in your browser. We keep the last stopped performance as a draft in this tab during sign-in. Signing out clears this tab’s draft. Your theme, keyboard size and downloaded model can remain in browser storage. Model downloads connect to Hugging Face. You can also open a model file on your device.</p>
+  {env.MD_AUTH==='global' && <section id="analytics" aria-labelledby="analytics-title">
+   <h2 id="analytics-title">Usage statistics</h2>
+   <p>We count successful homepage and studio page requests by day and approximate country or region from Cloudflare. These counters contain no browser or account IDs. We keep them for 90 UTC days. The owner and approved viewers can see aggregate statistics, including counts of accounts, new registrations and saved works.</p>
+   <p>If you choose Allow, we keep a random ID in this browser to measure visits, return visits, studio use, playing, model downloads and readiness, AI requests, responses and errors. This choice is optional. Our analytics table stores a keyed digest of the ID and daily activity flags for 35 UTC days, separately from countries, account IDs and works. No notes, audio or titles are sent for analytics. The owner dashboard shows totals only.</p>
+   <p>Declining removes the browser ID and stops new optional reports. Earlier records expire automatically. We respect Global Privacy Control and Do Not Track. Requests may use a separate short-lived address digest to limit abuse. You can play and save with either choice.</p>
+   <div id="analytics-options" hidden>
+    <p role="status" id="analytics-status"></p>
+    <button type="button" id="analytics-yes">Allow</button>
+    <button type="button" id="analytics-no">Decline</button>
+   </div>
+   <AfterMount src="/analytics-options.js"/>
+   <h2>Dashboard access requests</h2>
+   <p>Requesting access through Google creates a random reference number linked to a separate keyed digest of your Google ID. The site owner sees the number and request time. Pending requests expire after 24 hours. Approved access and the label assigned by the owner are kept until revoked. The dashboard uses a separate four-hour session. Viewers cannot open private libraries or manage access.</p>
+  </section>}
  <h2>Signing in</h2>
  {sites ? <p>ChatGPT handles sign-in and supplies a site-specific user ID and account details. We display your email to you. When you create a profile, we store your site ID, display name and creation time. We never ask for your ChatGPT password.</p> : <>
  <p>You can play without a profile. If you sign in, the method you choose identifies you. Google or WeChat receives an authorization request when you select it. We use a keyed digest of your provider ID or verified phone number to recognize you. We do not store provider passwords, access tokens or plain phone numbers in your library.</p>

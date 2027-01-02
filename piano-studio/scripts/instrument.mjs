@@ -19,6 +19,10 @@ for (const dir of ['model', 'piano/grand']) {
 }
 await copyFile('../LICENSE', 'public/model/Source-LICENSE.txt');
 
+await build({
+  entryPoints:['instrument/live-ui/home-setup.js'], bundle:true, format:'esm', target:'es2022',
+  tsconfig:'tsconfig.json', minify:true, outfile:'public/assets/home-setup.js',
+});
 const {outputFiles:[file]} = await build({
   entryPoints:['instrument/live-ui/live.js'], bundle:true, format:'esm', target:'es2022',
   tsconfig:'tsconfig.json', minify:true, write:false, legalComments:'eof',

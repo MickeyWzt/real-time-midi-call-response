@@ -1,0 +1,20 @@
+#md-analytics-choice {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; flex:none;
+  gap:6px 18px; padding:9px 0; font:13px/1.4 "Helvetica Neue",Arial,sans-serif;
+  color:var(--s,var(--muted)); border-block:1px solid var(--l,var(--line));
+}
+#md-analytics-choice[hidden], body:has(#library[open]) > #md-analytics-choice {display:none!important}
+#md-analytics-choice a {color:inherit;text-underline-offset:2px;text-decoration:underline}
+#md-analytics-choice > div {display:flex;gap:6px;align-items:center}
+#md-analytics-choice button, #md-setup #md-analytics-choice button {
+  font:inherit;font-weight:550;line-height:1.25;min-height:31px;min-width:62px;
+  padding:6px 11px;color:var(--ink);border:1px solid var(--l,var(--line));
+  border-radius:7px;cursor:pointer;background:transparent
+}
+#md-analytics-choice button:hover,#md-setup #md-analytics-choice button:hover {background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#md-setup #md-analytics-choice {justify-content:space-between;margin-top:18px;padding:13px 0 0;border-bottom:0;gap:9px}
+.shell #md-analytics-choice{border-top:0}
+@media(max-width:720px){body > #md-analytics-choice {padding:6px 0;gap:4px 12px;font-size:12px}#md-analytics-choice > span{flex:1;min-width:145px}}
+#md-setup #md-analytics-choice > span {flex-basis:100%}
+body:not([data-md-analytics]) .md-analytics-preferences {display:none}
+.md-analytics-preferences {margin-left:6px}

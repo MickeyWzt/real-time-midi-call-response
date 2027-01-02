@@ -16,6 +16,7 @@
     "prebuild": "node scripts/instrument.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:global": "node tests/check-global.mjs",
+    "test:admin": "node tests/check-admin.mjs",
     "start:sites": "npm start -- --var MD_AUTH:sites --port 8795",
     "global:config": "node scripts/global-config.mjs",
     "cf": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js"

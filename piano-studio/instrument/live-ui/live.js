@@ -1,3 +1,5 @@
+import {createSetup,setupLanguage,takeIntent} from './model-setup.mjs';
+import {startMetrics,modelEvents} from './metrics.mjs';
 import {Recorder} from './recorder.mjs';
 import {createLibrary} from './library.js';
 import { PianoEngine } from "../../../integrations/motif-dialogue-web/browser/src/audio/PianoEngine";
@@ -12,7 +14,10 @@ const model = new BrowserModel(false);
 let muted = false, oct = 3, running = false, demoing = false, click = false, sustain = false;
 let beat = 0, last = 0, tapTime = 0, msg, device, base = 48;
 let demoQueue = [], demoCall = [], demoStart = 0, demoEnd = 0;
-let modelTask;
+let modelTask,setup;
+// Only a player pressing a key can start a measured call. Demo, loop and
+// replay use the same engine but never arm the next response.
+let playerCall=false,awaitingReply=false;
 
 
 let notes=[[0,2,6],[0,5,6],[0,9,6],[7,12,1],[8,14,3],[11,12,1],[12,9,3.7],[16,7,4],[16,11,4],[16,14,4],[21,16,1.7],[23,17,1],[24,19,5],[30,17,1.7],[32,16,6],[32,12,6],[32,7,6],[39,14,1],[40,12,3.8],[44,9,2],[46,7,1.5],[48,4,7],[48,9,7],[48,12,7],[56,16,3.8],[60,14,2],[62,12,1.6],[64,9,4.9],[64,5,4.9],[70,12,1.7],[72,14,3],[75,16,1],[76,17,4],[80,19,3.6],[84,17,1.7],[86,16,1.7],[88,14,4],[88,11,4],[94,12,1.8],[96,16,3],[99,19,1],[100,21,2],[102,19,1.7],[104,16,5],[104,12,5],[110,14,1.65],[112,12,6],[112,9,6],[120,7,2],[122,5,2],[124,4,4]]
@@ -41,6 +46,8 @@ function volume() {
 const session = new LiveSession({
   prime: (notes, variant) => model.prime(notes, variant),
   async generate(...args) {
+    awaitingReply=playerCall&&metrics.event('attempt');
+    playerCall=false;
     await ensureModel();
     return model.generate(...args);
   }
@@ -48,10 +55,14 @@ const session = new LiveSession({
   play: note => {
     const e = { p: note.midi, t: beat, d: note.duration * tempo() / 60, ai: true };
     events.push(e);
-    return sound(e, note.velocity);
+    const firstReply=awaitingReply&&!session.looping;
+    awaitingReply=false;
+    return sound(e, note.velocity, firstReply);
   },
   status: label => update(model.snapshot().phase === "loading" ? "Loading" : label),
   failure: error => {
+    if(awaitingReply)metrics.event('error');
+    awaitingReply=false;
     update("AI paused");
     toast(error);
     $("panel").hidden = false;
@@ -69,6 +80,8 @@ function available() {
   return model.storage === "file" || model.storage === "launcher" || model.snapshot().bytes === modelBytes;
 }
 function modelState() {
+  trackModel(model.snapshot());
+  setup?.render();
   const { phase, bytes, message } = model.snapshot();
   const busy = ["checking", "downloading", "loading"].includes(phase);
   const source = model.storage;
@@ -103,7 +116,7 @@ function ensureModel() {
 function loadModel() {
   ensureModel().catch(error => {
     if (error.name === "AbortError") return;
-    $("panel").hidden = false;
+    if (!setup?.isOpen()) $("panel").hidden = false;
     if (running) update("AI paused");
     toast(model.snapshot().message || error.message);
   });
@@ -119,7 +132,7 @@ const recorder = new Recorder(()=>({
   bpm:Math.round(tempo()),variant:session.variant,timbre:instrument.timbre,
   level:Number($("level").value), delay:Number($("delay").value)
 }),take=>library.captured(take));
-function sound(e, velocity) {
+function sound(e, velocity, firstReply=false) {
   const finish = recorder.start(e.p,velocity,e.ai);
   const key = Symbol();
   const voice = {
@@ -138,7 +151,12 @@ function sound(e, velocity) {
     }
   };
   voices.add(voice);
-  instrument.noteOn(e.p, velocity, key, e.ai).catch(() => toast("Audio unavailable"));
+  const attack=instrument.noteOn(e.p, velocity, key, e.ai);
+  if(firstReply)attack.then(()=>{
+    if(voices.has(voice)&&instrument.ready&&!muted&&Number($('vol').value)>0&&Number($('level').value)>0)
+      metrics.event('reply');
+  },()=>metrics.event('error'));
+  attack.catch(() => toast("Audio unavailable"));
   light();
   return voice;
 }
@@ -156,7 +174,7 @@ function visibleRows(left) {
   }
   return Math.max(24, 12 * Math.ceil((hi - base) / 12));
 }
-function start(demo = false, prompt = false) {
+function start(demo = false) {
   stop();
   boot();
   recorder.arm();
@@ -171,7 +189,6 @@ function start(demo = false, prompt = false) {
   beat = 0;
   last = now();
   const ai = modelReady();
-  if (!ai && prompt) $("panel").hidden = false;
   if (demo) {
     // Only the blue call is scripted. The selected model generates the reply.
     demoStart = last / 1000;
@@ -188,6 +205,7 @@ function start(demo = false, prompt = false) {
   draw();
 }
 function stop() {
+  playerCall=awaitingReply=false;
   running = demoing = false;
   demoQueue = demoCall = [];
   session.stop();
@@ -204,7 +222,11 @@ function press(id, p, velocity = 92) {
   if (held.has(id)) return;
   if (!running || demoing) start();
   const e = { p, t: beat, d: .12, ai: false };
-  if (available()) session.down(id, p, velocity);
+  metrics.event('play');
+  if (available()) {
+    if(!session.looping)playerCall=true;
+    session.down(id, p, velocity);
+  }
   else if (model.snapshot().phase !== "downloading") update("Piano only");
   events.push(e);
   recognize(e);
@@ -291,7 +313,7 @@ for(let i=0;i<=span;i++){let X=x+i*dx;box(X,top,1,bottom-top,i%4?line:major);if(
 ctx.save();ctx.beginPath();ctx.rect(x,top-6,w-x,bottom-top+12);ctx.clip();for(let e of events)box(x+(e.t-left)*dx+1,bottom-(e.p-base)*dy-4,Math.max(6,e.d*dx-2),Math.min(10,dy*.85),e.ai?(dark?'#ff836f':red):(dark?'#719aff':blue),Math.min(3,dy*.3));ctx.restore()
 let X=x+(t-left)*dx;box(X,top,1.4,bottom-top,ink);text(X,top+3,'▼',ink,'11px sans-serif')}
 
-$("main").onclick = () => running ? stop() : start(false, true);
+$("main").onclick = () => running ? stop() : start();
 $("demo").onclick = () => start(true);
 $("loop").onclick = () => {
   if (!session.canLoop) return toast("Wait for a complete reply first");
@@ -313,6 +335,7 @@ $("delay").onchange = () => session.delayMs = Number($("delay").value) || null;
 $("replay").onclick = () => {
   boot();
   $("panel").hidden = true;
+  playerCall=awaitingReply=false;
   session.replay();
 };
 $("timbre").onchange = () => instrument.timbre = $("timbre").value;
@@ -396,7 +419,7 @@ $("piano").onpointerdown = event => {
 };
 window.onpointerup = window.onpointercancel = event => release(event.pointerId);
 window.onkeydown = event => {
-  if (library.isOpen() || event.target.closest("dialog") || event.target.matches("input,textarea,[contenteditable=true]")) return;
+  if (setup?.isOpen() || library.isOpen() || event.target.closest("dialog") || event.target.matches("input,textarea,[contenteditable=true]")) return;
   if (event.key === "Escape") {
     stop();
     $("panel").hidden = true;
@@ -411,9 +434,11 @@ window.onkeydown = event => {
 };
 window.onkeyup = event => release(event.code);
 function onMidi({data}) {
-  if (library.isOpen()) return;
   const note = parseMidiMessage(data);
   if (!note) return;
+  // Allow the release of keys and pedals held when a dialog opened.
+  if ((setup?.isOpen() || library.isOpen()) &&
+      (note.type === "note-on" || (note.type === "sustain" && note.down))) return;
   if (note.type === "sustain") {
     if (note.down && !running) start();
     return setSustain(note.down);
@@ -502,10 +527,38 @@ const library=createLibrary({
     beat=0; show("");draw();
   }
 });
+const metrics=startMetrics({studio:true,lang:setupLanguage(navigator.language),resize:()=>requestAnimationFrame(()=>resizeSplit())});
+const trackModel=modelEvents(metrics.event,modelBytes);
+// Finish account or library flows first, including a return from Google.
+let setupIntent;
+try { setupIntent=takeIntent(sessionStorage); } catch {}
+setup=createSetup({
+  metrics,trigger:$('ai-setup'),
+  inspect(){
+    const {phase,bytes,message}=model.snapshot();
+    return {phase,bytes,error:message,size:modelBytes,available:available(),permission:model.storage==='permission'};
+  },
+  activate:()=>$('activate').onclick(),
+  connect:()=>$('folder').onclick(),
+  openFile(file){
+    boot();
+    model.useFile(file);
+    loadModel();
+  },
+  finish:()=>{boot();$('panel').hidden=true;}
+});
+function offerSetup(){
+  if(library.isOpen()||setup.isOpen()||running||held.size||model.snapshot().phase==='checking')return;
+  if(!available()&&setupIntent)setup.show(setupIntent);
+  else setup.offer();
+  setupIntent=null;
+}
+$('library').addEventListener('close',offerSetup);
 model.subscribe(modelState);
 modelState();
 model.inspect().then(() => {
   if (running && available()) loadModel();
+  else offerSetup();
 });
 instrument.preload().then(ok => {
   if (!ok) toast("Some samples unavailable · Using backup sounds");
