@@ -79,11 +79,13 @@ function client(ip) {
     }
     if (expected === 303) return new URL(response.headers.get('location'),origin);
     if (expected === 204) return assert.equal(raw,'');
-    if (expected >= 400) assert.doesNotMatch(raw,/"(totals|series|countries|accounts|retention)"/,label);
+    if (expected >= 400) assert.doesNotMatch(raw,/"(totals|series|countries|accounts|retention|members)"/,label);
     return JSON.parse(raw);
   }
-  async function signIn(subject, admin=true) {
-    const start = admin ? await request('admin/login',{}) : await request('auth/start',{provider:'google',link:false});
+  async function signIn(subject, mode='admin') {
+    const admin=mode!=='studio';
+    const start = admin ? await request('admin/login',mode==='join'?{join:true}:{}) :
+      await request('auth/start',{provider:'google',link:false});
     const url = new URL(start.url), flow = Object.fromEntries(url.searchParams);
     assert.equal(url.origin,'https://accounts.google.com');
     assert.equal(flow.redirect_uri,origin+'/api/auth/callback/google');
@@ -92,7 +94,7 @@ function client(ip) {
     codes.set(code,{...flow,subject});
     const destination = await request('auth/callback/google?'+new URLSearchParams({state:flow.state,code}),null,303);
     assert.equal(destination.origin+destination.pathname,origin+(admin?'/admin':'/studio'));
-    assert.equal(destination.searchParams.get('error'),admin && subject!==owner?'denied':null);
+    assert.equal(destination.searchParams.get('error'),mode==='denied'?'denied':null);
     assert.equal(codes.has(code),false);
   }
   return {request,signIn};
@@ -111,10 +113,10 @@ try {
   }
   await guest.request(dashboard,null,401);
   await guest.request('admin/login',{},403,foreign);
-  await other.signIn('regular-player');
+  await other.signIn('regular-player','denied');
   await other.request(dashboard,null,401);
   assert.equal((await other.request('session')).signedIn,false);
-  await other.signIn('regular-player',false);
+  await other.signIn('regular-player','studio');
   const scope = (await other.request('session')).scope;
   const account = {'x-md-account':scope};
   await other.request('account',{alias:'Private profile',accept:true},201,account);
@@ -135,6 +137,95 @@ try {
   assert.equal(empty.totals.visit,0);
   assert.deepEqual(empty.retention,{eligible:0,returned:0});
   console.log('PASS Google owner check and separation of admin and library access');
+
+  const access='admin/access';
+  const viewer=client('192.0.2.4'), secondDevice=client('192.0.2.5'), applicant=client('192.0.2.6');
+  assert.equal(empty.role,'owner');
+  const initial=await admin.request(access);
+  assert.equal(initial.role,'owner');
+  assert.deepEqual(initial.members,[]);
+  await guest.request(access,null,401);
+  await other.request(access,null,401,account);
+  await guest.request('admin/login',{join:true},403,foreign);
+  await viewer.signIn('collaborator','join');
+  const pending=await viewer.request(access);
+  assert.equal(pending.role,'pending');
+  assert.match(pending.code,/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+  assert.ok(Number.isSafeInteger(pending.requested));
+  assert.equal(pending.expires-pending.requested,86400000);
+  assert.ok(!('members' in pending));
+  await viewer.signIn('collaborator','join');
+  const repeat=await viewer.request(access);
+  assert.equal(repeat.code,pending.code);
+  assert.equal(repeat.expires,pending.expires);
+  await viewer.request(dashboard,null,401);
+  const approve={action:'approve',code:pending.code,label:'Test collaborator'};
+  const revoke={action:'revoke',code:pending.code};
+  await guest.request(access,approve,401);
+  await viewer.request(access,approve,403,{'x-md-account':scope});
+  await admin.request(access,approve,403,foreign);
+  assert.ok((await admin.request(access)).members.some(m=>m.code===pending.code&&m.approved===null));
+  await admin.request(access,approve,204);
+  const approved=(await admin.request(access)).members.find(m=>m.code===pending.code);
+  assert.equal(approved.label,approve.label);
+  assert.ok(approved.approved>=pending.requested);
+  const viewerAccess=await viewer.request(access);
+  assert.equal(viewerAccess.role,'viewer');
+  assert.ok(!('members' in viewerAccess));
+  const report=await viewer.request(dashboard);
+  assert.equal(report.role,'viewer');
+  assert.deepEqual(report.totals,empty.totals);
+  for (const hidden of [approve.label,pending.code,'Private profile','Private work',id,scope]) {
+    assert.ok(!JSON.stringify(report).includes(hidden),'Viewers receive anonymous aggregates only');
+  }
+  assert.equal((await viewer.request('session')).signedIn,false);
+  await viewer.request('works',null,401,account);
+  await viewer.request(access,revoke,403);
+  await secondDevice.signIn('collaborator');
+  assert.equal((await secondDevice.request(dashboard)).role,'viewer');
+  console.log('PASS Google application, owner-only approval and read-only analytics on two devices');
+
+  await admin.request(access,revoke,204);
+  await admin.request(access,approve,409);
+  await viewer.request(access,null,401);
+  await secondDevice.request(dashboard,null,401);
+  await applicant.signIn('collaborator','denied');
+  await applicant.signIn('collaborator','join');
+  const replacement=await applicant.request(access);
+  assert.notEqual(replacement.code,pending.code);
+  await admin.request(access,{...approve,code:replacement.code},204);
+  assert.equal((await applicant.request(dashboard)).role,'viewer');
+  // Re-approval must never restore sessions issued before revocation.
+  await viewer.request(dashboard,null,401);
+  await secondDevice.request(dashboard,null,401);
+  await admin.request(access,{action:'revoke',code:replacement.code},204);
+  await applicant.request(dashboard,null,401);
+
+  await applicant.signIn('candidate','join');
+  const declined=await applicant.request(access);
+  await admin.request(access,{action:'deny',code:declined.code},204);
+  await applicant.request(access,null,401);
+  await admin.request(access,{...approve,code:declined.code},409);
+  await viewer.signIn('candidate','join');
+  const fresh=await viewer.request(access);
+  assert.notEqual(fresh.code,declined.code);
+  await admin.request(access,{...approve,code:fresh.code},204);
+  await applicant.request(dashboard,null,401);
+  await admin.request(access,{action:'revoke',code:fresh.code},204);
+  await applicant.signIn('late','join');
+  const expired=await applicant.request(access);
+  await db.prepare('UPDATE dashboard_access SET requested=? WHERE code=?')
+    .bind(Date.now()-86400001,expired.code).run();
+  await applicant.request(access,null,401);
+  await admin.request(access,{...approve,code:expired.code},409);
+  assert.deepEqual((await admin.request(access)).members,[]);
+  await applicant.signIn('late','join');
+  const renewed=await applicant.request(access);
+  assert.equal(renewed.role,'pending');
+  assert.notEqual(renewed.code,expired.code);
+  await admin.request(access,{action:'deny',code:renewed.code},204);
+  assert.equal((await other.request('session')).scope,scope);
+  console.log('PASS revocation, denial, expired applications, stale sessions and studio isolation');
 
   const a=randomUUID(), b=randomUUID(), c=randomUUID();
   await guest.request('metrics',{visitor:a,event:'visit'},403,foreign);

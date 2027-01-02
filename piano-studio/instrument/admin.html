@@ -7,14 +7,16 @@
   <meta name="referrer" content="no-referrer">
   <title>运营后台 · Music Dialogue</title>
   <link rel="icon" href="/favicon.svg">
-  <link rel="stylesheet" href="/admin.css">
-  <script src="/admin.js" defer></script>
+  <link rel="stylesheet" href="/admin.css?v=access1">
+  <script src="/admin.js?v=access1" defer></script>
 </head>
 <body>
   <header>
     <div class="wrap mast">
       <div class="brand"><img src="/favicon.svg" width="32" height="32" alt="">Music Dialogue</div>
       <span class="brand-section">运营后台</span>
+      <button id="manage" aria-haspopup="dialog" hidden>访问管理</button>
+      <span id="read-only" hidden>只读</span>
       <button id="logout" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg>
         退出后台
@@ -37,17 +39,52 @@
           </svg>
         </div>
         <div class="gate-copy">
-          <h1>登录运营后台</h1>
-          <p>仅限网站所有者。请使用已授权的 Google 账号查看网站统计。</p>
+          <h1 id="login-title">登录运营后台</h1>
+          <p id="login-info">请使用网站所有者或已获批准的 Google 账号查看统计。</p>
           <p role="alert" id="error" hidden></p>
           <button id="login" class="primary">
-            使用 Google 账号登录
+            <span id="login-label">使用 Google 账号登录</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
           </button>
         </div>
       </div>
     </section>
   </template>
+  <template id="pending-view">
+    <section class="center">
+      <div class="gate gate-copy">
+        <h1>等待站主批准</h1>
+        <p>请把申请编号私发给站主核对。无需提供 Google 密码或登录验证码。</p>
+        <div class="share">
+          <input id="code" aria-label="申请编号" readonly>
+          <button class="outline" id="copy-code">复制编号</button>
+        </div>
+        <p id="expires" class="muted"></p>
+        <p id="pending-note" role="status"></p>
+        <button id="check" class="primary">检查审批状态</button>
+      </div>
+    </section>
+  </template>
+  <dialog id="access" aria-labelledby="access-title">
+    <div class="heading">
+      <h2 id="access-title">访问管理</h2>
+      <button id="close-access" aria-label="关闭访问管理">×</button>
+    </div>
+    <p>把申请链接私发给协作者。对方用自己的 Google 账号登录后，请让对方把申请编号发给你。</p>
+    <div class="share">
+      <input id="invite" aria-label="申请链接" readonly>
+      <button id="copy-link" class="outline">复制申请链接</button>
+    </div>
+    <div class="heading">
+      <h3>待批准</h3>
+      <button id="reload-access">刷新列表</button>
+    </div>
+    <p class="muted">任何拿到链接的人都能申请。请通过熟悉的联系方式核对完整编号，只批准确认过身份的申请。</p>
+    <p id="access-note" role="status"></p>
+    <div id="requests"></div>
+    <h3>已授权查看</h3>
+    <div id="approved"></div>
+  </dialog>
   <template id="fail-view">
     <section class="center">
       <div class="gate gate-copy">
@@ -69,7 +106,7 @@
         <button class="square" id="refresh" title="刷新数据" aria-label="刷新数据">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9a9 9 0 0 0-16-3L3 9m0-5v5h5m-5 6a9 9 0 0 0 16 3l2-3m0 5v-5h-5"/></svg>
         </button>
-        <button class="outline" id="csv">
+        <button class="outline" id="csv" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           导出 CSV
         </button>
@@ -169,7 +206,7 @@
           <dt>访客与留存</dt><dd>同一时段内同一浏览器只计一次，跨设备或清除站点数据可能重复计数。依据最近 35 天的访问记录判断首次出现时间。次日留存率统计在所选时段内首次出现、且已有完整次日的访客中，次日再次访问的比例。今天和昨天首次出现的访客暂不纳入。</dd>
           <dt>下载与就绪</dt><dd>下载完成率统计所选时段内开始或继续下载的浏览器中，在该时段完成下载的比例。模型就绪还包括直接加载本机文件或缓存的浏览器。</dd>
           <dt>演奏与回应</dt><dd>回应成功率统计所选时段内触发 AI 回应的浏览器中，收到至少一次实际回应的比例。遇到错误包括下载、模型加载和 AI 回应失败。各环节按浏览器分别统计，无法推断单次请求的成功率。</dd>
-          <dt>隐私与导出</dt><dd>仅展示汇总结果。导出的 CSV 按日列出各项计数，不含用户身份或演奏内容。空白表示没有采集数据，0 表示该日未记录到对应活动。</dd>
+          <dt>隐私与导出</dt><dd>协作者仅可查看统计汇总。站主可导出按日统计的 CSV，不含用户身份或演奏内容。空白表示没有采集数据，0 表示该日未记录到对应活动。</dd>
         </dl>
       </details>
     </footer>

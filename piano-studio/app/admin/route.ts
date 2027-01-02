@@ -3,7 +3,7 @@ import page from '../../instrument/admin.html?raw';
 import {headers} from '../../lib/http';
 export const dynamic='force-dynamic';
 
-// The public shell has no data. Every read requires a live owner session.
+// The public shell has no data. Each read checks the current dashboard role.
 export function GET(){
   if(env.MD_AUTH!=='global')return new Response(null,{status:404,headers});
   return new Response(page,{headers:{

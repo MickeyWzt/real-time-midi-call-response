@@ -22,6 +22,13 @@
       "when": 1798867545848,
       "tag": "0002_studio_analytics",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798868564697,
+      "tag": "0003_dashboard_viewers",
+      "breakpoints": true
     }
   ]
 }

@@ -65,7 +65,15 @@ Check `/api/session` for the configured provider names, then run a real redirect
 
 Open `/admin` and sign in using the authorized Google account. A separate Google OpenID flow reuses the registered callback and verifies the allowlist on the server. The administrative session lasts four hours and never grants access to a studio library. The public login shell contains no analytics data. The overview API checks the live session on every read. To rotate access, replace the owner secret and revoke earlier admin sessions.
 
-For a new operator, verify the intended Google subject independently. Derive the lowercase hex HMAC-SHA256 of `JSON.stringify(['google','accounts.google.com',subject])` using the exact `MD_IDENTITY_KEY` string as the key, matching `lib/auth.ts`. Keep all values outside the repository. Apply migration 0002 before deploying. The hourly maintenance task trims the analytics tables.
+For a new operator, verify the intended Google subject independently. Derive the lowercase hex HMAC-SHA256 of `JSON.stringify(['google','accounts.google.com',subject])` using the exact `MD_IDENTITY_KEY` string as the key, matching `lib/auth.ts`. Keep all values outside the repository. Apply migrations through 0003 before deploying. The hourly maintenance task trims the analytics tables and clears expired requests.
+
+### Read-only collaborators
+
+Share the [request page](https://music-dialogue-studio.hstonell709.workers.dev/admin?join=1) with the intended collaborator. Signing in with Google there creates a pending request valid for 24 hours. Ask the collaborator to send the full request number through a familiar private channel. The link and number alone confer no access.
+
+The owner opens [访问管理](https://music-dialogue-studio.hstonell709.workers.dev/admin?manage=1), matches the request number, enters a private label and chooses 批准. The applicant can keep the request page open or return to `/admin` with the same Google account. Approved viewers can read aggregate reports only. The management controls and CSV export button are reserved for the owner. Viewers can still copy statistics they see.
+
+Use 拒绝 to discard a pending request or 撤销 to revoke an active grant across sessions. Each grant is bound to a separate keyed Google subject and a request number. Revoking and approving a subsequent application does not restore old sessions. Labels and numbers never authenticate a user.
 
 The Chinese dashboard provides 1, 7 and 30 UTC day views, a daily CSV, request regions, current account and work totals, and registrations by creation date for remaining accounts. Successful home and studio page requests increment daily region counters kept for 90 UTC days. They include reloads and may include bots. The page counters have no browser IDs.
 

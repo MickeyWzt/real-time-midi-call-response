@@ -229,3 +229,56 @@ dt { font-weight: 600; margin-top: 14px; color: var(--ink) }
   .summary article { padding: 12px }
   .summary h2, .usage h3 { font-size: 13px }
 }
+
+#manage, #read-only { margin-left: auto; margin-right: 22px; color: var(--blue) }
+#manage { min-height: 40px }
+#read-only { border-radius: 6px; background: #eef2ff; font-size: 13px; padding: 3px 9px }
+.mast:has(#manage:not([hidden]),#read-only:not([hidden])) #logout { margin-left: 0 }
+#access {
+  width: min(580px, 94vw); max-height: 90dvh; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 4vw, 28px);
+  color: var(--ink); box-shadow: 0 20px 90px #14182f30;
+}
+#access::backdrop { background: #10182a72; backdrop-filter: blur(3px) }
+#access h2 { font-size: 22px }
+#access > p { margin: 8px 0; font-size: 14px; color: var(--muted) }
+#close-access { font-size: 25px; width: 36px; height: 36px; color: var(--muted) }
+#access > h3 { margin-top: 20px }
+#access > .heading:nth-of-type(3) { margin-top: 18px }
+#manage:hover, #close-access:hover, #reload-access { color: #274bd0 }
+.share, .member, .member-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.share { margin-top: 16px; margin-bottom: 16px }
+.share input, .member input {
+  min-width: 0; flex: 1 1 115px; border-radius: 10px; border: 1px solid var(--line); height: 40px;
+  padding: 8px 10px; font: inherit; font-size: 14px; color: var(--ink); background: var(--wash);
+}
+.share #code { font: 600 17px var(--mono); letter-spacing: .02em; flex-basis: 185px }
+.share .outline { flex-shrink: 0 }
+#pending-note, #access #access-note { color: #274bd0; font-size: 14px }
+#pending-note { min-height: 24px }
+#approved, #requests { font-size: 14px; color: var(--muted); margin-top: 10px }
+.member { padding: 14px 0; border-top: 1px solid var(--line); justify-content: space-between }
+.member:last-child { padding-bottom: 0 }
+.member > div { min-width: 0 }
+.member strong { display: block; overflow-wrap: anywhere; color: var(--ink); font-size: 16px }
+#requests .member strong { font-family: var(--mono); letter-spacing: .02em }
+.member .muted { margin: 4px 0 0 }
+.member-confirm { flex: 1 1 100%; border-radius: 10px; padding: 12px; background: var(--wash); color: var(--ink); overflow-wrap: anywhere }
+.member-confirm p { margin-bottom: 10px }
+.member-confirm button + button { margin-left: 8px }
+#requests .member-actions { flex: 1 1 248px }
+.member input { background: var(--paper) }
+.grant { color: white; background: var(--blue); border: none }
+.grant:hover { background: #274bd0; color: white }
+.danger { min-height: 38px; color: #a7372c; padding: 0 4px }
+@media (max-width: 470px) {
+  #manage, #read-only { margin-right: 12px }
+  .mast:has(#manage:not([hidden]),#read-only:not([hidden])) #logout svg { display: none }
+  .share input, .member input { font-size: 16px }
+}
+@media (max-width: 365px) {
+  .mast:has(#manage:not([hidden])) .brand { font-size: 16px }
+  .mast:has(#manage:not([hidden])) .brand img { width: 23px; height: 23px }
+  .mast button { font-size: 13px }
+  .share #code, .share .outline { flex: 1 0 100% }
+}

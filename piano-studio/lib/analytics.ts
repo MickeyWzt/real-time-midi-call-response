@@ -1,6 +1,6 @@
 import {createHmac} from 'node:crypto';
 import {z} from 'zod';
-import {allow,isAdmin} from './auth';
+import {allow,dashboardSession} from './auth';
 import {fail,headers,json,read} from './http';
 
 const DAY=86400000;
@@ -68,7 +68,8 @@ const byBrowser=events.map(sum).concat([
 type Row=Record<string,number>;
 export async function overview(req:Request,cfg:Cloudflare.Env){
   if(req.method!=='GET')return fail('Not found.',404);
-  if(!await isAdmin(req,cfg))return fail('Sign in as the owner.',401);
+  const access=await dashboardSession(req,cfg);
+  if(!access || access.role==='pending')return fail('Dashboard access required.',401);
   const param=new URL(req.url).searchParams.get('days')??'7';
   if(!['1','7','30'].includes(param))return fail('Select 1, 7 or 30 days.',400);
   const days=Number(param),asOf=Date.now(),today=dayOf(asOf),start=today-days+1;
@@ -98,6 +99,6 @@ export async function overview(req:Request,cfg:Cloudflare.Env){
   const {since,...current}=counts.results[0];
   const totals={...unique.results[0],
     views:series.reduce((n,x)=>n+x.views,0),signups:series.reduce((n,x)=>n+x.signups,0)};
-  return json({asOf,days,...current,since:since==null?null:date(since),totals,series,
+  return json({role:access.role,asOf,days,...current,since:since==null?null:date(since),totals,series,
     countries:regions.results,retention:retained.results[0]});
 }
